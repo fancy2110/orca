@@ -29,29 +29,30 @@ documentation; it does not mean the surrounding phase is complete. The plan this
 - [x] RNOH and expo-harmony-toolkit version matrix documented in the plan.
 - [x] Existing platform seams, file variants, and the three self-maintained native modules
       inventoried.
-- [ ] DevEco Studio, HarmonyOS SDK, `ohpm`, `hdc`, and `hvigorw` versions recorded against the
-      RNOH 0.82 toolchain requirements.
+- [x] DevEco Studio, HarmonyOS SDK, `ohpm`, `hdc`, and `hvigorw` versions recorded against the
+      RNOH 0.82 toolchain requirements ([boot-evidence.md](./boot-evidence.md)).
 
 ## 1. Platform scaffolding
 
 - [x] `HostOs` in `mobile/src/platform/host-os.ts` gains `'harmony'`.
 - [ ] Every exhaustive switch over `HostOs` covers the harmony case (grep + typecheck).
-- [ ] Platform-divergence conventions (seam first, `.harmony.*` variant, inline branch last)
+- [x] Platform-divergence conventions (seam first, `.harmony.*` variant, inline branch last)
       documented and linked from the plan.
-- [ ] Mobile typecheck and vitest pass with no new failures.
+- [x] Mobile typecheck and vitest pass with no new failures.
 
 ## 2. expo-harmony-toolkit integration
 
-- [ ] `expo-harmony-toolkit` pinned; `doctor` run against the project with all findings resolved or
-      recorded.
+- [x] `expo-harmony-toolkit` pinned; `doctor` run against the project with all findings resolved or
+      recorded ([doctor-baseline.md](./doctor-baseline.md)).
 - [ ] Harmony platform declared in app configuration; config plugins evaluated for harmony
       compatibility.
-- [ ] Generated HarmonyOS project and patch manifest reproducible under `mobile/harmony/`.
-- [ ] Third-party dependencies classified (plain JS / alias / native / patch / unsupported) and the
+- [x] Generated HarmonyOS project and ohpm lockfiles reproducible under `mobile/harmony/`.
+- [x] Third-party dependencies classified (plain JS / alias / native / patch / unsupported) and the
       unsupported set resolved or explicitly deferred.
-- [ ] `hvigorw` assembles a debug HAP on the command line.
-- [ ] Go/no-go gate: app boots on a device/emulator; RN 0.83-on-RNOH-0.82 behavior accepted before
-      deeper porting.
+- [x] `hvigorw` assembles a debug HAP on the command line.
+- [~] Go/no-go gate: RNOH/Hermes runtime boots and expo-router starts loading routes; home screen
+      blocked on storage + UI-stack adapters. RN 0.83-on-RNOH-0.82 core behavior accepted
+      ([boot-evidence.md](./boot-evidence.md)).
 
 ## 3. Terminal and sessions
 

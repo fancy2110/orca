@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Orca official minimal Harmony sample"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Orca official minimal Harmony sample"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Orca"
+    },
+    {
+      "name": "camera_reason",
+      "value": "Camera access is required for Harmony preview image capture flows."
+    },
+    {
+      "name": "microphone_reason",
+      "value": "Microphone access is required for Harmony preview video recording flows."
+    },
+    {
+      "name": "read_imagevideo_reason",
+      "value": "Media library access is required for Harmony preview image selection flows."
+    }
+  ]
+}

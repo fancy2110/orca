@@ -25,6 +25,7 @@ import { loadHostCatalog } from '../src/transport/host-store'
 import { extractPairingCodeFromUrl } from '../src/transport/pairing'
 import { recoverMobileRelayPairing } from '../src/transport/mobile-relay-pairing-recovery'
 import { appUpdateChecker } from '../src/app-update/app-update-runtime'
+import { hostOs } from '../src/platform/host-os'
 
 // Why: keeps the native splash screen visible until the React tree is mounted
 // and ready to render. Without this the user sees a blank white/black frame
@@ -37,10 +38,12 @@ SplashScreen.preventAutoHideAsync()
 void ensureDesktopNotificationChannel().catch(() => {})
 void registerPushDismissalTask().catch(() => {})
 
-// Register before scheduling so foreground delivery uses the same suppression policy.
-Notifications.setNotificationHandler({
-  handleNotification: foregroundNotificationBehavior
-})
+// Push/notification handling is wired by the Push Kit phase; the Harmony shim throws on access.
+if (hostOs() !== 'harmony') {
+  Notifications.setNotificationHandler({
+    handleNotification: foregroundNotificationBehavior
+  })
+}
 
 export default function RootLayout() {
   const router = useRouter()
@@ -101,6 +104,10 @@ export default function RootLayout() {
   // not Linking. Route both cold-start and warm-start responses to the host
   // and worktree that scheduled the notification.
   useEffect(() => {
+    // Tap routing returns with the native notification runtime in the Push Kit phase.
+    if (hostOs() === 'harmony') {
+      return
+    }
     let disposed = false
 
     function clearLastNotificationResponse() {
