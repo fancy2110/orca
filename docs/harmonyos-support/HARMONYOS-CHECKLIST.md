@@ -50,8 +50,9 @@ documentation; it does not mean the surrounding phase is complete. The plan this
 - [x] Third-party dependencies classified (plain JS / alias / native / patch / unsupported) and the
       unsupported set resolved or explicitly deferred.
 - [x] `hvigorw` assembles a debug HAP on the command line.
-- [~] Go/no-go gate: RNOH/Hermes runtime boots and expo-router starts loading routes; home screen
-      blocked on storage + UI-stack adapters. RN 0.83-on-RNOH-0.82 core behavior accepted
+- [~] Go/no-go gate: RNOH/Hermes runtime boots and expo-router starts loading routes; the
+      navigator mounts once AsyncStorage resolves, and the home route is blocked on network +
+      UI-stack adapters. RN 0.83-on-RNOH-0.82 core behavior accepted
       ([boot-evidence.md](./boot-evidence.md)).
 
 ## 3. Terminal and sessions
@@ -68,7 +69,10 @@ documentation; it does not mean the surrounding phase is complete. The plan this
 
 - [ ] Pairing credentials persist via a HUKS-backed secure store; Android-style generation-rotation
       logic evaluated for HarmonyOS and removed where the backend makes it unnecessary.
-- [ ] AsyncStorage HarmonyOS port verified for non-secret state.
+- [~] AsyncStorage HarmonyOS port: self-built `RNCAsyncStorage` bridge over `@ohos.data.preferences`
+      (ArkTS AnyThread module + required C++ `ArkTSTurboModule`); module resolves and bootstrap
+      `multiGet` verified on device. Write/merge verification pending a renderable home route
+      ([boot-evidence.md](./boot-evidence.md)).
 - [ ] LAN pairing, relay pairing, reconnection, and credential cleanup verified on real networks.
 - [ ] E2EE session over WebSocket verified against desktop.
 

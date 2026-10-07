@@ -8,6 +8,9 @@ import { resolveOxlintInvocation } from './oxlint-cli-invocation.mjs'
 
 const SOURCE_FILE_PATTERN = /\.(?:[cm]?[jt]sx?)$/
 const ROOT_CODE_QUALITY_IGNORED_PREFIXES = ['cloud/']
+// expo-harmony-toolkit manages both: the harmony ArkTS tree (hvigor/DevEco type-checks it with OH
+// SDK types the web gate lacks) and the generated .expo-harmony shims (regenerated on sync).
+const EXPO_HARMONY_MANAGED_PREFIXES = ['mobile/harmony/', 'mobile/.expo-harmony/']
 const CASTING_RULE = 'typescript/consistent-type-assertions'
 const CASTING_DISABLE_PATTERN =
   /\/[/*]\s*(?:oxlint|eslint)-disable(?:-next-line|-line)?\s[^\n]*typescript\/consistent-type-assertions/
@@ -119,7 +122,8 @@ function splitNullDelimited(output) {
 }
 
 export function isRootCodeQualityPath(file) {
-  return !ROOT_CODE_QUALITY_IGNORED_PREFIXES.some((prefix) => file.startsWith(prefix))
+  const ignoredPrefixes = [...ROOT_CODE_QUALITY_IGNORED_PREFIXES, ...EXPO_HARMONY_MANAGED_PREFIXES]
+  return !ignoredPrefixes.some((prefix) => file.startsWith(prefix))
 }
 
 function resolveBase(root, requestedBase) {

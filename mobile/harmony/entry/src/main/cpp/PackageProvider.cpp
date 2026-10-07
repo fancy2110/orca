@@ -2,6 +2,7 @@
 #include "RNOHPackagesFactory.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "expoHarmony/ExpoHarmonyPackage.h"
+#include "asyncStorage/AsyncStoragePackage.h"
 
 using namespace rnoh;
 
@@ -10,5 +11,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
   auto packages = createRNOHPackages(ctx);
   packages.push_back(std::make_shared<RNOHGeneratedPackage>(ctx));
   packages.push_back(std::make_shared<ExpoHarmonyPackage>(ctx));
+  packages.push_back(std::make_shared<AsyncStoragePackage>(ctx));
   return packages;
 }
