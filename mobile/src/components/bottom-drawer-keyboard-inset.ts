@@ -13,7 +13,7 @@ export function resolveBottomDrawerKeyboardInset(input: {
   keyboardHeight: number
   bottomInset: number
   fillAvailable: boolean
-  platform: 'ios' | 'android' | 'windows' | 'macos' | 'web'
+  platform: 'ios' | 'android' | 'harmony' | 'windows' | 'macos' | 'web'
 }): number {
   const keyboardHeight = Math.max(0, input.keyboardHeight)
   if (input.fillAvailable) {

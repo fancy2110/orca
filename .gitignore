@@ -116,6 +116,8 @@ docs/**
 !docs/audits/crashpad-read-limit/
 !docs/audits/crashpad-read-limit/source-hashes.json
 !docs/agent-skill-sharing-implementation-checklist.md
+!docs/harmonyos-support/
+!docs/harmonyos-support/**
 !docs/mobile-terminal-shortcut-bar.md
 !docs/reference/
 !docs/reference/agent-pty-transcript-capture.md
