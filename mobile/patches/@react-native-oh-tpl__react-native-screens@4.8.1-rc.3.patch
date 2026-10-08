@@ -1,0 +1,38 @@
+diff --git a/src/components/Screen.tsx b/src/components/Screen.tsx
+index 2ffbbbd29e1abe53929f808fc0b4fad7430ad63f..0db00311cb0b517ae7e109f01bc4340b16d5159f 100644
+--- a/src/components/Screen.tsx
++++ b/src/components/Screen.tsx
+@@ -257,19 +257,9 @@ export const InnerScreen = React.forwardRef<View, ScreenProps>(
+       }
+ 
+       const handleRef = (ref: ViewConfig) => {
+-        if (ref?.viewConfig?.validAttributes?.style) {
+-          ref.viewConfig.validAttributes.style = {
+-            ...ref.viewConfig.validAttributes.style,
+-            display: false,
+-          };
+-          setRef(ref);
+-        } else if (ref?._viewConfig?.validAttributes?.style) {
+-          ref._viewConfig.validAttributes.style = {
+-            ...ref._viewConfig.validAttributes.style,
+-            display: false,
+-          };
+-          setRef(ref);
+-        }
++        // RNOH: don't mutate validAttributes.style.display — the mutated viewConfig
++        // makes the next prop-diff read undefined.default at the RN0.83/RNOH0.82 skew.
++        setRef(ref);
+       };
+ 
+       // RNOH patch: native header is not included into Yoga calculations,
+@@ -345,7 +335,9 @@ export const InnerScreen = React.forwardRef<View, ScreenProps>(
+                         },
+                       },
+                     ],
+-                    { useNativeDriver: true }
++                    // RNOH native animated events crash at the RN0.83/RNOH0.82 skew; JS driver keeps
++                    // transition progress working without the native path.
++                    { useNativeDriver: false }
+                   )
+             }
+           >

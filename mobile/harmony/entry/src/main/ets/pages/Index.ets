@@ -1,6 +1,4 @@
 import {
-  AnyJSBundleProvider,
-  MetroJSBundleProvider,
   RNApp,
   RNOHErrorDialog,
   ResourceJSBundleProvider,
@@ -27,12 +25,7 @@ struct Index {
             enableDebugger: this.rnohCoreContext?.isDebugModeEnabled,
           },
           appKey: 'orca-mobile',
-          jsBundleProvider: this.rnohCoreContext?.isDebugModeEnabled
-            ? new AnyJSBundleProvider([
-                new MetroJSBundleProvider(),
-                new ResourceJSBundleProvider(this.rnohCoreContext.uiAbilityContext.resourceManager, 'bundle.harmony.js'),
-              ])
-            : new ResourceJSBundleProvider(this.rnohCoreContext.uiAbilityContext.resourceManager, 'bundle.harmony.js'),
+          jsBundleProvider: new ResourceJSBundleProvider(this.rnohCoreContext.uiAbilityContext.resourceManager, 'bundle.harmony.js'),
         })
       }
     }

@@ -33,14 +33,6 @@ const expoHarmonyShims = {
   'expo-notifications': path.resolve(__dirname, '.expo-harmony/shims/expo-notifications'),
   'expo-secure-store': path.resolve(__dirname, '.expo-harmony/shims/expo-secure-store')
 }
-const uiStackRootModuleAliases = {
-  'react-native-gesture-handler': path.resolve(
-    __dirname,
-    'node_modules/react-native-gesture-handler'
-  ),
-  'react-native-reanimated': path.resolve(__dirname, 'node_modules/react-native-reanimated'),
-  'react-native-svg': path.resolve(__dirname, 'node_modules/react-native-svg')
-}
 const resolvePackageAlias = (context, moduleName, platform, aliases) => {
   for (const [aliasedModuleName, aliasedModulePath] of Object.entries(aliases)) {
     if (moduleName === aliasedModuleName) {
@@ -58,8 +50,6 @@ const resolvePackageAlias = (context, moduleName, platform, aliases) => {
 
   return null
 }
-const resolveUiStackModuleAlias = (context, moduleName, platform) =>
-  resolvePackageAlias(context, moduleName, platform, uiStackRootModuleAliases)
 const resolveExpoHarmonyModuleAlias = (context, moduleName, platform) =>
   resolvePackageAlias(context, moduleName, platform, expoHarmonyShims)
 const reactNativeCompatibilitySourceExts = ['js', 'jsx', 'ts', 'tsx', 'mjs', 'cjs', 'json']
@@ -150,11 +140,51 @@ const resolveReactNativeCompatibilityWrapper = (context, moduleName, platform) =
 
   return null
 }
-const resolveExpoHarmonyShim = (context, moduleName, platform) => {
+// RNOH mounts Fabric; the Paper shim's module-scope init throws on the React version skew.
+// Point the Paper entry at the Fabric shim so legacy helpers (findNodeHandle, etc.) use Fabric.
+const resolvePaperShimToFabric = (context, moduleName, platform) => {
+  if (platform !== 'harmony' || !context.originModulePath || !moduleName.startsWith('.')) {
+    return null
+  }
+
+  const candidate = path.resolve(path.dirname(context.originModulePath), moduleName)
+  const shimPath = candidate.endsWith('.js') ? candidate : `${candidate}.js`
+  if (!shimPath.endsWith(path.join('Renderer', 'shims', 'ReactNative.js'))) {
+    return null
+  }
+
+  return context.resolveRequest(
+    context,
+    path.join(path.dirname(shimPath), 'ReactFabric.js'),
+    platform
+  )
+}
+// Use upstream JS for the UI stack even on Harmony: the tpl JS is a partial fork
+// pinned to older upstream releases, and mixing the two copies registers native
+// components twice. The tpl packages still contribute their native HARs via
+// autolinking; the component names mirror upstream.
+const uiStackRootModuleAliases = {
+  'react-native-gesture-handler': path.resolve(
+    __dirname,
+    'node_modules/react-native-gesture-handler'
+  ),
+  'react-native-reanimated': path.resolve(__dirname, 'node_modules/react-native-reanimated'),
+  'react-native-screens': path.resolve(__dirname, 'node_modules/react-native-screens'),
+  'react-native-svg': path.resolve(__dirname, 'node_modules/react-native-svg')
+}
+const resolveUiStackModuleAlias = (context, moduleName, platform) =>
+  resolvePackageAlias(context, moduleName, platform, uiStackRootModuleAliases)
+const resolveExpoHarmonyShimInner = (context, moduleName, platform) => {
   const uiStackModuleAliasResolution = resolveUiStackModuleAlias(context, moduleName, platform)
 
   if (uiStackModuleAliasResolution) {
     return uiStackModuleAliasResolution
+  }
+
+  const paperShimResolution = resolvePaperShimToFabric(context, moduleName, platform)
+
+  if (paperShimResolution) {
+    return paperShimResolution
   }
 
   const expoHarmonyModuleAliasResolution = resolveExpoHarmonyModuleAlias(
@@ -192,6 +222,8 @@ const resolveExpoHarmonyShim = (context, moduleName, platform) => {
 
   return rootedContext.resolveRequest(rootedContext, moduleName, platform)
 }
+
+const resolveExpoHarmonyShim = resolveExpoHarmonyShimInner
 
 module.exports = {
   ...defaultConfig,

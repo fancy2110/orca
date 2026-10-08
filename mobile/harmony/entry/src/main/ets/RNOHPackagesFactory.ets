@@ -3,8 +3,14 @@
  * DO NOT modify it manually, your changes WILL be overwritten.
  */
 import type { RNPackageContext, RNPackage } from '@rnoh/react-native-openharmony';
+import { SvgPackage } from '@react-native-oh-tpl/react-native-svg/ts';
+import RnohReactNativeHarmonyGestureHandlerPackage from '@react-native-oh-tpl/react-native-gesture-handler';
+import ReactNativeOhTplReactNativeScreensPackage from '@react-native-oh-tpl/react-native-screens';
 
 export function createRNOHPackages(ctx: RNPackageContext): RNPackage[] {
   return [
+    new SvgPackage(ctx),
+    new RnohReactNativeHarmonyGestureHandlerPackage(ctx),
+    new ReactNativeOhTplReactNativeScreensPackage(ctx),
   ];
 }
