@@ -2,7 +2,7 @@
 
 Status: implementation and validation in progress.
 
-Last updated: 2026-10-07.
+Last updated: 2026-10-08.
 
 A checked item means evidence exists in code, tests, real-device verification, or release
 documentation; it does not mean the surrounding phase is complete. The plan this tracks is
@@ -50,9 +50,9 @@ documentation; it does not mean the surrounding phase is complete. The plan this
 - [x] Third-party dependencies classified (plain JS / alias / native / patch / unsupported) and the
       unsupported set resolved or explicitly deferred.
 - [x] `hvigorw` assembles a debug HAP on the command line.
-- [~] Go/no-go gate: RNOH/Hermes runtime boots and expo-router starts loading routes; the
-      navigator mounts once AsyncStorage resolves, and the home route is blocked on network +
-      UI-stack adapters. RN 0.83-on-RNOH-0.82 core behavior accepted
+- [x] Go/no-go gate: RNOH/Hermes runtime boots, the home route renders, and JS-stack
+      navigation works on the emulator; tpl native HARs supply the UI stack while Metro uses
+      upstream JS. RN 0.83-on-RNOH-0.82 core behavior accepted
       ([boot-evidence.md](./boot-evidence.md)).
 
 ## 3. Terminal and sessions
@@ -69,10 +69,10 @@ documentation; it does not mean the surrounding phase is complete. The plan this
 
 - [ ] Pairing credentials persist via a HUKS-backed secure store; Android-style generation-rotation
       logic evaluated for HarmonyOS and removed where the backend makes it unnecessary.
-- [~] AsyncStorage HarmonyOS port: self-built `RNCAsyncStorage` bridge over `@ohos.data.preferences`
-      (ArkTS AnyThread module + required C++ `ArkTSTurboModule`); module resolves and bootstrap
-      `multiGet` verified on device. Write/merge verification pending a renderable home route
-      ([boot-evidence.md](./boot-evidence.md)).
+- [x] AsyncStorage HarmonyOS port: self-built `RNCAsyncStorage` bridge over `@ohos.data.preferences`
+      (ArkTS AnyThread module + required C++ `ArkTSTurboModule`); bootstrap `multiGet` verified on
+      device, and a setItem write round-trips to the physical Preferences file across an app
+      restart ([boot-evidence.md](./boot-evidence.md)).
 - [ ] LAN pairing, relay pairing, reconnection, and credential cleanup verified on real networks.
 - [ ] E2EE session over WebSocket verified against desktop.
 
