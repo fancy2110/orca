@@ -25,6 +25,7 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 }))
 vi.mock('react-native', () => ({
   AppState: { currentState: 'active', addEventListener: () => ({ remove: vi.fn() }) },
+  Platform: { OS: 'ios' },
   AccessibilityInfo: {
     addEventListener: () => ({ remove: vi.fn() }),
     isReduceMotionEnabled: async () => false

@@ -1,10 +1,17 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { readPushNotificationsPreference } from '../storage/preferences'
 import { shouldPresentNotificationOptIn } from './notification-opt-in-gate'
+
+const platformMock = vi.hoisted(() => ({ OS: 'ios' }))
 
 vi.mock('../storage/preferences', () => ({
   readPushNotificationsPreference: vi.fn()
 }))
+vi.mock('react-native', () => ({ Platform: platformMock }))
+
+beforeEach(() => {
+  platformMock.OS = 'ios'
+})
 
 describe('notification opt-in gate', () => {
   it('asks for push-service consent when no choice is saved, regardless of OS permission', async () => {
@@ -19,6 +26,12 @@ describe('notification opt-in gate', () => {
 
   it('does not prompt when the saved choice cannot be read', async () => {
     vi.mocked(readPushNotificationsPreference).mockResolvedValue({ value: null, loaded: false })
+    await expect(shouldPresentNotificationOptIn()).resolves.toBe(false)
+  })
+
+  it('never prompts on Harmony, where push delivery is unavailable', async () => {
+    platformMock.OS = 'harmony'
+    vi.mocked(readPushNotificationsPreference).mockResolvedValue({ value: null, loaded: true })
     await expect(shouldPresentNotificationOptIn()).resolves.toBe(false)
   })
 })
