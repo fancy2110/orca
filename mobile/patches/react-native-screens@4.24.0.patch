@@ -1,0 +1,57 @@
+diff --git a/src/components/ScreenContentWrapper.harmony.tsx b/src/components/ScreenContentWrapper.harmony.tsx
+new file mode 100644
+index 0000000..ef77017
+--- /dev/null
++++ b/src/components/ScreenContentWrapper.harmony.tsx
+@@ -0,0 +1,7 @@
++import React from 'react'
++import { View, type ViewProps } from 'react-native'
++
++// Harmony uses the JS navigation stack; match the web and Windows View fallback.
++export default function ScreenContentWrapper(props: ViewProps) {
++  return <View collapsable={false} {...props} />
++}
+diff --git a/src/components/ScreenStack.tsx b/src/components/ScreenStack.tsx
+index fdecb00..7f8ff36 100644
+--- a/src/components/ScreenStack.tsx
++++ b/src/components/ScreenStack.tsx
+@@ -1,6 +1,7 @@
+ 'use client';
+ 
+ import React, { PropsWithChildren } from 'react';
++import { View } from 'react-native';
+ import {
+   GestureDetectorBridge,
+   ScreensRefsHolder,
+@@ -9,6 +10,7 @@ import {
+   ScreenStackProps,
+ } from '../types';
+ import { GHContext, RNSScreensRefContext } from '../contexts';
++import { isNativePlatformSupported } from '../core';
+ import warnOnce from 'warn-once';
+ 
+ // Native components
+@@ -83,6 +85,23 @@ function ScreenStack(props: ScreenStackProps) {
+     goBackGesture,
+   );
+ 
++  // Harmony renders the JS stack: the Screen children already fall back to Views.
++  if (!isNativePlatformSupported) {
++    return (
++      <RNSScreensRefContext.Provider value={screensRefs}>
++        <ScreenGestureDetector
++          gestureDetectorBridge={gestureDetectorBridge}
++          goBackGesture={goBackGesture}
++          transitionAnimation={transitionAnimation}
++          screenEdgeGesture={screenEdgeGesture ?? false}
++          screensRefs={screensRefs}
++          currentScreenId={currentScreenId}>
++          <View {...rest}>{children}</View>
++        </ScreenGestureDetector>
++      </RNSScreensRefContext.Provider>
++    );
++  }
++
+   return (
+     <RNSScreensRefContext.Provider value={screensRefs}>
+       <ScreenGestureDetector
