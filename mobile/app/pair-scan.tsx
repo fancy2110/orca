@@ -8,7 +8,7 @@ import {
   type LayoutChangeEvent
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { CameraView, useCameraPermissions } from 'expo-camera'
+import { CameraView, useCameraPermissions as upstreamUseCameraPermissions } from 'expo-camera'
 import { useRouter } from 'expo-router'
 import { ChevronLeft, Clipboard as ClipboardIcon, QrCode } from 'lucide-react-native'
 import { decodePairingUrl, parsePairingCode } from '../src/transport/pairing'
@@ -26,6 +26,22 @@ import {
   mobileOnboardingDestination
 } from '../src/onboarding/mobile-onboarding-plan'
 import { pairScanStyles as styles } from '../src/pair-scan-styles'
+import { hostOs } from '../src/platform/host-os'
+
+// expo-camera has no Harmony build yet: route users to paste-code entry.
+const harmonyCameraPermission = {
+  status: 'denied',
+  expires: 'never',
+  granted: false,
+  canAskAgain: false
+} as const
+const useCameraPermissions =
+  hostOs() === 'harmony'
+    ? (): [typeof harmonyCameraPermission, () => Promise<typeof harmonyCameraPermission>] => [
+        harmonyCameraPermission,
+        async (): Promise<typeof harmonyCameraPermission> => harmonyCameraPermission
+      ]
+    : upstreamUseCameraPermissions
 
 // Why: see pair-confirm.tsx — cap initial-pair "Connecting…" so a broken
 // route surfaces as a real error with the log visible instead of a
@@ -215,7 +231,8 @@ export default function PairScanScreen() {
   }
 
   if (!permission.granted) {
-    const canAskAgain = permission.canAskAgain !== false
+    const cameraUnavailable = hostOs() === 'harmony'
+    const canAskAgain = !cameraUnavailable && permission.canAskAgain !== false
     return (
       <View ref={setPairScanRootRef} style={[styles.container, containerPadding]}>
         <Pressable style={styles.backButton} onPress={() => router.back()}>
@@ -227,16 +244,25 @@ export default function PairScanScreen() {
           </Text>
           <Text style={styles.subtitle}>
             {canAskAgain
-              ? 'Scan the QR code from Orca on your desktop, or paste the pairing code instead.'
-              : 'Enable camera access in Settings, or paste the pairing code instead.'}
+              ? 'Scan the QR code from Orca on desktop, or paste the pairing code instead.'
+              : cameraUnavailable
+                ? 'Camera scanning is not available on this device yet. Paste the pairing code shown under the desktop QR instead.'
+                : 'Enable camera access in Settings, or paste the pairing code instead.'}
           </Text>
           <Pressable
             style={styles.primaryButton}
-            onPress={canAskAgain ? requestPermission : () => void Linking.openSettings()}
+            onPress={
+              canAskAgain
+                ? requestPermission
+                : cameraUnavailable
+                  ? () => setPasteVisible(true)
+                  : () => void Linking.openSettings()
+            }
           >
             {canAskAgain && <QrCode size={16} color={colors.bgBase} />}
+            {cameraUnavailable && <ClipboardIcon size={16} color={colors.bgBase} />}
             <Text style={styles.primaryButtonText}>
-              {canAskAgain ? 'Continue' : 'Open Settings'}
+              {canAskAgain ? 'Continue' : cameraUnavailable ? 'Paste code' : 'Open Settings'}
             </Text>
           </Pressable>
           <Pressable
