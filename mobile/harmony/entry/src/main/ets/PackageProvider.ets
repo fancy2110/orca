@@ -3,6 +3,7 @@ import { createRNOHPackages as createRNOHPackagesAutolinking } from './RNOHPacka
 import { ExpoHarmonyPackage } from './expoHarmony/ExpoHarmonyPackage';
 import { AsyncStoragePackage } from './asyncStorage/AsyncStoragePackage';
 import { SecureRandomPackage } from './secureRandom/SecureRandomPackage';
+import { KeychainPackage } from './keychain/KeychainPackage';
 
 export function getRNOHPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -10,5 +11,6 @@ export function getRNOHPackages(ctx: RNPackageContext): RNPackage[] {
     new ExpoHarmonyPackage(ctx),
     new AsyncStoragePackage(ctx),
     new SecureRandomPackage(ctx),
+    new KeychainPackage(ctx),
   ];
 }

@@ -4,6 +4,7 @@
 #include "expoHarmony/ExpoHarmonyPackage.h"
 #include "asyncStorage/AsyncStoragePackage.h"
 #include "secureRandom/SecureRandomPackage.h"
+#include "keychain/KeychainPackage.h"
 
 using namespace rnoh;
 
@@ -14,5 +15,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
   packages.push_back(std::make_shared<ExpoHarmonyPackage>(ctx));
   packages.push_back(std::make_shared<AsyncStoragePackage>(ctx));
   packages.push_back(std::make_shared<SecureRandomPackage>(ctx));
+  packages.push_back(std::make_shared<KeychainPackage>(ctx));
   return packages;
 }
