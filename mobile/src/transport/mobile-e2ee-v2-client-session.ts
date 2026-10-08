@@ -1,4 +1,4 @@
-import * as ExpoCrypto from 'expo-crypto'
+import { getSecureRandomBytes } from './secure-random'
 import {
   encodeMobileE2EEV2Transcript,
   validateMobileE2EEV2Handshake,
@@ -36,7 +36,7 @@ export class MobileE2EEV2ClientSession {
     clientKeyPair?: { publicKey: Uint8Array; secretKey: Uint8Array }
   }): MobileE2EEV2ClientSession {
     const keyPair = args.clientKeyPair ?? generateKeyPair()
-    const clientNonce = args.clientNonce ?? ExpoCrypto.getRandomBytes(32)
+    const clientNonce = args.clientNonce ?? getSecureRandomBytes(32)
     if (clientNonce.length !== 32) {
       throw new Error(`Invalid client nonce length: ${clientNonce.length}`)
     }

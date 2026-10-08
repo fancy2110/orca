@@ -1,4 +1,4 @@
-import * as ExpoCrypto from 'expo-crypto'
+import { getSecureRandomBytes } from '../transport/secure-random'
 import { encodeBase64Url } from '../transport/mobile-endpoint-supervisor-support'
 import { BRIDGE_READY_RETRY_MAX_MS } from './bridge/bridge-client-init-handshake'
 import type { GenerationStore } from './generation-store'
@@ -37,7 +37,7 @@ export type MobileWebShellRuntime = {
 export function createMobileWebShellRuntime(): MobileWebShellRuntime {
   return {
     createStore: processGenerationStore,
-    mintSessionId: () => encodeBase64Url(ExpoCrypto.getRandomBytes(SESSION_ID_BYTES)),
+    mintSessionId: () => encodeBase64Url(getSecureRandomBytes(SESSION_ID_BYTES)),
     now: Date.now,
     setTimer: (run, delayMs) => {
       const handle = setTimeout(run, delayMs)

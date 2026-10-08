@@ -1,4 +1,4 @@
-import * as ExpoCrypto from 'expo-crypto'
+import { getSecureRandomBytes } from './secure-random'
 import type {
   DeviceCredentialInstalled,
   MobileRelayEndpoint,
@@ -56,7 +56,7 @@ export async function upgradeDirectMobileRelay(args: {
     writeBundle: writeMobileRelayCredentialBundle,
     setRelayRouting,
     deleteBundle: deleteMobileRelayCredentialBundle,
-    randomBytes: ExpoCrypto.getRandomBytes,
+    randomBytes: getSecureRandomBytes,
     ...args.dependencies
   }
   let journal = await dependencies.readJournal(args.host.id)

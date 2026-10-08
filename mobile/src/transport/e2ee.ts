@@ -3,19 +3,14 @@
 // base64([24-byte nonce][ciphertext]) over WebSocket text frames; terminal
 // stream frames use the raw byte bundle.
 import nacl from 'tweetnacl'
-import * as ExpoCrypto from 'expo-crypto'
 import { decodeBase64Bytes, encodeBase64Bytes } from './base64-byte-codec'
+import { installNaclPrng } from './nacl-prng'
 
-// Why: Hermes (React Native's JS engine) lacks crypto.getRandomValues,
-// which tweetnacl requires. expo-crypto provides a native secure RNG
-// that works in Expo Go without a custom dev build.
-nacl.setPRNG((_x: Uint8Array, n: number) => {
-  const bytes = ExpoCrypto.getRandomBytes(n)
-  _x.set(bytes)
-})
+// Hermes lacks crypto.getRandomValues, which tweetnacl requires.
+installNaclPrng(nacl)
 
 // Why: tweetnacl uses `instanceof Uint8Array` checks internally. On Hermes,
-// values from native modules (expo-crypto), TextEncoder, or typed array
+// values from native modules, TextEncoder, or typed array
 // operations can return objects that fail this check despite being
 // functionally identical. Wrapping with `new Uint8Array(x)` guarantees
 // the correct prototype chain.

@@ -3,6 +3,7 @@
 #include "generated/RNOHGeneratedPackage.h"
 #include "expoHarmony/ExpoHarmonyPackage.h"
 #include "asyncStorage/AsyncStoragePackage.h"
+#include "secureRandom/SecureRandomPackage.h"
 
 using namespace rnoh;
 
@@ -12,5 +13,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
   packages.push_back(std::make_shared<RNOHGeneratedPackage>(ctx));
   packages.push_back(std::make_shared<ExpoHarmonyPackage>(ctx));
   packages.push_back(std::make_shared<AsyncStoragePackage>(ctx));
+  packages.push_back(std::make_shared<SecureRandomPackage>(ctx));
   return packages;
 }

@@ -1,4 +1,4 @@
-import * as ExpoCrypto from 'expo-crypto'
+import { getSecureRandomBytes } from './secure-random'
 import type { ConnectionLogSink, ForegroundNudgeReason, HostProfile } from './types'
 import type { MobileRelayEndpoint } from '../../../src/shared/mobile-relay-credential-contract'
 import { connect } from './rpc-client'
@@ -55,7 +55,7 @@ export function startMobileEndpointLifecycle(
         upgradeDirectMobileRelay({
           client,
           host,
-          dependencies: { randomBytes: ExpoCrypto.getRandomBytes }
+          dependencies: { randomBytes: getSecureRandomBytes }
         }),
       onUpgraded: ({ relay }) => startSupervisor(relay)
     })
@@ -108,7 +108,7 @@ function createSupervisor(
     setRelayRouting,
     onLog,
     now: Date.now,
-    randomBytes: ExpoCrypto.getRandomBytes,
+    randomBytes: getSecureRandomBytes,
     setTimer: defaultScheduleTimer,
     clearTimer: defaultCancelTimer
   })

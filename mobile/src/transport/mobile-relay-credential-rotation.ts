@@ -1,4 +1,4 @@
-import * as ExpoCrypto from 'expo-crypto'
+import { getSecureRandomBytes } from './secure-random'
 import type {
   DeviceResumeConfirmed,
   MobileRelayEndpoint
@@ -29,7 +29,7 @@ export async function rotateMobileRelayCredential(args: {
 }): Promise<RotationResult> {
   let bundle = args.bundle
   if (!bundle.pending) {
-    const randomBytes = args.randomBytes ?? ExpoCrypto.getRandomBytes
+    const randomBytes = args.randomBytes ?? getSecureRandomBytes
     const token = encodeBase64Url(randomBytes(32))
     bundle = MobileRelayCredentialBundleSchema.parse({
       ...bundle,

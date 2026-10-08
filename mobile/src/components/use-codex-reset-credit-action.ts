@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { Alert } from 'react-native'
-import * as ExpoCrypto from 'expo-crypto'
+import { randomUuid } from '../transport/secure-random'
 import type { CodexResetCreditExpectedScope } from '../../../src/shared/codex-reset-credit-scope'
 import type { RpcClient } from '../transport/rpc-client'
 import type { AccountsSnapshot } from './account-usage-state'
@@ -64,7 +64,7 @@ export function useCodexResetCreditAction({
         const result = await requestCodexResetCredit(client, {
           hostId,
           expectedScope,
-          createIdempotencyKey: () => ExpoCrypto.randomUUID()
+          createIdempotencyKey: () => randomUuid()
         })
         onSnapshot(result.snapshot)
         if ('status' in result) {
