@@ -78,7 +78,6 @@ export function MountedBottomDrawer({
     animateTo(0, BOTTOM_DRAWER_HIDE_DURATION_MS, () => {
       onHidden()
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible])
 
   useEffect(() => {

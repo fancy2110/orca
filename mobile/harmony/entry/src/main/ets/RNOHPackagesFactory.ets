@@ -4,12 +4,14 @@
  */
 import type { RNPackageContext, RNPackage } from '@rnoh/react-native-openharmony';
 import { SvgPackage } from '@react-native-oh-tpl/react-native-svg/ts';
+import { WebViewPackage } from '@react-native-oh-tpl/react-native-webview/ts';
 import RnohReactNativeHarmonyGestureHandlerPackage from '@react-native-oh-tpl/react-native-gesture-handler';
 import ReactNativeOhTplReactNativeScreensPackage from '@react-native-oh-tpl/react-native-screens';
 
 export function createRNOHPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SvgPackage(ctx),
+    new WebViewPackage(ctx),
     new RnohReactNativeHarmonyGestureHandlerPackage(ctx),
     new ReactNativeOhTplReactNativeScreensPackage(ctx),
   ];

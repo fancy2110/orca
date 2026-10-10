@@ -1,5 +1,15 @@
-import { useEffect, useEffectEvent, useReducer, type RefObject } from 'react'
+import { useCallback, useEffect, useReducer, useRef, type RefObject } from 'react'
 import { shouldAutoCreateInitialSessionTerminal } from './initial-session-terminal'
+
+// RNOH 0.82 ships react-native-renderer 19.1.1; useEffectEvent landed in 19.2.
+// Official polyfill shape; drop after the RNOH 0.84 bump.
+function useEffectEventCompat<Args extends unknown[], Return>(
+  fn: (...args: Args) => Return
+): (...args: Args) => Return {
+  const ref = useRef(fn)
+  ref.current = fn
+  return useCallback((...args: Args) => ref.current(...args), [])
+}
 
 type InitialSessionTerminalAutoCreateState = {
   autoCreatedForWorktree: string | null
@@ -46,10 +56,10 @@ export function useInitialSessionTerminalAutoCreate(
     stateRef,
     worktreeId
   } = args
-  // Why: the route re-creates both callbacks every render; useEffectEvent keeps them
-  // out of the deps without mutating a ref during render.
-  const consumeCreationRoute = useEffectEvent(args.consumeCreationRoute)
-  const createTerminal = useEffectEvent(args.createTerminal)
+  // Why: the route re-creates both callbacks every render; the compat event keeps
+  // them out of the deps without the effect re-running.
+  const consumeCreationRoute = useEffectEventCompat(args.consumeCreationRoute)
+  const createTerminal = useEffectEventCompat(args.createTerminal)
 
   useEffect(() => {
     if (

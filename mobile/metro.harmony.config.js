@@ -30,6 +30,7 @@ const expoHarmonyShims = {
   'expo-file-system': path.resolve(__dirname, '.expo-harmony/shims/expo-file-system'),
   'expo-haptics': path.resolve(__dirname, '.expo-harmony/shims/expo-haptics'),
   'expo-image-picker': path.resolve(__dirname, '.expo-harmony/shims/expo-image-picker'),
+  'expo-keep-awake': path.resolve(__dirname, '.expo-harmony/shims/expo-keep-awake'),
   'expo-notifications': path.resolve(__dirname, '.expo-harmony/shims/expo-notifications'),
   'expo-secure-store': path.resolve(__dirname, '.expo-harmony/shims/expo-secure-store')
 }
@@ -174,11 +175,42 @@ const uiStackRootModuleAliases = {
 }
 const resolveUiStackModuleAlias = (context, moduleName, platform) =>
   resolvePackageAlias(context, moduleName, platform, uiStackRootModuleAliases)
+// Bare import gets the tpl fork (WebView.harmony.tsx, ArkWeb-backed); the fork's
+// own react-native-webview/src/* imports must keep resolving to upstream shared JS.
+const harmonyWebViewEntry = path.resolve(
+  __dirname,
+  'node_modules/@react-native-oh-tpl/react-native-webview/src/index.ts'
+)
+const resolveHarmonyWebView = (context, moduleName, platform) => {
+  if (platform !== 'harmony' || moduleName !== 'react-native-webview') {
+    return null
+  }
+  return context.resolveRequest(context, harmonyWebViewEntry, platform)
+}
+// pnpm copies file: deps into .pnpm and won't re-copy without a version bump, so new
+// platform variants added to the workspace package are invisible. Read it from source.
+const localPackageAliases = {
+  '@orca/expo-two-way-audio': path.resolve(__dirname, 'packages/expo-two-way-audio')
+}
+const resolveLocalPackageAlias = (context, moduleName, platform) =>
+  resolvePackageAlias(context, moduleName, platform, localPackageAliases)
 const resolveExpoHarmonyShimInner = (context, moduleName, platform) => {
   const uiStackModuleAliasResolution = resolveUiStackModuleAlias(context, moduleName, platform)
 
   if (uiStackModuleAliasResolution) {
     return uiStackModuleAliasResolution
+  }
+
+  const localPackageAliasResolution = resolveLocalPackageAlias(context, moduleName, platform)
+
+  if (localPackageAliasResolution) {
+    return localPackageAliasResolution
+  }
+
+  const harmonyWebViewResolution = resolveHarmonyWebView(context, moduleName, platform)
+
+  if (harmonyWebViewResolution) {
+    return harmonyWebViewResolution
   }
 
   const paperShimResolution = resolvePaperShimToFabric(context, moduleName, platform)

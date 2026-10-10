@@ -333,8 +333,47 @@ globalThis.expo = {
   },
 };
 
+// Mirrors the string enum upstream PermissionsInterface.ts exports.
+const PermissionStatus = {
+  GRANTED: 'granted',
+  UNDETERMINED: 'undetermined',
+  DENIED: 'denied',
+};
+
+// Minimal port of upstream PermissionsHook.ts: enough for permission hooks to run.
+function createPermissionHook(methods) {
+  const { useCallback, useEffect, useRef, useState } = require('react');
+  return function usePermission(options) {
+    const [status, setStatus] = useState(null);
+    const isMounted = useRef(false);
+    const getPermission = useCallback(async () => {
+      const response = await methods.getMethod(options);
+      if (isMounted.current) setStatus(response);
+      return response;
+    }, [methods.getMethod]);
+    const requestPermission = useCallback(async () => {
+      const response = await methods.requestMethod(options);
+      if (isMounted.current) setStatus(response);
+      return response;
+    }, [methods.requestMethod]);
+    useEffect(() => {
+      if (options?.request) requestPermission();
+      else getPermission();
+    }, [getPermission, requestPermission, options?.request]);
+    useEffect(() => {
+      isMounted.current = true;
+      return () => {
+        isMounted.current = false;
+      };
+    }, []);
+    return [status, requestPermission, getPermission];
+  };
+}
+
 module.exports = {
   Platform,
+  PermissionStatus,
+  createPermissionHook,
   CodedError,
   UnavailabilityError,
   EventEmitter,

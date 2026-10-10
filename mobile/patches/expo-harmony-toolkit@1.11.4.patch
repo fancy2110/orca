@@ -1,0 +1,17 @@
+diff --git a/build/core/autolinking.js b/build/core/autolinking.js
+index 3a16e6ca8cbc5985f658980bb1780b34c3df46cb..087526b8e666be4a31af58b4299131bac3648a45 100644
+--- a/build/core/autolinking.js
++++ b/build/core/autolinking.js
+@@ -358,6 +358,12 @@ async function readPreservedHarmonyRootDependencies(projectRoot) {
+     return preservedDependencies;
+ }
+ async function resolveHarmonyAdapterHarDependency(projectRoot, adapter) {
++    // Repo-vendored HAR overrides node_modules: pnpm cannot apply binary patches,
++    // and the shipped webview HAR was codegen'd for RNOH 0.72 while the app runs 0.82.
++    const vendoredHarPath = path_1.default.join(projectRoot, 'harmony', 'local-hars', adapter.harmonyHarFileName);
++    if (await fs_extra_1.default.pathExists(vendoredHarPath)) {
++        return `file:${path_1.default.relative(path_1.default.join(projectRoot, 'harmony'), vendoredHarPath).replace(/\\/g, '/')}`;
++    }
+     const adapterRoot = path_1.default.join(projectRoot, 'node_modules', ...adapter.adapterPackageName.split('/'));
+     const harPath = path_1.default.join(adapterRoot, 'harmony', adapter.harmonyHarFileName);
+     if (!(await fs_extra_1.default.pathExists(harPath))) {

@@ -6,12 +6,14 @@
 #pragma once
 #include "RNOH/Package.h"
 #include "SVGPackage.h"
+#include "WebViewPackage.h"
 #include "RnohReactNativeHarmonyGestureHandlerPackage.h"
 #include "ScreensPackage.h"
 
 std::vector<rnoh::Package::Shared> createRNOHPackages(const rnoh::Package::Context &ctx) {
   return {
     std::make_shared<rnoh::SVGPackage>(ctx),
+    std::make_shared<rnoh::WebViewPackage>(ctx),
     std::make_shared<rnoh::RnohReactNativeHarmonyGestureHandlerPackage>(ctx),
     std::make_shared<ScreensPackage>(ctx),
   };

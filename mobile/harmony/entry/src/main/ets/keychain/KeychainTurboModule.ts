@@ -13,6 +13,11 @@ const STORE_NAME = 'orcaPairingKeychain'
 const NONCE_BYTES = 12
 const GCM_TAG_BYTES = 16
 
+const INACCESSIBLE_KEY_CODES = [
+  huks.HuksExceptionErrCode.HUKS_ERR_CODE_ITEM_NOT_EXIST,
+  huks.HuksExceptionErrCode.HUKS_ERR_CODE_EXTERNAL_ERROR
+]
+
 export class KeychainTurboModule extends AnyThreadTurboModule {
   public static readonly NAME = 'OrcaKeychain' as const
 
@@ -28,8 +33,20 @@ export class KeychainTurboModule extends AnyThreadTurboModule {
   async setItem(key: string, value: string): Promise<void> {
     await this.keyPromise
     const prefs = await this.prefsPromise
-    await prefs.put(key, await this.encrypt(value))
-    prefs.flush()
+    try {
+      await prefs.put(key, await this.encrypt(value))
+      prefs.flush()
+    } catch (error) {
+      throw this.describeBusinessError(error, 'setItem')
+    }
+  }
+
+  // RNOH rejects promises with the thrown value; a raw BusinessError fails its
+  // "reject must be string / have string message" check and redboxes.
+  private describeBusinessError(error: unknown, context: string): Error {
+    // SAFETY: HUKS/Preferences document their rejections as the global BusinessError.
+    const err = error as BusinessError
+    return new Error(`${context}: ${err.code} ${err.message ?? ''}`)
   }
 
   async getItem(key: string): Promise<string | null> {
@@ -49,8 +66,12 @@ export class KeychainTurboModule extends AnyThreadTurboModule {
 
   async deleteItem(key: string): Promise<void> {
     const prefs = await this.prefsPromise
-    await prefs.delete(key)
-    prefs.flush()
+    try {
+      await prefs.delete(key)
+      prefs.flush()
+    } catch (error) {
+      throw this.describeBusinessError(error, 'deleteItem')
+    }
   }
 
   private async ensureKey(): Promise<void> {
@@ -62,8 +83,11 @@ export class KeychainTurboModule extends AnyThreadTurboModule {
     } catch (error) {
       // SAFETY: HUKS documents its rejections as the global BusinessError.
       const err = error as BusinessError
-      if (err.code !== huks.HuksExceptionErrCode.HUKS_ERR_CODE_ITEM_NOT_EXIST) {
-        throw error
+      // Debug reinstalls change the app access token: the key file survives but
+      // HksProcessIdentityVerify denies it as EXTERNAL_ERROR. The old ciphertext is
+      // unrecoverable, so regenerate. Production updates keep signing identity.
+      if (!INACCESSIBLE_KEY_CODES.includes(err.code)) {
+        throw this.describeBusinessError(error, 'key probe')
       }
     }
     const properties: huks.HuksParam[] = [
@@ -78,7 +102,11 @@ export class KeychainTurboModule extends AnyThreadTurboModule {
       { tag: huks.HuksTag.HUKS_TAG_BLOCK_MODE, value: huks.HuksCipherMode.HUKS_MODE_GCM },
       { tag: huks.HuksTag.HUKS_TAG_PADDING, value: huks.HuksKeyPadding.HUKS_PADDING_NONE }
     ]
-    await huks.generateKeyItem(KEY_ALIAS, { properties })
+    try {
+      await huks.generateKeyItem(KEY_ALIAS, { properties })
+    } catch (error) {
+      throw this.describeBusinessError(error, 'key generation')
+    }
   }
 
   private async encrypt(plaintext: string): Promise<string> {

@@ -2,7 +2,7 @@
 
 Status: implementation and validation in progress.
 
-Last updated: 2026-10-08.
+Last updated: 2026-10-09.
 
 A checked item means evidence exists in code, tests, real-device verification, or release
 documentation; it does not mean the surrounding phase is complete. The plan this tracks is
@@ -57,18 +57,26 @@ documentation; it does not mean the surrounding phase is complete. The plan this
 
 ## 3. Terminal and sessions
 
-- [ ] ArkWeb WebView host loads the generated xterm bundle.
-- [ ] Terminal subscription streams output and Live/command-bar input reaches the desktop.
+- [x] ArkWeb WebView host loads the generated xterm bundle — the tpl WebView package's
+      missing ArkTS builder registration is supplied app-side by `ArkWebViewPackage`
+      ([terminal-session-evidence.md](./terminal-session-evidence.md)).
+- [x] Terminal subscription streams output and Live/command-bar input reaches the desktop
+      (mock server: `terminal.subscribe` plus five per-keystroke `terminal.send` calls
+      echoed back; scrollback and echo screenshotted in the evidence doc).
 - [ ] WebGL2 addon attaches; context loss routes through the existing recovery path.
-- [ ] `disableWebGL` / shield security mode verified: terminal falls back to the DOM renderer and
-      stays usable.
+- [x] DOM renderer with no WebGL stays fully usable — ArkWeb on the emulator returns `null`
+      for both GL contexts, so the whole subscribe/render/input chain above was exercised on
+      the DOM renderer. The explicit `disableWebGL` / shield *toggle* still needs a GPU
+      device to test ([terminal-session-evidence.md](./terminal-session-evidence.md)).
 - [ ] Chat UI sessions, tab management, and quick commands verified on device.
 - [ ] File tree and file preview open from mobile.
 
 ## 4. Secure storage and transport
 
-- [ ] Pairing credentials persist via a HUKS-backed secure store; Android-style generation-rotation
-      logic evaluated for HarmonyOS and removed where the backend makes it unnecessary.
+- [x] Pairing credentials persist via a HUKS-backed secure store (OrcaKeychain TurboModule,
+      AES-256-GCM key in HUKS + ciphertext in Preferences); the Android generation-rotation
+      logic is not ported — HUKS key material never hits the JS layer, so alias rotation has no
+      failure mode to recover from.
 - [x] AsyncStorage HarmonyOS port: self-built `RNCAsyncStorage` bridge over `@ohos.data.preferences`
       (ArkTS AnyThread module + required C++ `ArkTSTurboModule`); bootstrap `multiGet` verified on
       device, and a setItem write round-trips to the physical Preferences file across an app
