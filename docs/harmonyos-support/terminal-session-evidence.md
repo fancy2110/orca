@@ -67,12 +67,27 @@ After typing `hello` in Live input — five echo lines, `hello` composed in the 
 
 ![terminal input echo](./images/terminal-input-echo.png)
 
+## Quick commands
+
+With the `terminal.quick-commands.v1` capability advertised by the mock:
+
+- Tapping the quick-commands button issues `settings.getTerminalQuickCommands`; the sheet
+  renders the normalized rows (mock served one global command, "List files" / `ls -la`).
+- Launching it does not type into the existing tab. The client sends
+  `session.tabs.createTerminal` carrying `command: "ls -la"` and
+  `startupCommandDelivery: "shell-ready"` (logged verbatim), then the desktop runs the
+  command once the new shell is ready and streams the output back. The mock replied on the
+  new terminal's stream; the rendered transcript shows `ls -la` echoed at the prompt,
+  `total 8`, the `.`/`..`/`package.json` listing, and a fresh prompt:
+
+![quick command execution](./images/quick-command-execution.png)
+
 ## Scope not covered here
 
 - The emulator cannot create any GL context, so **WebGL2 addon attachment and context-loss
   recovery are unverified** and need a GPU-capable real device; whether the GL `null` is an
   emulator-GPU limit or a general ArkWeb constraint is likewise unresolved until then.
 - The DOM path above was forced by "host has no GL"; the explicit `disableWebGL` / shield
-  toggle, chat sessions, tab management, quick commands, and file tree/preview remain open.
+  toggle, chat sessions, tab management, and file tree/preview remain open.
 - The pairing leg here terminates at a local mock over loopback; real-network LAN/relay
   pairing and E2EE are section 4.

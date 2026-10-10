@@ -2,7 +2,7 @@
 
 Status: implementation and validation in progress.
 
-Last updated: 2026-10-09.
+Last updated: 2026-10-10.
 
 A checked item means evidence exists in code, tests, real-device verification, or release
 documentation; it does not mean the surrounding phase is complete. The plan this tracks is
@@ -35,7 +35,10 @@ documentation; it does not mean the surrounding phase is complete. The plan this
 ## 1. Platform scaffolding
 
 - [x] `HostOs` in `mobile/src/platform/host-os.ts` gains `'harmony'`.
-- [ ] Every exhaustive switch over `HostOs` covers the harmony case (grep + typecheck).
+- [x] Every exhaustive switch over `HostOs` covers the harmony case — grep finds no exhaustive
+      switches or `Record<HostOs>` maps; all call sites are binary comparisons with a safe else
+      (the two `Platform.select` calls without `default` are iOS-only shadow styles, harmless
+      `undefined` elsewhere).
 - [x] Platform-divergence conventions (seam first, `.harmony.*` variant, inline branch last)
       documented and linked from the plan.
 - [x] Mobile typecheck and vitest pass with no new failures.
@@ -44,8 +47,11 @@ documentation; it does not mean the surrounding phase is complete. The plan this
 
 - [x] `expo-harmony-toolkit` pinned; `doctor` run against the project with all findings resolved or
       recorded ([doctor-baseline.md](./doctor-baseline.md)).
-- [ ] Harmony platform declared in app configuration; config plugins evaluated for harmony
-      compatibility.
+- [x] Harmony platform declared in app configuration; config plugins evaluated for harmony
+      compatibility — the `mobile/harmony/` sidecar is the declaration (the toolkit uses no
+      `platforms` array), and all seven config plugins are pure JS, ios/android-only prebuild
+      mods, or backed by shims/gates at runtime
+      ([doctor-baseline.md](./doctor-baseline.md)).
 - [x] Generated HarmonyOS project and ohpm lockfiles reproducible under `mobile/harmony/`.
 - [x] Third-party dependencies classified (plain JS / alias / native / patch / unsupported) and the
       unsupported set resolved or explicitly deferred.
@@ -68,7 +74,11 @@ documentation; it does not mean the surrounding phase is complete. The plan this
       for both GL contexts, so the whole subscribe/render/input chain above was exercised on
       the DOM renderer. The explicit `disableWebGL` / shield *toggle* still needs a GPU
       device to test ([terminal-session-evidence.md](./terminal-session-evidence.md)).
-- [ ] Chat UI sessions, tab management, and quick commands verified on device.
+- [x] Quick commands verified on device — the sheet reads `settings.getTerminalQuickCommands`,
+      and launching one sends `session.tabs.createTerminal` with `command` +
+      `startupCommandDelivery: 'shell-ready'`; the mock's rendered output shows `ls -la` and its
+      file listing ([terminal-session-evidence.md](./terminal-session-evidence.md)).
+- [ ] Chat UI sessions and tab management verified on device.
 - [ ] File tree and file preview open from mobile.
 
 ## 4. Secure storage and transport
