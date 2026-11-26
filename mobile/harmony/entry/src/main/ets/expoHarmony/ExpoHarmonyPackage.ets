@@ -11,6 +11,12 @@ import { ExpoHarmonyFileSystemTurboModule } from './ExpoHarmonyFileSystemTurboMo
 import { ExpoHarmonyImagePickerTurboModule } from './ExpoHarmonyImagePickerTurboModule';
 import { ExpoHarmonyLocationTurboModule } from './ExpoHarmonyLocationTurboModule';
 import { ExpoHarmonyCameraTurboModule } from './ExpoHarmonyCameraTurboModule';
+import { ExpoHarmonyDocumentPickerTurboModule } from './ExpoHarmonyDocumentPickerTurboModule';
+import { ExpoHarmonyImageManipulatorTurboModule } from './ExpoHarmonyImageManipulatorTurboModule';
+import { ExpoHarmonyClipboardTurboModule } from './ExpoHarmonyClipboardTurboModule';
+import { ExpoHarmonyTwoWayAudioTurboModule } from './ExpoHarmonyTwoWayAudioTurboModule';
+import { ExpoHarmonyKeepAwakeTurboModule } from './ExpoHarmonyKeepAwakeTurboModule';
+import { ExpoHarmonyNotificationsTurboModule } from './ExpoHarmonyNotificationsTurboModule';
 
 export class ExpoHarmonyPackage extends RNOHPackage {
   override getAnyThreadTurboModuleFactoryByNameMap(): Map<
@@ -25,6 +31,22 @@ export class ExpoHarmonyPackage extends RNOHPackage {
       .set(
         ExpoHarmonyLocationTurboModule.NAME,
         (ctx) => new ExpoHarmonyLocationTurboModule(ctx),
+      )
+      .set(
+        ExpoHarmonyImageManipulatorTurboModule.NAME,
+        (ctx) => new ExpoHarmonyImageManipulatorTurboModule(ctx),
+      )
+      .set(
+        ExpoHarmonyClipboardTurboModule.NAME,
+        (ctx) => new ExpoHarmonyClipboardTurboModule(ctx),
+      )
+      .set(
+        ExpoHarmonyTwoWayAudioTurboModule.NAME,
+        (ctx) => new ExpoHarmonyTwoWayAudioTurboModule(ctx),
+      )
+      .set(
+        ExpoHarmonyKeepAwakeTurboModule.NAME,
+        (ctx) => new ExpoHarmonyKeepAwakeTurboModule(ctx),
       );
   }
 
@@ -40,6 +62,14 @@ export class ExpoHarmonyPackage extends RNOHPackage {
       .set(
         ExpoHarmonyCameraTurboModule.NAME,
         (ctx) => new ExpoHarmonyCameraTurboModule(ctx),
+      )
+      .set(
+        ExpoHarmonyDocumentPickerTurboModule.NAME,
+        (ctx) => new ExpoHarmonyDocumentPickerTurboModule(ctx),
+      )
+      .set(
+        ExpoHarmonyNotificationsTurboModule.NAME,
+        (ctx) => new ExpoHarmonyNotificationsTurboModule(ctx),
       );
   }
 

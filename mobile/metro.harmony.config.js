@@ -27,8 +27,13 @@ const expoHarmonyShims = {
   ),
   'expo-camera': path.resolve(__dirname, '.expo-harmony/shims/expo-camera'),
   'expo-clipboard': path.resolve(__dirname, '.expo-harmony/shims/expo-clipboard'),
+  'expo-document-picker': path.resolve(__dirname, '.expo-harmony/shims/expo-document-picker'),
   'expo-file-system': path.resolve(__dirname, '.expo-harmony/shims/expo-file-system'),
   'expo-haptics': path.resolve(__dirname, '.expo-harmony/shims/expo-haptics'),
+  'expo-image-manipulator': path.resolve(
+    __dirname,
+    '.expo-harmony/shims/expo-image-manipulator'
+  ),
   'expo-image-picker': path.resolve(__dirname, '.expo-harmony/shims/expo-image-picker'),
   'expo-keep-awake': path.resolve(__dirname, '.expo-harmony/shims/expo-keep-awake'),
   'expo-notifications': path.resolve(__dirname, '.expo-harmony/shims/expo-notifications'),

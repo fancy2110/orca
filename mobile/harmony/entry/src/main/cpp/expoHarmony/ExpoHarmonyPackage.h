@@ -76,6 +76,29 @@ class JSI_EXPORT ExpoHarmonyFileSystemTurboModule : public ArkTSTurboModule {
     methodMap_["move"] = MethodMetadata{2, ARK_ASYNC_METHOD_CALLER(move)};
     methodMap_["download"] = MethodMetadata{
         3, ARK_ASYNC_METHOD_CALLER(download)};
+    // Sync primitives backing the expo-file-system next API (File/Directory); the app's media
+    // staging and image picker contracts are synchronous, matching iOS/Android bytesSync().
+    methodMap_["statPathSync"] = MethodMetadata{
+        1, ARK_METHOD_CALLER(statPathSync)};
+    methodMap_["mkdirPathSync"] = MethodMetadata{
+        2, ARK_METHOD_CALLER(mkdirPathSync)};
+    methodMap_["deletePathSync"] = MethodMetadata{
+        1, ARK_METHOD_CALLER(deletePathSync)};
+    methodMap_["movePathSync"] = MethodMetadata{
+        2, ARK_METHOD_CALLER(movePathSync)};
+    methodMap_["listPathSync"] = MethodMetadata{
+        1, ARK_METHOD_CALLER(listPathSync)};
+    methodMap_["readSandboxBase64Sync"] = MethodMetadata{
+        1, ARK_METHOD_CALLER(readSandboxBase64Sync)};
+    methodMap_["writeSandboxBase64Sync"] = MethodMetadata{
+        2, ARK_METHOD_CALLER(writeSandboxBase64Sync)};
+    // Picker URIs carry read-only temporary grants and live outside the sandbox.
+    methodMap_["statUriSync"] = MethodMetadata{
+        1, ARK_METHOD_CALLER(statUriSync)};
+    methodMap_["readUriBase64Sync"] = MethodMetadata{
+        1, ARK_METHOD_CALLER(readUriBase64Sync)};
+    methodMap_["copyUriToSandboxSync"] = MethodMetadata{
+        2, ARK_METHOD_CALLER(copyUriToSandboxSync)};
   }
 };
 
@@ -179,6 +202,142 @@ class JSI_EXPORT ExpoHarmonyCameraTurboModule : public ArkTSTurboModule {
   }
 };
 
+class JSI_EXPORT ExpoHarmonyDocumentPickerTurboModule : public ArkTSTurboModule {
+ public:
+  ExpoHarmonyDocumentPickerTurboModule(
+      const ArkTSTurboModule::Context ctx,
+      const std::string name)
+      : ArkTSTurboModule(ctx, name) {
+    methodMap_["getConstants"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(getConstants)};
+    methodMap_["pick"] = MethodMetadata{1, ARK_ASYNC_METHOD_CALLER(pick)};
+  }
+};
+
+class JSI_EXPORT ExpoHarmonyImageManipulatorTurboModule : public ArkTSTurboModule {
+ public:
+  ExpoHarmonyImageManipulatorTurboModule(
+      const ArkTSTurboModule::Context ctx,
+      const std::string name)
+      : ArkTSTurboModule(ctx, name) {
+    methodMap_["getConstants"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(getConstants)};
+    methodMap_["resizeToPng"] = MethodMetadata{
+        3, ARK_ASYNC_METHOD_CALLER(resizeToPng)};
+  }
+};
+
+class JSI_EXPORT ExpoHarmonyClipboardTurboModule : public ArkTSTurboModule {
+ public:
+  ExpoHarmonyClipboardTurboModule(
+      const ArkTSTurboModule::Context ctx,
+      const std::string name)
+      : ArkTSTurboModule(ctx, name) {
+    methodMap_["getConstants"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(getConstants)};
+    methodMap_["setString"] = MethodMetadata{
+        1, ARK_ASYNC_METHOD_CALLER(setString)};
+    methodMap_["getString"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(getString)};
+    methodMap_["hasString"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(hasString)};
+    methodMap_["setImage"] = MethodMetadata{
+        1, ARK_ASYNC_METHOD_CALLER(setImage)};
+    methodMap_["getImage"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(getImage)};
+    methodMap_["hasImage"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(hasImage)};
+  }
+};
+
+// Phase-6 dictation engine: OHAudio capture/playback behind the expo-two-way-audio
+// contract. toggleRecording is synchronous (it schedules the async start/stop and
+// returns the requested state immediately); lifecycle and permission calls are async.
+class JSI_EXPORT ExpoHarmonyTwoWayAudioTurboModule : public ArkTSTurboModule {
+ public:
+  ExpoHarmonyTwoWayAudioTurboModule(
+      const ArkTSTurboModule::Context ctx,
+      const std::string name)
+      : ArkTSTurboModule(ctx, name) {
+    methodMap_["getConstants"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(getConstants)};
+    methodMap_["initialize"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(initialize)};
+    methodMap_["tearDown"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(tearDown)};
+    methodMap_["restart"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(restart)};
+    methodMap_["isRecording"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(isRecording)};
+    methodMap_["toggleRecording"] = MethodMetadata{
+        1, ARK_METHOD_CALLER(toggleRecording)};
+    methodMap_["playPCMData"] = MethodMetadata{
+        1, ARK_ASYNC_METHOD_CALLER(playPCMData)};
+    methodMap_["bypassVoiceProcessing"] = MethodMetadata{
+        1, ARK_METHOD_CALLER(bypassVoiceProcessing)};
+    methodMap_["isPlaying"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(isPlaying)};
+    methodMap_["stopPlayback"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(stopPlayback)};
+    methodMap_["pausePlayback"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(pausePlayback)};
+    methodMap_["resumePlayback"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(resumePlayback)};
+    methodMap_["getMicrophoneModeIOS"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(getMicrophoneModeIOS)};
+    methodMap_["setMicrophoneModeIOS"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(setMicrophoneModeIOS)};
+    methodMap_["getMicrophonePermissionsAsync"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(getMicrophonePermissionsAsync)};
+    methodMap_["requestMicrophonePermissionsAsync"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(requestMicrophonePermissionsAsync)};
+  }
+};
+
+// expo-keep-awake backend: reference-counted background running lock.
+class JSI_EXPORT ExpoHarmonyKeepAwakeTurboModule : public ArkTSTurboModule {
+ public:
+  ExpoHarmonyKeepAwakeTurboModule(
+      const ArkTSTurboModule::Context ctx,
+      const std::string name)
+      : ArkTSTurboModule(ctx, name) {
+    methodMap_["getConstants"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(getConstants)};
+    methodMap_["activate"] = MethodMetadata{
+        1, ARK_ASYNC_METHOD_CALLER(activate)};
+    methodMap_["deactivate"] = MethodMetadata{
+        1, ARK_ASYNC_METHOD_CALLER(deactivate)};
+    methodMap_["isActive"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(isActive)};
+  }
+};
+
+// Phase-7 local notification engine over @ohos.notificationManager.
+class JSI_EXPORT ExpoHarmonyNotificationsTurboModule : public ArkTSTurboModule {
+ public:
+  ExpoHarmonyNotificationsTurboModule(
+      const ArkTSTurboModule::Context ctx,
+      const std::string name)
+      : ArkTSTurboModule(ctx, name) {
+    methodMap_["getConstants"] = MethodMetadata{
+        0, ARK_METHOD_CALLER(getConstants)};
+    methodMap_["getPermissionStatus"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(getPermissionStatus)};
+    methodMap_["requestPermission"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(requestPermission)};
+    methodMap_["present"] = MethodMetadata{
+        5, ARK_ASYNC_METHOD_CALLER(present)};
+    methodMap_["getPresented"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(getPresented)};
+    methodMap_["dismiss"] = MethodMetadata{
+        1, ARK_ASYNC_METHOD_CALLER(dismiss)};
+    methodMap_["dismissAll"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(dismissAll)};
+    methodMap_["getPushToken"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(getPushToken)};
+  }
+};
+
 class ExpoHarmonyTurboModuleFactoryDelegate : public TurboModuleFactoryDelegate {
  public:
   SharedTurboModule createTurboModule(Context ctx, const std::string& name)
@@ -194,6 +353,24 @@ class ExpoHarmonyTurboModuleFactoryDelegate : public TurboModuleFactoryDelegate 
     }
     if (name == "ExpoHarmonyCamera") {
       return std::make_shared<ExpoHarmonyCameraTurboModule>(ctx, name);
+    }
+    if (name == "ExpoHarmonyDocumentPicker") {
+      return std::make_shared<ExpoHarmonyDocumentPickerTurboModule>(ctx, name);
+    }
+    if (name == "ExpoHarmonyImageManipulator") {
+      return std::make_shared<ExpoHarmonyImageManipulatorTurboModule>(ctx, name);
+    }
+    if (name == "ExpoHarmonyClipboard") {
+      return std::make_shared<ExpoHarmonyClipboardTurboModule>(ctx, name);
+    }
+    if (name == "ExpoTwoWayAudio") {
+      return std::make_shared<ExpoHarmonyTwoWayAudioTurboModule>(ctx, name);
+    }
+    if (name == "ExpoHarmonyKeepAwake") {
+      return std::make_shared<ExpoHarmonyKeepAwakeTurboModule>(ctx, name);
+    }
+    if (name == "ExpoHarmonyNotifications") {
+      return std::make_shared<ExpoHarmonyNotificationsTurboModule>(ctx, name);
     }
 
     return nullptr;
