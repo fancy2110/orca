@@ -2,7 +2,7 @@
 
 Status: implementation and validation in progress.
 
-Last updated: 2026-10-10.
+Last updated: 2026-11-25.
 
 A checked item means evidence exists in code, tests, real-device verification, or release
 documentation; it does not mean the surrounding phase is complete. The plan this tracks is
@@ -96,25 +96,44 @@ documentation; it does not mean the surrounding phase is complete. The plan this
 
 ## 5. Media selection
 
-- [ ] Image picker (single and multiple), document picker, and clipboard image verified.
-- [ ] Image manipulation (resize/compress) ported for clipboard and attachment paths.
-- [ ] Chunked image upload verified against the desktop RPC.
+- [x] Image picker (single and multiple) and document picker implemented; both system
+      pickers verified opening on the emulator with the permission/limited-access flow
+      (2026-11-25, see media-selection-evidence.md). Selecting and uploading an actual
+      asset is unverified: the emulator has an empty Gallery and no seeded Recent files.
+- [x] Image manipulation (resize/PNG re-encode) ported to an ArkTS ImageKit module behind
+      an `expo-image-manipulator` shim, and the in-memory clipboard stub replaced with the
+      real system pasteboard (`@ohos.pasteboard`). Clipboard-image paste and the downscale
+      trigger still need a device with an image already on the pasteboard.
+- [ ] Chunked image upload verified against the desktop RPC (pipeline unchanged; blocked
+      on selecting a real asset from a populated media library).
 
 ## 6. Dictation
 
-- [ ] `expo-two-way-audio` gains a HarmonyOS implementation (OHAudio, 16 kHz PCM capture and
-      playback) with the existing JS contract unchanged.
-- [ ] Microphone permission and keep-awake behavior verified.
+- [x] `expo-two-way-audio` gains a HarmonyOS implementation (OHAudio `AudioCapturer`/
+      `AudioRenderer`, 16 kHz/16-bit/mono PCM) behind the unchanged JS contract, including an
+      `expo-keep-awake` runningLock backend; verified on the emulator that the microphone
+      permission prompt opens, the OHAudio capturer runs a create→start→stop lifecycle, and the
+      keep-awake lock is taken (2026-11-25, see dictation-evidence.md).
+- [x] Microphone permission and keep-awake behavior verified (permission dialog, runningLock
+      created with the app tag; acoustic capture/recognition is hardware-only).
 - [ ] End-to-end dictation: device capture → desktop recognition → transcript inserted in chat and
-      Live modes.
+      Live modes. The headless emulator has no microphone, so real PCM content and the recognition
+      round trip remain a real-device check; event plumbing and byte normalization are unit-tested.
 
 ## 7. Push notifications
 
-- [ ] HarmonyOS app obtains a Push Kit token and registers it through the existing RPC.
-- [ ] `expo-notifications` call sites split to Push Kit behavior on harmony; notification permission
-      flow implemented.
+- [ ] HarmonyOS app obtains a Push Kit token and registers it through the existing RPC. Token
+      calls currently reject with `ERR_EXPO_HARMONY_PUSH_UNAVAILABLE` so registration degrades to
+      null; needs AGC configuration plus the cloud provider (7c).
+- [x] `expo-notifications` no longer throws on harmony: a local
+      `@ohos.notificationManager` engine (`ExpoHarmonyNotifications`) backs permission status,
+      `scheduleNotificationAsync`/present, the active-notification ledger, and dismiss; the
+      throwing Proxy shim was replaced and the permission flow is device-verified (2026-11-25,
+      notifications-evidence.md).
 - [ ] `cloud/apps/push` gains a Push Kit provider (server REST, 4096-byte payload budget).
 - [ ] Agent-finished and attention notifications arrive end to end; taps route to the right panel.
+      Local display primitives are done; the socket→local presentation path and Want tap routing
+      land with the Push Kit provider, since background/closed delivery is what requires AGC.
 - [ ] Dismissal behavior matches the iOS ledger semantics using HarmonyOS-appropriate storage.
 
 ## 8. mobile-web-shell container
