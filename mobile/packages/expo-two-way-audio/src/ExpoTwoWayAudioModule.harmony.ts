@@ -1,4 +1,5 @@
-import { PermissionStatus, type PermissionResponse } from 'expo-modules-core'
+import { DeviceEventEmitter, TurboModuleRegistry } from 'react-native'
+import type { PermissionResponse } from 'expo-modules-core'
 
 type EventSubscription = {
   remove: () => void
@@ -6,50 +7,79 @@ type EventSubscription = {
 
 type ExpoTwoWayAudioHarmonyModule = {
   initialize: () => Promise<boolean>
-  playPCMData: (audioData: Uint8Array) => void
+  playPCMData: (audioData: Uint8Array) => Promise<void>
   bypassVoiceProcessing: (bypass: boolean) => void
   toggleRecording: (val: boolean) => boolean
   isRecording: () => boolean
-  tearDown: () => void
-  restart: () => void
+  tearDown: () => Promise<void>
+  restart: () => Promise<void>
   getMicrophonePermissionsAsync: () => Promise<PermissionResponse>
   requestMicrophonePermissionsAsync: () => Promise<PermissionResponse>
   getMicrophoneModeIOS: () => null
   setMicrophoneModeIOS: () => void
   isPlaying: () => boolean
-  stopPlayback: () => void
-  pausePlayback: () => void
-  resumePlayback: () => void
-  addListener: (eventName: string, handler: (ev: unknown) => void) => EventSubscription
+  stopPlayback: () => Promise<void>
+  pausePlayback: () => Promise<void>
+  resumePlayback: () => Promise<void>
 }
 
-const deniedMicrophonePermission: PermissionResponse = {
-  status: PermissionStatus.DENIED,
-  expires: 'never',
-  granted: false,
-  canAskAgain: false
+const native = TurboModuleRegistry.get('ExpoTwoWayAudio') as ExpoTwoWayAudioHarmonyModule | null
+
+function requireNativeModule(methodName: string): ExpoTwoWayAudioHarmonyModule {
+  if (native) {
+    return native
+  }
+  throw new Error(
+    `ExpoTwoWayAudio.${methodName} is unavailable: the ExpoTwoWayAudio Turbo Module is not registered`
+  )
 }
 
-const noop = () => undefined
+// The ArkTS engine emits through RCTDeviceEventEmitter (emitDeviceEvent). Normalize the
+// payload here so the shared event contract — Uint8Array mic chunks, boolean recording,
+// string interruptions — is identical to iOS/Android regardless of the wire representation.
+function addListener(
+  eventName: string,
+  handler: (event: { data: unknown }) => void
+): EventSubscription {
+  const subscription = DeviceEventEmitter.addListener(eventName, (payload: { data?: unknown }) => {
+    const data =
+      payload && typeof payload === 'object' && 'data' in payload ? payload.data : payload
+    if (eventName === 'onMicrophoneData') {
+      const bytes = data instanceof Uint8Array ? data : new Uint8Array((data as ArrayBuffer) ?? [])
+      handler({ data: bytes as unknown as never })
+      return
+    }
+    handler({ data } as { data: never })
+  })
+  return {
+    remove: () => subscription.remove()
+  }
+}
 
-// Stub until the OHAudio native implementation (checklist phase 6 Dictation).
-const ExpoTwoWayAudioModule: ExpoTwoWayAudioHarmonyModule = {
-  initialize: async () => false,
-  playPCMData: noop,
-  bypassVoiceProcessing: noop,
-  toggleRecording: () => false,
-  isRecording: () => false,
-  tearDown: noop,
-  restart: noop,
-  getMicrophonePermissionsAsync: async () => deniedMicrophonePermission,
-  requestMicrophonePermissionsAsync: async () => deniedMicrophonePermission,
+// Real OHAudio binding implemented in the app's ExpoHarmonyTwoWayAudioTurboModule; this object
+// mirrors the expo module surface the dictation seam and hooks already consume.
+const ExpoTwoWayAudioModule = {
+  initialize: () => requireNativeModule('initialize').initialize(),
+  playPCMData: (audioData: Uint8Array) => requireNativeModule('playPCMData').playPCMData(audioData),
+  bypassVoiceProcessing: (bypass: boolean) =>
+    requireNativeModule('bypassVoiceProcessing').bypassVoiceProcessing(bypass),
+  toggleRecording: (val: boolean) => requireNativeModule('toggleRecording').toggleRecording(val),
+  isRecording: () => requireNativeModule('isRecording').isRecording(),
+  tearDown: () => requireNativeModule('tearDown').tearDown(),
+  restart: () => requireNativeModule('restart').restart(),
+  getMicrophonePermissionsAsync: () =>
+    requireNativeModule('getMicrophonePermissionsAsync').getMicrophonePermissionsAsync(),
+  requestMicrophonePermissionsAsync: () =>
+    requireNativeModule('requestMicrophonePermissionsAsync').requestMicrophonePermissionsAsync(),
   getMicrophoneModeIOS: () => null,
-  setMicrophoneModeIOS: noop,
-  isPlaying: () => false,
-  stopPlayback: noop,
-  pausePlayback: noop,
-  resumePlayback: noop,
-  addListener: () => ({ remove: noop })
+  setMicrophoneModeIOS: () => {
+    throw new Error('setMicrophoneModeIOS is only supported on iOS')
+  },
+  isPlaying: () => requireNativeModule('isPlaying').isPlaying(),
+  stopPlayback: () => requireNativeModule('stopPlayback').stopPlayback(),
+  pausePlayback: () => requireNativeModule('pausePlayback').pausePlayback(),
+  resumePlayback: () => requireNativeModule('resumePlayback').resumePlayback(),
+  addListener
 }
 
 export default ExpoTwoWayAudioModule
