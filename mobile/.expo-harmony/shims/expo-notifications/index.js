@@ -1,27 +1,193 @@
-'use strict';
+import { TurboModuleRegistry } from 'react-native'
+import { CodedError } from 'expo-modules-core'
 
-const { CodedError } = require('expo-modules-core');
+const NATIVE_MODULE_NAME = 'ExpoHarmonyNotifications'
+const NATIVE_MODULE = TurboModuleRegistry.get(NATIVE_MODULE_NAME)
 
-function createPreviewError() {
-  return new CodedError(
-    'ERR_EXPO_HARMONY_PREVIEW',
-    'expo-notifications is classified as experimental for Harmony, but no managed runtime shim has been wired yet.',
-  );
+export const DEFAULT_ACTION_IDENTIFIER = 'expo.modules.notifications.actions.DEFAULT'
+
+// Mirrors expo's Android importance values. Channels are an Android-only OS concept, so the
+// enum stays for call-site compatibility while setNotificationChannelAsync is a no-op here.
+export const AndroidImportance = {
+  UNKNOWN: 0,
+  NONE: 1,
+  MIN: 2,
+  LOW: 3,
+  DEFAULT: 4,
+  HIGH: 5,
+  MAX: 6
 }
 
-function unavailable() {
-  throw createPreviewError();
+function requireNativeModule(operationName) {
+  if (NATIVE_MODULE) {
+    return NATIVE_MODULE
+  }
+  throw new CodedError(
+    'ERR_EXPO_HARMONY_NATIVE_MODULE_MISSING',
+    `expo-notifications expected the ${NATIVE_MODULE_NAME} Turbo Module while running ${operationName}.`
+  )
 }
 
-module.exports = new Proxy(
-  {},
-  {
-    get(_target, propertyName) {
-      if (propertyName === '__esModule') {
-        return true;
-      }
+// expo permission status vocabulary, mapped from the native boolean enabled flag.
+function permissionResponse(granted, canAskAgain) {
+  return {
+    status: granted ? 'granted' : 'denied',
+    expires: 'never',
+    granted,
+    canAskAgain,
+    // Harmony has no Android-33-style provisional grant; an enabled status reflects user consent.
+    allowsFullScreenIntent: granted
+  }
+}
 
-      return unavailable;
-    },
-  },
-);
+export async function getPermissionsAsync() {
+  const result = await requireNativeModule('getPermissionsAsync').getPermissionStatus()
+  return permissionResponse(result.granted, result.canAskAgain)
+}
+
+export async function requestPermissionsAsync() {
+  const result = await requireNativeModule('requestPermissionsAsync').requestPermission()
+  return permissionResponse(result.granted, result.canAskAgain)
+}
+
+// Local presentation through @ohos.notificationManager. Resolves with the string identifier
+// the dismissal reconciliation later hands back to dismissNotificationAsync.
+export async function scheduleNotificationAsync(request) {
+  const identifier =
+    request?.identifier ?? `orca-${Date.now()}-${Math.random().toString(36).slice(2)}`
+  const content = request?.content ?? {}
+  const dataJson =
+    content.data !== undefined && content.data !== null ? JSON.stringify(content.data) : null
+  const sound = content.sound === 'default'
+  await requireNativeModule('scheduleNotificationAsync').present(
+    identifier,
+    content.title ?? '',
+    content.body ?? '',
+    dataJson,
+    sound
+  )
+  return identifier
+}
+
+function toExpoNotification(presented) {
+  return {
+    request: {
+      identifier: presented.request.identifier,
+      content: {
+        title: presented.request.content.title,
+        body: presented.request.content.body,
+        data: presented.request.content.data
+      },
+      // Local notifications are not remote pushes; the routing code treats a null trigger as local.
+      trigger: null
+    }
+  }
+}
+
+export async function getPresentedNotificationsAsync() {
+  const presented = await requireNativeModule('getPresentedNotificationsAsync').getPresented()
+  return presented.map(toExpoNotification)
+}
+
+export async function dismissNotificationAsync(identifier) {
+  await requireNativeModule('dismissNotificationAsync').dismiss(identifier)
+}
+
+export async function dismissAllNotificationsAsync() {
+  await requireNativeModule('dismissAllNotificationsAsync').dismissAll()
+}
+
+// Android-only channel management; Harmony notification slots are chosen per-publish instead.
+export async function setNotificationChannelAsync() {
+  return null
+}
+
+export async function getNotificationChannelAsync() {
+  return null
+}
+
+export async function deleteNotificationChannelAsync() {}
+
+// Push Kit token registration is gated on AGC configuration plus the cloud Huawei provider
+// (roadmap phase 7c). Reject so getDevicePushToken's try/catch records null rather than faking a
+// token the gateway cannot deliver to.
+export async function getDevicePushTokenAsync() {
+  throw new CodedError(
+    'ERR_EXPO_HARMONY_PUSH_UNAVAILABLE',
+    'Push Kit token registration is not available until the AGC/cloud provider lands.'
+  )
+}
+
+export async function getExpoPushTokenAsync() {
+  throw new CodedError(
+    'ERR_EXPO_HARMONY_PUSH_UNAVAILABLE',
+    'Expo push tokens are not supported on Harmony.'
+  )
+}
+
+// No Push Kit means no token rotations to report; satisfy the listener contract with a no-op.
+export function addPushTokenListener() {
+  return { remove: () => {} }
+}
+
+// JS-side handler/listener surface. Native remote-push delivery does not exist yet, but foreground
+// code paths can still register handlers and receive events posted through the local emitter.
+const notificationHandlers = new Set()
+const receivedListeners = new Set()
+const responseListeners = new Set()
+
+export function setNotificationHandler(handler) {
+  notificationHandlers.clear()
+  if (handler) {
+    notificationHandlers.add(handler)
+  }
+}
+
+export function addNotificationReceivedListener(listener) {
+  receivedListeners.add(listener)
+  return { remove: () => receivedListeners.delete(listener) }
+}
+
+export function addNotificationResponseReceivedListener(listener) {
+  responseListeners.add(listener)
+  return { remove: () => responseListeners.delete(listener) }
+}
+
+// Notification-tap routing through Want lands in phase 7b; until then there is no last response.
+export function getLastNotificationResponse() {
+  return null
+}
+
+export function clearLastNotificationResponse() {}
+
+// Background tasks belong to the Push Kit phase; the harmony dismissal task is already a no-op.
+export async function registerTaskAsync() {}
+export async function unregisterTaskAsync() {}
+export async function setNotificationCategoryAsync() {
+  return null
+}
+
+export default {
+  DEFAULT_ACTION_IDENTIFIER,
+  AndroidImportance,
+  getPermissionsAsync,
+  requestPermissionsAsync,
+  scheduleNotificationAsync,
+  getPresentedNotificationsAsync,
+  dismissNotificationAsync,
+  dismissAllNotificationsAsync,
+  setNotificationChannelAsync,
+  getNotificationChannelAsync,
+  deleteNotificationChannelAsync,
+  getDevicePushTokenAsync,
+  getExpoPushTokenAsync,
+  addPushTokenListener,
+  setNotificationHandler,
+  addNotificationReceivedListener,
+  addNotificationResponseReceivedListener,
+  getLastNotificationResponse,
+  clearLastNotificationResponse,
+  registerTaskAsync,
+  unregisterTaskAsync,
+  setNotificationCategoryAsync
+}
