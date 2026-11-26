@@ -1,4 +1,5 @@
 import fs from '@ohos.file.fs';
+import buffer from '@ohos.buffer';
 import { AnyThreadTurboModuleContext, AnyThreadTurboModule } from '@rnoh/react-native-openharmony/ts';
 
 type FileInfoOptions = {
@@ -220,6 +221,93 @@ export class ExpoHarmonyFileSystemTurboModule extends AnyThreadTurboModule {
     };
   }
 
+  // Sync primitives back the expo-file-system next API (File/Directory): the app's media staging
+  // and image-source picker contracts are synchronous, matching iOS/Android bytesSync(). RNOH
+  // supports sync calls only on AnyThread modules, hence this module.
+  statPathSync(path: string): { exists: boolean; isDirectory: boolean; size: number } {
+    const normalizedPath = this.normalizeSandboxPath(path);
+    const stat = this.getStatOrNullSync(normalizedPath);
+    if (!stat) {
+      return { exists: false, isDirectory: false, size: 0 };
+    }
+    return {
+      exists: true,
+      isDirectory: stat.isDirectory(),
+      size: Number(stat.size),
+    };
+  }
+
+  mkdirPathSync(path: string, intermediates: boolean): void {
+    const normalizedPath = this.normalizeSandboxPath(path);
+    fs.mkdirSync(normalizedPath, intermediates);
+  }
+
+  deletePathSync(path: string): void {
+    const normalizedPath = this.normalizeSandboxPath(path);
+    this.deleteInternalSync(normalizedPath);
+  }
+
+  movePathSync(from: string, to: string): void {
+    const fromPath = this.normalizeSandboxPath(from);
+    const toPath = this.normalizeSandboxPath(to);
+    const stat = fs.statSync(fromPath);
+    this.ensureParentDirectorySync(toPath);
+    if (stat.isDirectory()) {
+      fs.renameSync(fromPath, toPath);
+      return;
+    }
+    fs.moveFileSync(fromPath, toPath);
+  }
+
+  listPathSync(path: string): string[] {
+    const normalizedPath = this.normalizeSandboxPath(path);
+    return fs.listFileSync(normalizedPath);
+  }
+
+  readSandboxBase64Sync(path: string): string {
+    const normalizedPath = this.normalizeSandboxPath(path);
+    return buffer.from(this.readUriBytesSync(normalizedPath)).toString('base64');
+  }
+
+  writeSandboxBase64Sync(path: string, base64Contents: string): void {
+    const normalizedPath = this.normalizeSandboxPath(path);
+    this.ensureParentDirectorySync(normalizedPath);
+    const decoded = buffer.from(base64Contents, 'base64');
+    // A decoded Buffer may view a pooled ArrayBuffer larger than its content; copy into an
+    // exact-size buffer so writeSync never persists pool tail bytes.
+    const bytes = new ArrayBuffer(decoded.length);
+    new Uint8Array(bytes).set(
+      new Uint8Array(decoded.buffer, decoded.byteOffset, decoded.length),
+    );
+    const file = fs.openSync(
+      normalizedPath,
+      fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC,
+    );
+    try {
+      fs.writeSync(file.fd, bytes);
+    } finally {
+      fs.closeSync(file);
+    }
+  }
+
+  // Picker URIs (file://media/..., document provider URIs) live outside the sandbox and carry
+  // read-only temporary grants, so they get read-only entry points rather than relaxed sandbox
+  // validation.
+  statUriSync(uri: string): { isDirectory: boolean; size: number } {
+    const stat = fs.statSync(uri);
+    return { isDirectory: stat.isDirectory(), size: Number(stat.size) };
+  }
+
+  readUriBase64Sync(uri: string): string {
+    return buffer.from(this.readUriBytesSync(uri)).toString('base64');
+  }
+
+  copyUriToSandboxSync(uri: string, destinationPath: string): void {
+    const normalizedDestination = this.normalizeSandboxPath(destinationPath);
+    this.ensureParentDirectorySync(normalizedDestination);
+    fs.copyFileSync(uri, normalizedDestination);
+  }
+
   private get documentDirectoryPath(): string {
     return `${this.ctx.uiAbilityContext.filesDir}/expo-harmony/document`;
   }
@@ -236,6 +324,54 @@ export class ExpoHarmonyFileSystemTurboModule extends AnyThreadTurboModule {
   private ensureDirectorySync(directoryPath: string): void {
     if (!fs.accessSync(directoryPath)) {
       fs.mkdirSync(directoryPath, true);
+    }
+  }
+
+  private getStatOrNullSync(targetPath: string): fs.Stat | null {
+    try {
+      return fs.statSync(targetPath);
+    } catch (error) {
+      if (this.isNoSuchFileError(error)) {
+        return null;
+      }
+      throw error;
+    }
+  }
+
+  private ensureParentDirectorySync(targetPath: string): void {
+    const parentPath = this.getParentPath(targetPath);
+    if (!parentPath) {
+      return;
+    }
+    if (!fs.accessSync(parentPath)) {
+      fs.mkdirSync(parentPath, true);
+    }
+  }
+
+  private deleteInternalSync(targetPath: string): void {
+    const stat = this.getStatOrNullSync(targetPath);
+    if (!stat) {
+      return;
+    }
+    if (stat.isDirectory()) {
+      for (const entryName of fs.listFileSync(targetPath)) {
+        this.deleteInternalSync(`${targetPath}/${entryName}`);
+      }
+      fs.rmdirSync(targetPath);
+      return;
+    }
+    fs.unlinkSync(targetPath);
+  }
+
+  private readUriBytesSync(uri: string): Uint8Array {
+    const stat = fs.statSync(uri);
+    const file = fs.openSync(uri, fs.OpenMode.READ_ONLY);
+    const byteBuffer = new ArrayBuffer(Number(stat.size ?? 0));
+    try {
+      fs.readSync(file.fd, byteBuffer);
+      return new Uint8Array(byteBuffer);
+    } finally {
+      fs.closeSync(file);
     }
   }
 
