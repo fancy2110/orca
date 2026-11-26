@@ -88,9 +88,13 @@ export const UNVALIDATED_RPC_REQUEST_PORT_PENDING: readonly UnvalidatedRpcReques
   // `loadHostCatalog()`, which keeps a credential-less entry. Line ~193 also reads `ms` off the
   // reply envelope instead of off its result, so the value is always undefined; that is a product
   // defect with its own fix and re-record, not something this migration may quietly repair.
-  { file: 'app/terminal-settings.tsx', references: 3 },
+  // Moved out of app/ into src/components: a route file cannot carry the harmony platform split.
+  // The .harmony view is the same screen without the reanimated/gesture-handler engines and keeps
+  // the same three call sites; the holdout rationale above applies to both files.
+  { file: 'src/components/terminal-settings-view.tsx', references: 3 },
+  { file: 'src/components/terminal-settings-view.harmony.tsx', references: 3 },
 
-  // src/components/ — shared widgets that fetch their own data. Nothing is left here: the New
+  // src/components/ — shared widgets that fetch their own data. The New
   // Workspace drawer's execution target, setup hook, runtime context and Codex capability probe
   // migrated in step 4, and the last two followed once a scenario could declare the device store
   // both of them read. See new-workspace-operations.ts,
