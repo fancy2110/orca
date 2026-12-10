@@ -3,6 +3,11 @@
 // a running Orca desktop instance. Responds to the same RPC methods the real
 // runtime exposes, with realistic fake data. Supports E2EE handshake.
 import { WebSocketServer, type WebSocket } from 'ws'
+import {
+  createServer as createHttpServer,
+  type IncomingMessage,
+  type ServerResponse
+} from 'node:http'
 import { deriveSharedKey, e2eeDecrypt, e2eeEncrypt, type E2EEState } from './mock-server-encryption'
 import { loadOrCreateMockServerKeyPair } from './mock-server-key-pair'
 import {
@@ -11,6 +16,7 @@ import {
   mockScenarioSummary,
   type RpcRequest
 } from './mock-server-rpc-handlers'
+import { pushMockDismissFrame, pushMockNotificationFrame } from './mock-server-notification-rpc'
 
 const PORT = Number(process.env.PORT) || 6768
 const AUTH_TOKEN = 'mock-device-token'
@@ -136,3 +142,61 @@ console.log(
   `[mock] Scenario: ${mockScenarioSummary.repoCount} repos, ${mockScenarioSummary.worktreeCount} worktrees, ${mockScenarioSummary.rpcDelayMs}ms default RPC delay`
 )
 console.log(`[mock] E2EE enabled — clients must send e2ee_hello before RPC`)
+
+// S0④ push-local: control plane for the socket notification lane. The emulator
+// drives notification/dismiss frames over HTTP so the app's local-banner and tap
+// paths can be exercised without a real desktop dispatch.
+const CONTROL_PORT = Number(process.env.MOCK_CONTROL_PORT) || 6792
+
+function readJsonBody(req: IncomingMessage): Promise<unknown> {
+  return new Promise((resolve, reject) => {
+    let body = ''
+    req.on('data', (chunk: Buffer) => {
+      body += chunk.toString('utf-8')
+    })
+    req.on('end', () => {
+      try {
+        resolve(JSON.parse(body))
+      } catch {
+        reject(new Error('Invalid JSON body'))
+      }
+    })
+    req.on('error', reject)
+  })
+}
+
+function reply(res: ServerResponse, code: number, message: string): void {
+  res.writeHead(code, { 'content-type': 'text/plain' })
+  res.end(message)
+}
+
+const controlServer = createHttpServer(async (req, res) => {
+  try {
+    if (req.method !== 'POST') {
+      reply(res, 405, 'POST only')
+      return
+    }
+    const body = await readJsonBody(req)
+    if (req.url === '/notification') {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the control endpoint is a dev-only harness; the frame helpers default missing seq/epoch and the app rejects malformed fields.
+      pushMockNotificationFrame(body as never)
+      reply(res, 200, 'ok')
+      return
+    }
+    if (req.url === '/dismiss') {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the control endpoint is a dev-only harness; a malformed dismiss body only fails to match any presented notification.
+      pushMockDismissFrame(body as never)
+      reply(res, 200, 'ok')
+      return
+    }
+    reply(res, 404, 'unknown endpoint')
+  } catch {
+    reply(res, 400, 'bad request')
+  }
+})
+
+controlServer.listen(CONTROL_PORT, () => {
+  console.log(
+    `[mock] Control HTTP server listening on http://localhost:${CONTROL_PORT} (/notification /dismiss)`
+  )
+})
