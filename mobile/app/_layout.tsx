@@ -38,7 +38,9 @@ SplashScreen.preventAutoHideAsync()
 void ensureDesktopNotificationChannel().catch(() => {})
 void registerPushDismissalTask().catch(() => {})
 
-// Push/notification handling is wired by the Push Kit phase; the Harmony shim throws on access.
+// The foreground-presentation handler is iOS/Android-only: on Harmony the shim's
+// local publish lane never consults it, and the socket→present orchestration gates
+// on the same eligibility checks (canPresentForegroundPush) itself.
 if (hostOs() !== 'harmony') {
   Notifications.setNotificationHandler({
     handleNotification: foregroundNotificationBehavior
@@ -104,10 +106,6 @@ export default function RootLayout() {
   // not Linking. Route both cold-start and warm-start responses to the host
   // and worktree that scheduled the notification.
   useEffect(() => {
-    // Tap routing returns with the native notification runtime in the Push Kit phase.
-    if (hostOs() === 'harmony') {
-      return
-    }
     let disposed = false
 
     function clearLastNotificationResponse() {

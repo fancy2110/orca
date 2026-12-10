@@ -1,4 +1,4 @@
-import { TurboModuleRegistry } from 'react-native'
+import { DeviceEventEmitter, TurboModuleRegistry } from 'react-native'
 import { CodedError } from 'expo-modules-core'
 
 const NATIVE_MODULE_NAME = 'ExpoHarmonyNotifications'
@@ -136,6 +136,67 @@ const notificationHandlers = new Set()
 const receivedListeners = new Set()
 const responseListeners = new Set()
 
+// Tap responses (checklist 7-3 7b): EntryAbility routes a WantAgent tap into the native
+// NotificationTapStore; the turbo module both emits it as a device event (warm tap) and
+// answers getLastNotificationResponse (cold-start tap, read once JS boots). The shim keeps
+// the last response in JS so the sync expo getter never waits on a promise.
+const NOTIFICATION_RESPONSE_EVENT = 'onNotificationResponse'
+let lastResponseCache = null
+let lastResponseLoaded = false
+let responseEventSubscription = null
+
+function buildNotificationResponse(payload) {
+  if (!payload || typeof payload !== 'object') {
+    return null
+  }
+  const request = payload.notification?.request
+  if (!request || typeof request.identifier !== 'string') {
+    return null
+  }
+  const content = request.content ?? {}
+  return {
+    actionIdentifier: payload.actionIdentifier || DEFAULT_ACTION_IDENTIFIER,
+    notification: {
+      request: {
+        identifier: request.identifier,
+        content: {
+          title:
+            typeof content.title === 'string' && content.title.length > 0 ? content.title : null,
+          body: typeof content.body === 'string' && content.body.length > 0 ? content.body : null,
+          data: content.data ?? null
+        },
+        trigger: null
+      }
+    }
+  }
+}
+
+function handleNativeResponse(payload) {
+  const response = buildNotificationResponse(payload)
+  if (!response) {
+    return
+  }
+  lastResponseCache = response
+  lastResponseLoaded = true
+  for (const listener of responseListeners) {
+    listener(response)
+  }
+}
+
+function ensureResponseEventSubscription() {
+  if (responseEventSubscription) {
+    return
+  }
+  responseEventSubscription = DeviceEventEmitter.addListener(
+    NOTIFICATION_RESPONSE_EVENT,
+    (payload) => {
+      const response =
+        payload && typeof payload === 'object' && 'data' in payload ? payload.data : payload
+      handleNativeResponse(response)
+    }
+  )
+}
+
 export function setNotificationHandler(handler) {
   notificationHandlers.clear()
   if (handler) {
@@ -149,16 +210,34 @@ export function addNotificationReceivedListener(listener) {
 }
 
 export function addNotificationResponseReceivedListener(listener) {
+  ensureResponseEventSubscription()
   responseListeners.add(listener)
   return { remove: () => responseListeners.delete(listener) }
 }
 
-// Notification-tap routing through Want lands in phase 7b; until then there is no last response.
+// Preload the cold-start tap before React mounts: _layout.tsx reads this synchronously
+// through the expo contract, and the native bridge is async-only.
+void requireNativeModule('getLastNotificationResponse')
+  .getLastNotificationResponse()
+  .then((payload) => {
+    handleNativeResponse(payload)
+  })
+  .catch(() => {})
+
+// A sync getter backed by the preloaded cache; the native side is queried once at module init.
 export function getLastNotificationResponse() {
-  return null
+  return lastResponseLoaded ? lastResponseCache : null
 }
 
-export function clearLastNotificationResponse() {}
+export function clearLastNotificationResponse() {
+  lastResponseCache = null
+  lastResponseLoaded = false
+  try {
+    void requireNativeModule('clearLastNotificationResponse').clearLastNotificationResponse()
+  } catch {
+    // Older native shells may not expose the clear API; the JS cache is already dropped.
+  }
+}
 
 // Background tasks belong to the Push Kit phase; the harmony dismissal task is already a no-op.
 export async function registerTaskAsync() {}

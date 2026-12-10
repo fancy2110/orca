@@ -358,6 +358,10 @@ class JSI_EXPORT ExpoHarmonyNotificationsTurboModule : public ArkTSTurboModule {
         0, ARK_ASYNC_METHOD_CALLER(dismissAll)};
     methodMap_["getPushToken"] = MethodMetadata{
         0, ARK_ASYNC_METHOD_CALLER(getPushToken)};
+    methodMap_["getLastNotificationResponse"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(getLastNotificationResponse)};
+    methodMap_["clearLastNotificationResponse"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(clearLastNotificationResponse)};
   }
 };
 

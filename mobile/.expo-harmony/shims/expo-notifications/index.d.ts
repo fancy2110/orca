@@ -48,18 +48,13 @@ export const AndroidImportance: {
 export function getPermissionsAsync(): Promise<HarmonyNotificationPermissionResponse>
 export function requestPermissionsAsync(): Promise<HarmonyNotificationPermissionResponse>
 
-export function scheduleNotificationAsync(
-  request: HarmonyScheduleRequest,
-): Promise<string>
+export function scheduleNotificationAsync(request: HarmonyScheduleRequest): Promise<string>
 
 export function getPresentedNotificationsAsync(): Promise<HarmonyPresentedNotification[]>
 export function dismissNotificationAsync(identifier: string): Promise<void>
 export function dismissAllNotificationsAsync(): Promise<void>
 
-export function setNotificationChannelAsync(
-  channelId: string,
-  channel: unknown,
-): Promise<null>
+export function setNotificationChannelAsync(channelId: string, channel: unknown): Promise<null>
 export function getNotificationChannelAsync(channelId: string): Promise<null>
 export function deleteNotificationChannelAsync(channelId: string): Promise<void>
 
@@ -71,15 +66,30 @@ export type HarmonyNotificationHandler = {
   handleNotification: (...args: unknown[]) => unknown
 }
 
+export type HarmonyNotificationResponse = {
+  actionIdentifier: string
+  notification: {
+    request: {
+      identifier: string
+      content: {
+        title: string | null
+        body: string | null
+        data: Record<string, unknown> | null
+      }
+      trigger: null
+    }
+  }
+}
+
 export function setNotificationHandler(handler: HarmonyNotificationHandler | null): void
-export function addNotificationReceivedListener(
-  listener: (notification: unknown) => void,
-): { remove: () => void }
+export function addNotificationReceivedListener(listener: (notification: unknown) => void): {
+  remove: () => void
+}
 export function addNotificationResponseReceivedListener(
-  listener: (response: unknown) => void,
+  listener: (response: HarmonyNotificationResponse) => void
 ): { remove: () => void }
 
-export function getLastNotificationResponse(): null
+export function getLastNotificationResponse(): HarmonyNotificationResponse | null
 export function clearLastNotificationResponse(): void
 
 export function registerTaskAsync(taskName?: string): Promise<void>
