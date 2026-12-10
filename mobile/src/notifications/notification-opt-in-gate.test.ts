@@ -29,9 +29,15 @@ describe('notification opt-in gate', () => {
     await expect(shouldPresentNotificationOptIn()).resolves.toBe(false)
   })
 
-  it('never prompts on Harmony, where push delivery is unavailable', async () => {
+  it('asks for push-service consent on Harmony like every other platform', async () => {
     platformMock.OS = 'harmony'
     vi.mocked(readPushNotificationsPreference).mockResolvedValue({ value: null, loaded: true })
+    await expect(shouldPresentNotificationOptIn()).resolves.toBe(true)
+  })
+
+  it('does not ask again on Harmony after choosing %s', async () => {
+    platformMock.OS = 'harmony'
+    vi.mocked(readPushNotificationsPreference).mockResolvedValue({ value: false, loaded: true })
     await expect(shouldPresentNotificationOptIn()).resolves.toBe(false)
   })
 })
