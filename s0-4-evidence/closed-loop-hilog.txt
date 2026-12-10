@@ -1,0 +1,15 @@
+=== socket frame -> local notification (checklist 7-3 7b, on-device) ===
+[push-trace] frame, {"hostId":"host-1796917703139","id":"agent-re-1","title":"Retest"}
+[push-trace] fingerprint, zu4Srjd_-zzAZyr4
+[notifications] published agent-re-1 (Retest | Body) with wantAgent true
+
+=== tap response chain: Want -> EntryAbility -> store -> TM emitter -> shim -> routing ===
+[notification-tap] want uri= params={...orcaBody":"To the session","orcaData":"{\"hostId\":\"host-1796917703139\",\"worktreeId\":\"manta-1\"}","orcaIdentifier":"agent-route-14","orcaTitle":"Route me"} payload={"identifier":"agent-route-14","title":"Route me","body":"To the session","dataJson":"{\"hostId\":\"host-1796917703139\",\"worktreeId\":\"manta-1\"}"}
+[notif-shim] native response payload, {"notification":{"request":{"content":{"body":"To the session","data":{"worktreeId":"manta-1","hostId":"host-17969177031...
+[notif-shim] notifying listeners, 1
+[notif-route] response received, agent-route-14
+[notif-route] target, {"hostId":"host-1796917703139","sessionTarget":{"name":"[hostId]/session/[worktreeId]","params":{"hostId":"host-1796917703139","worktreeId":"manta-1"}}}
+
+=== system: WantAgent executed on banner tap ===
+sceneboard SYS_UI: ... removeNtfByClick ... afterStartWantAgent ...
+sceneboard SYS_UI: WantAgentUtil: ParseWantAgentInfo: bundleNameInWant: com.stably.orca.mobile, bundleName: com.stably.orca.mobile, operationType: 1
