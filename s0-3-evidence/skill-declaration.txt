@@ -1,0 +1,9 @@
+                    "skills": [
+                        {
+                            "actions": [
+                                "ohos.want.action.viewData"
+                            ],
+                            "domainVerify": false,
+                            "entities": [
+                                "entity.system.browsable"
+                            ],
