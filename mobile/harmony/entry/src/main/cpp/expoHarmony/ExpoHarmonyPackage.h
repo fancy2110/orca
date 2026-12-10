@@ -53,6 +53,15 @@ static jsi::Value __hostFunction_ExpoHarmonyCameraTurboModule_getConstants(
       .call(rt, "getConstants", args, count);
 }
 
+static jsi::Value __hostFunction_ExpoHarmonyNetworkTurboModule_getConstants(
+    jsi::Runtime& rt,
+    react::TurboModule& turboModule,
+    const jsi::Value* args,
+    size_t count) {
+  return static_cast<ArkTSTurboModule&>(turboModule)
+      .call(rt, "getConstants", args, count);
+}
+
 class JSI_EXPORT ExpoHarmonyFileSystemTurboModule : public ArkTSTurboModule {
  public:
   ExpoHarmonyFileSystemTurboModule(
@@ -312,6 +321,20 @@ class JSI_EXPORT ExpoHarmonyKeepAwakeTurboModule : public ArkTSTurboModule {
   }
 };
 
+// expo-network backend over @ohos.net.connection (checklist 4-1 / X-2).
+class JSI_EXPORT ExpoHarmonyNetworkTurboModule : public ArkTSTurboModule {
+ public:
+  ExpoHarmonyNetworkTurboModule(
+      const ArkTSTurboModule::Context ctx,
+      const std::string name)
+      : ArkTSTurboModule(ctx, name) {
+    methodMap_["getConstants"] = MethodMetadata{
+        0, __hostFunction_ExpoHarmonyNetworkTurboModule_getConstants};
+    methodMap_["getNetworkStateAsync"] = MethodMetadata{
+        0, ARK_ASYNC_METHOD_CALLER(getNetworkStateAsync)};
+  }
+};
+
 // Phase-7 local notification engine over @ohos.notificationManager.
 class JSI_EXPORT ExpoHarmonyNotificationsTurboModule : public ArkTSTurboModule {
  public:
@@ -371,6 +394,9 @@ class ExpoHarmonyTurboModuleFactoryDelegate : public TurboModuleFactoryDelegate 
     }
     if (name == "ExpoHarmonyNotifications") {
       return std::make_shared<ExpoHarmonyNotificationsTurboModule>(ctx, name);
+    }
+    if (name == "ExpoHarmonyNetwork") {
+      return std::make_shared<ExpoHarmonyNetworkTurboModule>(ctx, name);
     }
 
     return nullptr;

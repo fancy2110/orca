@@ -30,14 +30,12 @@ const expoHarmonyShims = {
   'expo-document-picker': path.resolve(__dirname, '.expo-harmony/shims/expo-document-picker'),
   'expo-file-system': path.resolve(__dirname, '.expo-harmony/shims/expo-file-system'),
   'expo-haptics': path.resolve(__dirname, '.expo-harmony/shims/expo-haptics'),
-  'expo-image-manipulator': path.resolve(
-    __dirname,
-    '.expo-harmony/shims/expo-image-manipulator'
-  ),
+  'expo-image-manipulator': path.resolve(__dirname, '.expo-harmony/shims/expo-image-manipulator'),
   'expo-image-picker': path.resolve(__dirname, '.expo-harmony/shims/expo-image-picker'),
   'expo-keep-awake': path.resolve(__dirname, '.expo-harmony/shims/expo-keep-awake'),
   'expo-notifications': path.resolve(__dirname, '.expo-harmony/shims/expo-notifications'),
-  'expo-secure-store': path.resolve(__dirname, '.expo-harmony/shims/expo-secure-store')
+  'expo-secure-store': path.resolve(__dirname, '.expo-harmony/shims/expo-secure-store'),
+  'expo-network': path.resolve(__dirname, '.expo-harmony/shims/expo-network')
 }
 const resolvePackageAlias = (context, moduleName, platform, aliases) => {
   for (const [aliasedModuleName, aliasedModulePath] of Object.entries(aliases)) {

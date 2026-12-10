@@ -17,6 +17,7 @@ import { ExpoHarmonyClipboardTurboModule } from './ExpoHarmonyClipboardTurboModu
 import { ExpoHarmonyTwoWayAudioTurboModule } from './ExpoHarmonyTwoWayAudioTurboModule';
 import { ExpoHarmonyKeepAwakeTurboModule } from './ExpoHarmonyKeepAwakeTurboModule';
 import { ExpoHarmonyNotificationsTurboModule } from './ExpoHarmonyNotificationsTurboModule';
+import { ExpoHarmonyNetworkTurboModule } from './ExpoHarmonyNetworkTurboModule';
 
 export class ExpoHarmonyPackage extends RNOHPackage {
   override getAnyThreadTurboModuleFactoryByNameMap(): Map<
@@ -47,6 +48,10 @@ export class ExpoHarmonyPackage extends RNOHPackage {
       .set(
         ExpoHarmonyKeepAwakeTurboModule.NAME,
         (ctx) => new ExpoHarmonyKeepAwakeTurboModule(ctx),
+      )
+      .set(
+        ExpoHarmonyNetworkTurboModule.NAME,
+        (ctx) => new ExpoHarmonyNetworkTurboModule(ctx),
       );
   }
 
