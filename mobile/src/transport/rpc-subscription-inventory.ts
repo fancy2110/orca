@@ -79,6 +79,17 @@ export const RPC_SUBSCRIPTION_SITES: readonly RpcSubscriptionSite[] = [
     coverage: { kind: 'recorded', family: 'notifications.desktop-stream' }
   },
   {
+    // Harmony-only variant of the socket lane: same method and release semantics,
+    // plus local presentation of `notification` frames (checklist 7-3 7b).
+    file: 'src/notifications/mobile-notifications.harmony.ts',
+    method: 'notifications.subscribe',
+    release: 'ready-id',
+    coverage: {
+      kind: 'walled',
+      wall: 'The variant schedules local notifications through the Harmony expo-notifications shim, which the runner cannot present; its socket/dismiss/ready handling is covered by mobile-notifications.harmony.test.ts.'
+    }
+  },
+  {
     file: 'src/session/mobile-terminal-stream-subscribe.ts',
     method: 'terminal.subscribe',
     release: 'params',
