@@ -5,10 +5,14 @@
 // Locale pinned to 'en' so local main, renderer, relay, and remote runtime hosts
 // all produce one order regardless of each process's LANG (precedent:
 // skill-freshness pins 'en' for canonical ordering).
-export const fileNameCollator = new Intl.Collator('en', { numeric: true })
+// Harmony RNOH Hermes ships no Intl; importing a collator there throws at module
+// load and redscreens the file explorer. Keep the hoisted collator where Intl
+// exists and fall back to code-unit order (still total) where it does not.
+export const fileNameCollator =
+  typeof Intl !== 'undefined' ? new Intl.Collator('en', { numeric: true }) : null
 
 export function compareFileNames(a: string, b: string): number {
-  const primary = fileNameCollator.compare(a, b)
+  const primary = fileNameCollator ? fileNameCollator.compare(a, b) : 0
   if (primary !== 0) {
     return primary
   }

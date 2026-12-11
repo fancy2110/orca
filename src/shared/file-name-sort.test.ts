@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { compareFileNames, sortDirEntries } from './file-name-sort'
 
 describe('compareFileNames', () => {
@@ -41,6 +41,28 @@ describe('compareFileNames', () => {
     expect(['2.txt', '02.txt'].sort(compareFileNames)).toEqual(['02.txt', '2.txt'])
     expect(['02.txt', '2.txt'].sort(compareFileNames)).toEqual(['02.txt', '2.txt'])
     expect(compareFileNames('a.txt', 'a.txt')).toBe(0)
+  })
+
+  it('falls back to code-unit order when Intl is unavailable (RNOH Hermes)', async () => {
+    // Harmony's RNOH Hermes ships no Intl; the module must load and stay total.
+    vi.stubGlobal('Intl', undefined)
+    vi.resetModules()
+    try {
+      const mod = await import('./file-name-sort')
+      expect(mod.fileNameCollator).toBeNull()
+      expect(mod.compareFileNames('b.txt', 'a.txt')).toBeGreaterThan(0)
+      expect(['10.txt', '2.txt'].sort(mod.compareFileNames)).toEqual(['10.txt', '2.txt'])
+      expect(
+        mod
+          .sortDirEntries([
+            { name: 'b', isDirectory: false },
+            { name: 'a', isDirectory: true }
+          ])
+          .map((e) => e.name)
+      ).toEqual(['a', 'b'])
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
 
