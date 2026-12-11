@@ -2,7 +2,7 @@
 
 Status: implementation and validation in progress.
 
-Last updated: 2026-11-25.
+Last updated: 2026-12-12.
 
 A checked item means evidence exists in code, tests, real-device verification, or release
 documentation; it does not mean the surrounding phase is complete. The plan this tracks is
@@ -78,8 +78,8 @@ documentation; it does not mean the surrounding phase is complete. The plan this
       and launching one sends `session.tabs.createTerminal` with `command` +
       `startupCommandDelivery: 'shell-ready'`; the mock's rendered output shows `ls -la` and its
       file listing ([terminal-session-evidence.md](./terminal-session-evidence.md)).
-- [ ] Chat UI sessions and tab management verified on device.
-- [ ] File tree and file preview open from mobile.
+- [x] Chat UI sessions and tab management verified on device.
+- [x] File tree and file preview open from mobile.
 
 ## 4. Secure storage and transport
 
