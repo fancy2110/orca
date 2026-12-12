@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { applyEdits, modify, parse as parseJsonc, type ParseError } from 'jsonc-parser'
-import { isPlainObject, type HooksConfig } from '../agent-hooks/installer-utils'
+import { isPlainObject } from '../agent-hooks/installation/configuration/hooks-json-read'
+import type { HooksConfig } from '../agent-hooks/installation/configuration/hook-config-schema'
+import { withoutByteOrderMark } from '../../shared/text/byte-order-mark'
 
 /** Devin documents config.json as JSONC; stock JSON.parse rejects comments. */
 export function readDevinHooksConfig(configPath: string): HooksConfig | null {
@@ -16,7 +18,6 @@ export function readDevinHooksConfig(configPath: string): HooksConfig | null {
   }
 }
 
-/** Original file text alongside its parsed form, so a write can edit the text in place. */
 export function readDevinHooksSource(
   configPath: string
 ): { text: string | null; config: HooksConfig } | null {
@@ -34,11 +35,7 @@ export function readDevinHooksSource(
   return config === null ? null : { text, config }
 }
 
-/**
- * Serialize by editing the original JSONC text one hook event at a time, so the user's
- * comments, key order, and formatting survive. A parse -> JSON.stringify round trip would
- * silently drop all of them.
- */
+/** Edit JSONC in place to preserve user comments, key order, and formatting. */
 export function serializeDevinHooksConfig(
   originalText: string | null,
   nextConfig: HooksConfig
@@ -52,8 +49,7 @@ export function serializeDevinHooksConfig(
   const nextHooks = nextConfig.hooks ?? {}
 
   let text = originalText
-  // Why: touch only the events that actually changed, so comments attached to a user's
-  // own untouched hook entries stay put.
+  // Leave unchanged events intact so their attached comments survive.
   for (const eventName of new Set([...Object.keys(previousHooks), ...Object.keys(nextHooks)])) {
     const nextValue = nextHooks[eventName]
     if (JSON.stringify(previousHooks[eventName]) === JSON.stringify(nextValue)) {
@@ -61,7 +57,7 @@ export function serializeDevinHooksConfig(
     }
     text = applyEdits(
       text,
-      // Why: `undefined` removes the key, which is how remove() drops an emptied event.
+      // jsonc-parser removes a key when its replacement is undefined.
       modify(text, ['hooks', eventName], nextValue, {
         formattingOptions: { insertSpaces: true, tabSize: 2 }
       })
@@ -75,7 +71,8 @@ export function parseDevinHooksConfigText(
   diagnosticName: string
 ): HooksConfig | null {
   const errors: ParseError[] = []
-  const parsed = parseJsonc(text, errors)
+  // Devin loads a config.json saved with a BOM; jsonc-parser reports it as a syntax error.
+  const parsed = parseJsonc(withoutByteOrderMark(text), errors)
   if (errors.length > 0) {
     console.warn(
       `Could not parse ${diagnosticName}: ${errors.map((e) => `offset ${e.offset} length ${e.length}`).join(', ')}`
@@ -85,7 +82,7 @@ export function parseDevinHooksConfigText(
   if (parsed === undefined) {
     return null
   }
-  return isPlainObject(parsed) ? (parsed as HooksConfig) : null
+  return isPlainObject(parsed) ? parsed : null
 }
 
 /** Devin imports Claude hooks by default, so surface that overlap explicitly. */

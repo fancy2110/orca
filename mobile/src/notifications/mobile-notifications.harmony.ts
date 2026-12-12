@@ -1,17 +1,17 @@
-import { requestNotificationCatchup } from './push-dismissal-reconciliation'
-import { dismissHostPushNotification, resolveHostPushFingerprint } from './push-socket-dismissal'
-import { canPresentForegroundPush } from './push-receive'
-import { loadNotificationDeliveryPreferences } from './notification-delivery-preferences'
-import type { DismissNotificationEvent } from './desktop-notification-events'
-import type { RpcClient } from '../transport/rpc-client'
+import { requestNotificationCatchup } from './dismissal/push-dismissal-reconciliation'
+import { dismissHostPushNotification, resolveHostPushFingerprint } from './dismissal/push-socket-dismissal'
+import { canPresentForegroundPush } from './foreground-delivery/push-receive'
+import { loadNotificationDeliveryPreferences } from './delivery-policy/notification-delivery-preferences'
+import type { DismissNotificationEvent } from './dismissal/desktop-notification-events'
+import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import * as Notifications from 'expo-notifications'
-import type { OrcaPushPayload } from './push-payload'
+import type { OrcaPushPayload } from './payload-identity/push-payload'
 
 export {
   ensureNotificationPermissions,
   getNotificationPermissionState,
   type NotificationPermissionState
-} from './notification-permissions'
+} from './delivery-policy/notification-permissions'
 
 // Checklist 7-3 (7b): the socket stream is the only notification lane on Harmony
 // until Push Kit lands, so a `notification` frame is presented as a local

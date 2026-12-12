@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { readPushNotificationsPreference } from '../storage/preferences'
-import { shouldPresentNotificationOptIn } from './notification-opt-in-gate'
+import { shouldPresentNotificationOptIn } from './delivery-policy/notification-opt-in-gate'
 
 const platformMock = vi.hoisted(() => ({ OS: 'ios' }))
 

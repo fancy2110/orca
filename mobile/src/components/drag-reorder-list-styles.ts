@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
-import { colors, spacing } from '../theme/mobile-theme'
+import { paletteForScheme, spacing } from '../theme/mobile-theme'
+const colors = paletteForScheme('dark')
 
 export const dragReorderListStyles = StyleSheet.create({
   row: {

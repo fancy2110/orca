@@ -1,5 +1,6 @@
 import { Platform, StyleSheet } from 'react-native'
-import { colors, spacing } from '../theme/mobile-theme'
+import { paletteForScheme, spacing } from '../theme/mobile-theme'
+const colors = paletteForScheme('dark')
 
 export const bottomDrawerStyles = StyleSheet.create({
   overlay: {

@@ -1,9 +1,8 @@
-import { appendFileSync } from 'node:fs'
+import { appendFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-// Diagnostic probes for emulator bring-up. They are opt-in because command
-// params can include typed text, package names, and local paths.
+// Opt in because probe data can include typed text and local paths.
 export const EMULATOR_PROBE_LOG = join(tmpdir(), 'orca-android-emu-probe.log')
 const EMULATOR_PROBE_ENABLED = process.env.ORCA_EMULATOR_PROBE === '1'
 
@@ -27,11 +26,9 @@ function format(level: string, event: string, data?: unknown): string {
 }
 
 function append(text: string): void {
-  try {
-    appendFileSync(EMULATOR_PROBE_LOG, `${text}\n`)
-  } catch {
-    // Best-effort: never let logging break the feature.
-  }
+  // Fire-and-forget so the sync probe API never blocks the event loop on disk; O_APPEND keeps
+  // each best-effort write atomic and ordered.
+  void appendFile(EMULATOR_PROBE_LOG, `${text}\n`).catch(() => {})
 }
 
 export function emulatorProbe(event: string, data?: unknown): void {
