@@ -94,6 +94,7 @@ describe('expo-two-way-audio harmony binding', () => {
   it('normalizes microphone events into Uint8Array chunks', () => {
     const received: Uint8Array[] = []
     const subscription = ExpoTwoWayAudio.addListener('onMicrophoneData', (event) => {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the shim normalizes onMicrophoneData payloads to Uint8Array before dispatch (asserted by toBeInstanceOf below).
       received.push(event.data as Uint8Array)
     })
 
@@ -110,7 +111,9 @@ describe('expo-two-way-audio harmony binding', () => {
   it('re-emits recording change and interruption events unchanged in shape', () => {
     const recordings: boolean[] = []
     const interruptions: string[] = []
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the recording-change contract emits a boolean; the test re-emits raw true.
     ExpoTwoWayAudio.addListener('onRecordingChange', (e) => recordings.push(e.data as boolean))
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the interruption contract emits a string; the test re-emits a raw reason.
     ExpoTwoWayAudio.addListener('onAudioInterruption', (e) => interruptions.push(e.data as string))
 
     listeners.get('onRecordingChange')?.({ data: true })

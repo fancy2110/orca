@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Animated, PanResponder, View, type NativeMethods, type ScrollView } from 'react-native'
 import { GripVertical } from 'lucide-react-native'
 import { paletteForScheme } from '../../theme/mobile-theme'
+import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 const colors = paletteForScheme('dark')
 import { triggerMediumImpact, triggerSelection } from '../../platform/haptics/haptics'
 import {
@@ -338,6 +339,7 @@ function DragReorderRow({
   onAccessibilityMove,
   children
 }: DragReorderRowProps): React.JSX.Element {
+  const t = useMobileTranslation()
   const top = useRef(new Animated.Value(index * rowHeight)).current
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const activatedRef = useRef(false)
@@ -426,11 +428,11 @@ function DragReorderRow({
         {...panResponder.panHandlers}
         accessible
         accessibilityRole="button"
-        accessibilityLabel="Drag to reorder"
-        accessibilityHint="Use the move up and move down actions to reorder without dragging"
+        accessibilityLabel={t('components.dragReorderRow.dragToReorder', 'Drag to reorder')}
+        accessibilityHint={t('components.dragReorderRow.dragReorderHint', 'Use the move up and move down actions to reorder without dragging')}
         accessibilityActions={[
-          { name: 'moveUp', label: 'Move up' },
-          { name: 'moveDown', label: 'Move down' }
+          { name: 'moveUp', label: t('components.dragReorderRow.moveUp', 'Move up') },
+          { name: 'moveDown', label: t('components.dragReorderRow.moveDown', 'Move down') }
         ]}
         onAccessibilityAction={(event) => {
           if (event.nativeEvent.actionName === 'moveUp') {

@@ -1,18 +1,18 @@
-'use strict';
+'use strict'
 
-const { TurboModuleRegistry } = require('react-native');
-const { CodedError } = require('expo-modules-core');
+const { TurboModuleRegistry } = require('react-native')
+const { CodedError } = require('expo-modules-core')
 
-const NATIVE_MODULE_NAME = 'ExpoHarmonyImagePicker';
-const NATIVE_MODULE = TurboModuleRegistry.get(NATIVE_MODULE_NAME);
+const NATIVE_MODULE_NAME = 'ExpoHarmonyImagePicker'
+const NATIVE_MODULE = TurboModuleRegistry.get(NATIVE_MODULE_NAME)
 
 function createError(code, message) {
-  return new CodedError(code, message);
+  return new CodedError(code, message)
 }
 
 function requireNativeModule(operationName) {
   if (NATIVE_MODULE) {
-    return NATIVE_MODULE;
+    return NATIVE_MODULE
   }
 
   throw createError(
@@ -21,39 +21,42 @@ function requireNativeModule(operationName) {
       NATIVE_MODULE_NAME +
       ' TurboModule to be registered, but it was missing while running ' +
       operationName +
-      '.',
-  );
+      '.'
+  )
 }
 
 function normalizeNativeError(error) {
   if (error instanceof Error) {
-    return error;
+    return error
   }
 
   if (error && typeof error === 'object') {
     const code =
-      typeof error.code === 'number' || typeof error.code === 'string'
-        ? String(error.code)
-        : null;
+      typeof error.code === 'number' || typeof error.code === 'string' ? String(error.code) : null
     const message =
       typeof error.message === 'string' && error.message.length > 0
         ? error.message
         : typeof error.name === 'string' && error.name.length > 0
           ? error.name
-          : JSON.stringify(error);
+          : JSON.stringify(error)
 
-    return new Error(code ? '[native:' + code + '] ' + message : message);
+    return new Error(code ? '[native:' + code + '] ' + message : message)
   }
 
-  return new Error(String(error));
+  return new Error(String(error))
 }
 
 function normalizePickerResult(result) {
-  if (!result || result.canceled === true || !Array.isArray(result.assets) || result.assets.length === 0) {
+  if (
+    !result ||
+    result.canceled === true ||
+    !Array.isArray(result.assets) ||
+    result.assets.length === 0
+  ) {
     return {
       canceled: true,
-      assets: null,
-    };
+      assets: null
+    }
   }
 
   return {
@@ -75,16 +78,16 @@ function normalizePickerResult(result) {
           ? asset.duration
           : null,
       exif: asset.exif ?? null,
-      base64: asset.base64 ?? null,
-    })),
-  };
+      base64: asset.base64 ?? null
+    }))
+  }
 }
 
 async function invokeNative(methodName, operationName, ...args) {
   try {
-    return await requireNativeModule(operationName)[methodName](...args);
+    return await requireNativeModule(operationName)[methodName](...args)
   } catch (error) {
-    throw normalizeNativeError(error);
+    throw normalizeNativeError(error)
   }
 }
 
@@ -92,11 +95,11 @@ module.exports = {
   MediaTypeOptions: {
     All: 'All',
     Images: 'Images',
-    Videos: 'Videos',
+    Videos: 'Videos'
   },
   CameraType: {
     front: 'front',
-    back: 'back',
+    back: 'back'
   },
   UIImagePickerPresentationStyle: {
     AUTOMATIC: 'automatic',
@@ -104,43 +107,40 @@ module.exports = {
     PAGE_SHEET: 'pageSheet',
     FORM_SHEET: 'formSheet',
     CURRENT_CONTEXT: 'currentContext',
-    OVER_FULL_SCREEN: 'overFullScreen',
+    OVER_FULL_SCREEN: 'overFullScreen'
   },
   async requestCameraPermissionsAsync() {
-    return invokeNative(
-      'requestCameraPermission',
-      'requestCameraPermissionsAsync',
-    );
+    return invokeNative('requestCameraPermission', 'requestCameraPermissionsAsync')
   },
   async requestMediaLibraryPermissionsAsync(writeOnly) {
     return invokeNative(
       'requestMediaLibraryPermission',
       'requestMediaLibraryPermissionsAsync',
-      writeOnly === true,
-    );
+      writeOnly === true
+    )
   },
   async getCameraPermissionsAsync() {
-    return invokeNative('getCameraPermissionStatus', 'getCameraPermissionsAsync');
+    return invokeNative('getCameraPermissionStatus', 'getCameraPermissionsAsync')
   },
   async getMediaLibraryPermissionsAsync(writeOnly) {
     return invokeNative(
       'getMediaLibraryPermissionStatus',
       'getMediaLibraryPermissionsAsync',
-      writeOnly === true,
-    );
+      writeOnly === true
+    )
   },
   async launchCameraAsync(options) {
     return normalizePickerResult(
-      await invokeNative('launchCamera', 'launchCameraAsync', options ?? {}),
-    );
+      await invokeNative('launchCamera', 'launchCameraAsync', options ?? {})
+    )
   },
   async launchImageLibraryAsync(options) {
     return normalizePickerResult(
-      await invokeNative('launchImageLibrary', 'launchImageLibraryAsync', options ?? {}),
-    );
+      await invokeNative('launchImageLibrary', 'launchImageLibraryAsync', options ?? {})
+    )
   },
   async getPendingResultAsync() {
-    const result = await invokeNative('getPendingResult', 'getPendingResultAsync');
-    return result ? normalizePickerResult(result) : null;
-  },
-};
+    const result = await invokeNative('getPendingResult', 'getPendingResultAsync')
+    return result ? normalizePickerResult(result) : null
+  }
+}

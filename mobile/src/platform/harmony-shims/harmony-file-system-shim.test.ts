@@ -107,6 +107,7 @@ describe('expo-file-system harmony shim: stat routing', () => {
 
   it('treats the no-such-file picker error as absent rather than throwing', () => {
     native.statUriSync.mockImplementation(() => {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the shim reads code off the thrown error; the fixture needs the intersection to set it.
       const error = new Error('No such file') as Error & { code: number }
       error.code = 13900002
       throw error

@@ -27,6 +27,7 @@ const animated = vi.hoisted(() => {
 
 const pan = vi.hoisted(() => ({
   // Why: one PanResponder per row; creation order follows the rendered key order.
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: hoisted empty-array literal needs the generic element type for typed push() in the PanResponder mock.
   configs: [] as Array<Record<string, (...args: unknown[]) => unknown>>
 }))
 
@@ -55,7 +56,7 @@ vi.mock('react-native', () => ({
   }
 }))
 vi.mock('lucide-react-native', () => ({ GripVertical: 'GripVertical' }))
-vi.mock('../platform/haptics', () => ({
+vi.mock('../../platform/haptics/haptics', () => ({
   triggerMediumImpact: haptics.medium,
   triggerSelection: haptics.selection
 }))

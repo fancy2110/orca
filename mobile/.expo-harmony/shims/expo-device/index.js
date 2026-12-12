@@ -1,15 +1,15 @@
-'use strict';
+'use strict'
 
 const DeviceType = {
   UNKNOWN: 0,
   PHONE: 1,
   TABLET: 2,
   DESKTOP: 3,
-  TV: 4,
-};
+  TV: 4
+}
 
 async function getDeviceTypeAsync() {
-  return DeviceType.UNKNOWN;
+  return DeviceType.UNKNOWN
 }
 
 module.exports = {
@@ -31,5 +31,5 @@ module.exports = {
   platformApiLevel: null,
   deviceName: 'Harmony preview device',
   isDevice: true,
-  getDeviceTypeAsync,
-};
+  getDeviceTypeAsync
+}

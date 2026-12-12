@@ -23,6 +23,7 @@ type ExpoTwoWayAudioHarmonyModule = {
   resumePlayback: () => Promise<void>
 }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: get() returns a bare TurboModule; the cast narrows to the module's declared contract, which getEnforcing would otherwise enforce at runtime.
 const native = TurboModuleRegistry.get('ExpoTwoWayAudio') as ExpoTwoWayAudioHarmonyModule | null
 
 function requireNativeModule(methodName: string): ExpoTwoWayAudioHarmonyModule {
@@ -45,10 +46,13 @@ function addListener(
     const data =
       payload && typeof payload === 'object' && 'data' in payload ? payload.data : payload
     if (eventName === 'onMicrophoneData') {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: ArkTS emits ArrayBuffer-backed payloads; checked after the instanceof guard's non-Uint8Array branch.
       const bytes = data instanceof Uint8Array ? data : new Uint8Array((data as ArrayBuffer) ?? [])
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the shared event contract types onMicrophoneData as never; bytes is the normalized Uint8Array by construction.
       handler({ data: bytes as unknown as never })
       return
     }
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: non-microphone events pass through the raw payload, which the shared contract types as never.
     handler({ data } as { data: never })
   })
   return {

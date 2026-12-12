@@ -1,7 +1,7 @@
 {
   modelVersion: '5.0.0',
-  name: 'com.stably.orca.mobile',
-  version: '0.0.51',
+  name: 'dev.orca.app',
+  version: '0.0.77',
   description: 'Orca official minimal Harmony sample',
   dependencies: {
     '@react-native-oh-tpl/react-native-gesture-handler': 'file:../node_modules/@react-native-oh-tpl/react-native-gesture-handler/harmony/gesture_handler.har',

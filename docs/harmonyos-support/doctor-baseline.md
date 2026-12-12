@@ -21,12 +21,12 @@ that never enter the app bundle.
 
 Dependency classification (64 total):
 
-| Support tier | Count |
-|---|---|
-| verified | 12 |
-| preview | 6 |
-| experimental | 10 |
-| unknown / unsupported | 36 |
+| Support tier          | Count |
+| --------------------- | ----- |
+| verified              | 12    |
+| preview               | 6     |
+| experimental          | 10    |
+| unknown / unsupported | 36    |
 
 Processing status: 12 supported, 16 manual, 36 unknown.
 
@@ -57,15 +57,15 @@ toolkit reads the Expo config directly and does not use Expo's `platforms` array
 is for web-style third-party platforms). Every plugin in `app.json`/`app.config.js` was evaluated
 for harmony:
 
-| Plugin | Harmony effect |
-|---|---|
-| `expo-router` | Pure JS — works, drives all routes. |
-| `expo-notifications` | Prebuild plugin edits only ios/android; runtime already gated behind `hostOs() !== 'harmony'`. Push Kit phase replaces it. |
-| `./plugins/android-respect-rotation-lock.js` | Android prebuild mod only — no effect. |
-| `expo-splash-screen` | Native prebuild config only; startup screen comes from the RNOH template. |
-| `expo-camera` | Only writes native permission strings; runtime uses the camera shim (paste-code pairing instead of QR scan). |
-| `expo-image-picker` | Only writes native permission strings; runtime picker is the media-selection phase. |
-| `expo-build-properties` | ios/android native build settings only — no effect. |
+| Plugin                                       | Harmony effect                                                                                                             |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `expo-router`                                | Pure JS — works, drives all routes.                                                                                        |
+| `expo-notifications`                         | Prebuild plugin edits only ios/android; runtime already gated behind `hostOs() !== 'harmony'`. Push Kit phase replaces it. |
+| `./plugins/android-respect-rotation-lock.js` | Android prebuild mod only — no effect.                                                                                     |
+| `expo-splash-screen`                         | Native prebuild config only; startup screen comes from the RNOH template.                                                  |
+| `expo-camera`                                | Only writes native permission strings; runtime uses the camera shim (paste-code pairing instead of QR scan).               |
+| `expo-image-picker`                          | Only writes native permission strings; runtime picker is the media-selection phase.                                        |
+| `expo-build-properties`                      | ios/android native build settings only — no effect.                                                                        |
 
 No plugin runs a harmony-incompatible prebuild step, because `expo-harmony` never invokes the
 ios/android mod pipeline; each plugin's runtime capability is pure JS, a shim, or an explicit

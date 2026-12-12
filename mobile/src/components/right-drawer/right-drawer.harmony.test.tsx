@@ -45,12 +45,15 @@ const animated = vi.hoisted(() => {
 
 const pan = vi.hoisted(() => ({
   // Why: one PanResponder per mounted drawer; keep the config so tests can drive gestures.
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: hoisted empty-array literal needs the generic element type for typed push() in the PanResponder mock.
   configs: [] as Array<Record<string, (...args: unknown[]) => unknown>>
 }))
 
-const backClaim = vi.hoisted(() => ({ current: null as null | (() => boolean) }))
+const backClaim = vi.hoisted(() => ({ // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: hoisted initializer needs the discriminated null/function type; the useBackClaim mock writes a function or null into it.
+  current: null as null | (() => boolean) }))
 
 vi.mock('react-native', () => ({
+  BackHandler: { addEventListener: () => ({ remove: () => {} }) },
   Keyboard: { dismiss: () => {} },
   Platform: {
     OS: 'harmony',
@@ -86,12 +89,12 @@ vi.mock('react-native', () => ({
 vi.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 62, bottom: 34, left: 0, right: 0 })
 }))
-vi.mock('../navigation/use-back-claim', () => ({
+vi.mock('../../navigation/use-back-claim', () => ({
   useBackClaim: (claim: null | (() => boolean)) => {
     backClaim.current = claim
   }
 }))
-vi.mock('../layout/responsive-layout', () => ({
+vi.mock('../../layout/responsive-layout', () => ({
   useResponsiveLayout: () => ({ isWideLayout: false, modalMaxWidth: 500 })
 }))
 
@@ -142,10 +145,12 @@ describe('RightDrawer.harmony interim', () => {
     const onClose = vi.fn()
     const renderer = render(true, onClose)
     const backdrop = renderer.root.find((candidate) => {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: react-test-renderer props are untyped; the find() candidate's style is checked for position before use.
       const style = candidate.props.style as { position?: string } | undefined
       return style?.position === 'absolute' && typeof candidate.props.onPress === 'function'
     })
     act(() => {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the candidate was selected by the onPress-function predicate immediately above.
       ;(backdrop.props.onPress as () => void)()
     })
     expect(onClose).toHaveBeenCalledTimes(1)

@@ -409,7 +409,8 @@
       "allowCamera": "Allow camera",
       "pointAtCode": "Point at the code in Orca on your computer",
       "scanCode": "Scan code",
-      "downloadCodeScanned": "That’s the download code. Scan the pairing code in Settings → Mobile on your computer."
+      "downloadCodeScanned": "That’s the download code. Scan the pairing code in Settings → Mobile on your computer.",
+      "harmonyNoCamera": "Camera scanning is not available on this device yet. Paste the pairing code shown under the desktop QR instead."
     },
     "pair": {
       "missingCode": "Missing pairing code",

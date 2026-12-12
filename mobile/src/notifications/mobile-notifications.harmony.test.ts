@@ -6,24 +6,24 @@ import { canPresentForegroundPush } from './foreground-delivery/push-receive'
 import { loadNotificationDeliveryPreferences } from './delivery-policy/notification-delivery-preferences'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 
-vi.mock('./push-socket-dismissal', () => ({
+vi.mock('./dismissal/push-socket-dismissal', () => ({
   dismissHostPushNotification: vi.fn(async () => {}),
   resolveHostPushFingerprint: vi.fn(async () => null)
 }))
-vi.mock('./push-dismissal-reconciliation', () => ({
+vi.mock('./dismissal/push-dismissal-reconciliation', () => ({
   requestNotificationCatchup: vi.fn(async () => {})
 }))
-vi.mock('./push-receive', () => ({
+vi.mock('./foreground-delivery/push-receive', () => ({
   canPresentForegroundPush: vi.fn(async () => true)
 }))
-vi.mock('./notification-delivery-preferences', () => ({
+vi.mock('./delivery-policy/notification-delivery-preferences', () => ({
   loadNotificationDeliveryPreferences: vi.fn(async () => ({
     sound: true,
     suppressWhileViewing: false,
     onlyWhenDesktopAway: false
   }))
 }))
-vi.mock('./notification-permissions', () => ({}))
+vi.mock('./delivery-policy/notification-permissions', () => ({}))
 vi.mock('expo-notifications', () => ({
   scheduleNotificationAsync: vi.fn(async () => 'scheduled-id')
 }))
