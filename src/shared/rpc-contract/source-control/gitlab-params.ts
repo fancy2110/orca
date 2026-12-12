@@ -25,7 +25,8 @@ export const GitLabProjectRef = lazyZodSchema(() =>
   z
     .object({
       host: requiredString('Missing GitLab host'),
-      path: requiredString('Missing GitLab project path')
+      path: requiredString('Missing GitLab project path'),
+      subfolder: OptionalString
     })
     .nullish()
 )
@@ -143,6 +144,7 @@ export const AddMRInlineComment = lazyZodSchema(() =>
       path: requiredString('File path is required'),
       oldPath: z.string().optional(),
       line: z.number().int().positive(),
+      oldLine: z.number().int().positive().optional(),
       baseSha: requiredString('Base SHA is required'),
       startSha: requiredString('Start SHA is required'),
       headSha: requiredString('Head SHA is required')
