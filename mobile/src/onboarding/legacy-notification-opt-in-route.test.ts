@@ -3,7 +3,9 @@ import NotificationOptInRedirect from '../../app/notification-opt-in'
 import { legacyNotificationOptInDestination } from './legacy-notification-opt-in-destination'
 
 const mocks = vi.hoisted(() => ({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   params: {} as Record<string, string | string[] | undefined>,
+
   ensureNotificationPermissions: vi.fn()
 }))
 

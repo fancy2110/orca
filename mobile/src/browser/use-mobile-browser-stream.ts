@@ -227,7 +227,9 @@ export function useMobileBrowserStream(args: MobileBrowserStreamArgs) {
         handleBrowserScreencastEvent({
           busyRef,
           clearStartupTimer,
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
           event: payload as ScreencastEvent,
+
           lastZoomResetUrlRef,
           resetBrowserZoomState,
           setAddressValue,

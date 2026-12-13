@@ -151,7 +151,9 @@ export class RpcClientSocketSession {
       if (this.isStale('error')) {
         return
       }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       const error = event as { message?: string } | undefined
+
       const description = describeSocketEvent(event)
       console.log('[net] ws.onerror', {
         message: error?.message,

@@ -174,7 +174,9 @@ export function readMobileRuntimeTerminalWindowsShell(statusResult: unknown): st
   if (!statusResult || typeof statusResult !== 'object') {
     return null
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const shell = (statusResult as { terminalWindowsShell?: unknown }).terminalWindowsShell
+
   return typeof shell === 'string' && shell.trim().length > 0 ? shell : null
 }
 

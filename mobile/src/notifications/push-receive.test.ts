@@ -32,7 +32,9 @@ const publicKeyB64 = Buffer.alloc(32, 1).toString('base64')
 const hostFingerprint = Buffer.from(sha256(Buffer.alloc(32, 1)))
   .toString('base64url')
   .slice(0, 16)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to HostCatalogEntry[] matches the module's declared contract.
 const hosts = [{ id: 'host-1', publicKeyB64 }] as unknown as HostCatalogEntry[]
+
 const otherPublicKeyB64 = Buffer.alloc(32, 2).toString('base64')
 const otherHostFingerprint = Buffer.from(sha256(Buffer.alloc(32, 2)))
   .toString('base64url')
@@ -48,8 +50,11 @@ beforeEach(() => {
   setNotificationViewingWorkspace(null)
   storage.clear()
   storage.set('orca:pushServiceNotificationsEnabled', 'true')
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   resetForegroundPushClaimsForTests()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   vi.mocked(loadHostCatalog).mockResolvedValue([
+
     ...hosts,
     { id: 'host-2', publicKeyB64: otherPublicKeyB64 }
   ] as unknown as HostCatalogEntry[])

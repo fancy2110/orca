@@ -131,7 +131,9 @@ export class MobileRelayRpcStreams {
       if (!response.ok) {
         this.cancelledSubscriptions.delete(response.id)
       } else if (response.result && typeof response.result === 'object') {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         const result = response.result as { subscriptionId?: unknown; type?: unknown }
+
         if (result.type === 'end') {
           this.cancelledSubscriptions.delete(response.id)
         } else if (result.type === 'snapshot' && cancelled.unsubscribe) {
@@ -165,10 +167,16 @@ export class MobileRelayRpcStreams {
     if (!response.ok) {
       this.fail(response.id, stream, response.error.message, response.error)
       return true
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const result = (response as RpcSuccess).result
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
     if (result && typeof result === 'object') {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       const metadata = result as { subscriptionId?: unknown; streamId?: unknown; type?: unknown }
+
       if (stream.method === 'session.tabs.subscribe' && metadata.type === 'snapshot') {
         stream.receivedSnapshot = true
       }

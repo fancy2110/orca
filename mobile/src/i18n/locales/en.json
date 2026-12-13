@@ -263,7 +263,9 @@
       "connecting": "Connecting…",
       "pairingLog": "Pairing log",
       "tryAgain": "Try Again",
-      "codeNoLongerValid": "This pairing code expired, was already used, or was replaced. Show a new code on your desktop and scan again."
+      "codeNoLongerValid": "This pairing code expired, was already used, or was replaced. Show a new code on your desktop and scan again.",
+      "harmonyNoCamera": "Camera scanning is not available on this device yet. Paste the pairing code shown under the desktop QR instead.",
+      "pasteCode": "Paste code"
     },
     "pair": {
       "missingCode": "Missing pairing code",
@@ -312,6 +314,13 @@
       "otherAgents": "Other agents",
       "fableWindow": "Fable",
       "mcpWindow": "MCP"
+    },
+    "claude": {
+      "usageSignInLabel": "Sign in again",
+      "usageSignInMessage": "This account needs you to sign in again."
+    },
+    "codex": {
+      "usageSignInLabel": "Signed out"
     }
   },
   "agentHistory": {
@@ -774,7 +783,8 @@
       "searchProjectsPlaceholder": "Search projects…",
       "searchProjects": "Search projects",
       "hover": "Hover",
-      "agentActivityLayout": "Agent activity layout"
+      "agentActivityLayout": "Agent activity layout",
+      "pullRequests": "Pull requests"
     },
     "workspaceOptionsSheet": {
       "hosts": "Hosts",
@@ -1482,7 +1492,31 @@
       },
       "composer": {
         "planMode": "Plan",
-        "exitPlanMode": "Exit plan mode"
+        "exitPlanMode": "Exit plan mode",
+        "mcpSkillConnecting": "Connecting… its skills appear once it’s ready.",
+        "mcpSkillNeedsSignIn": "Needs sign-in. Sign in from /mcp to use its skills.",
+        "mcpSkillSignInNotShared": "Chat can’t check this server for skills: Claude Code holds its sign-in."
+      },
+      "typedBy": {
+        "anotherComputer": "another computer",
+        "fromViaPhone": "From {{name}}, typed on {{phone}} via {{computer}}",
+        "fromVia": "From {{name}} via {{computer}}"
+      },
+      "usage": {
+        "sharedAccount": "Current shared account"
+      },
+      "connectorAsker": {
+        "directMessage": "{{source}} DM",
+        "groupMessage": "{{source}} group DM",
+        "anApp": "An app",
+        "someone": "Someone",
+        "you": "You",
+        "via": "{{name}} via {{bot}}",
+        "label": "{{name}} in {{place}}",
+        "open": "Open in {{source}}",
+        "noAccess": "no access",
+        "earlierMessages_one": "{{count}} earlier message in the thread",
+        "earlierMessages_other": "{{count}} earlier messages in the thread"
       }
     },
     "hostOfflineBanner": {
@@ -2742,7 +2776,22 @@
       "chooseClaudeAccount": "Choose or add one in Claude Accounts settings.",
       "chooseClaudeAccountThenRunCommand": "Choose or add one in Claude Accounts settings, then run /{{command}} again.",
       "chooseClaudeAccountThenSend": "Choose or add one in Claude Accounts settings, then send your message again.",
-      "unconfirmed": "Couldn't confirm whether this was sent. It hasn't been resent."
+      "unconfirmed": "Couldn't confirm whether this was sent. It hasn't been resent.",
+      "agentCommandFailed": "session.failure.agentCommandFailed",
+      "agentSwitchDropsApprovals": "session.failure.agentSwitchDropsApprovals",
+      "agentSwitchFailed": "session.failure.agentSwitchFailed",
+      "agentSwitchNoAccount": "session.failure.agentSwitchNoAccount",
+      "agentSwitchUnavailable": "session.failure.agentSwitchUnavailable",
+      "autoPermissionUnavailable": "session.failure.autoPermissionUnavailable",
+      "botToolsGatewayOutdated": "session.failure.botToolsGatewayOutdated",
+      "botToolsNeedStatusHooks": "session.failure.botToolsNeedStatusHooks",
+      "claudeBackgroundSessionOwned": "Claude is already running this conversation in a background session; to continue here, find it with `claude agents` and stop it, which interrupts its work.",
+      "codexSystemHomeMissing": "Codex’s System Default folder was missing when this chat tried to start. On the computer running this chat, use a terminal with the same HOME as this chat and run `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` with the same supported Codex installation. Once Codex has created ~/.codex, stop that command and retry the chat.",
+      "mcpServerFailed": "The {{server}} MCP server failed to connect. Reconnect it or remove it.",
+      "permissionCheckUnavailable": "session.failure.permissionCheckUnavailable",
+      "providerResponseFailedQuoted": "session.failure.providerResponseFailedQuoted",
+      "sessionBackendChanged": "Antigravity is signed in differently now, so this chat continues in a new conversation that includes its earlier messages.",
+      "sessionRestoredWithHistory": "session.failure.sessionRestoredWithHistory"
     },
     "writeNotice": {
       "notDoneReadHistory": "This chat's history couldn't be loaded.",
@@ -2821,7 +2870,13 @@
       "mailOwnerUnconfirmed": "Orca couldn't confirm this message is still meant for this chat.",
       "chatNotFound": "Orca can't find this chat.",
       "startNewChat": "Start a new chat to continue.",
-      "tryAgain": "Try again."
+      "tryAgain": "Try again.",
+      "diskFull": "The disk on the computer running this chat is full.",
+      "freeDiskSpace": "Free up space on that disk, then try again.",
+      "savedInOtherFolder": "This conversation was saved in another folder.",
+      "goalsDisabled": "Goals are disabled for this conversation.",
+      "pickDropsApprovals": "Picking this option cancels the approval.",
+      "pickUnavailable": "This option is not available right now."
     },
     "workerAutoClose": {
       "running": "Temporary orchestration worker · Closes 2 minutes after it finishes",
@@ -3057,7 +3112,11 @@
       "reset": "Marked pending: {{task}}",
       "updated": "Updated {{task}}",
       "unchanged": "Tasks unchanged",
-      "showAll": "Full task list"
+      "showAll": "Full task list",
+      "skipped": "Skipped",
+      "failed": "Failed",
+      "skippedTask": "Skipped {{task}}",
+      "failedTask": "Failed {{task}}"
     },
     "sessionOptionCopy": {
       "ultracode": "Ultracode",
@@ -3086,7 +3145,11 @@
       "chooseInAgentPicker": "Choose in agent picker…",
       "setWhenSessionStarts": "Set when the session starts.",
       "availableAfterSessionStarts": "Available after the session starts.",
-      "sessionOptions": "Session options"
+      "sessionOptions": "Session options",
+      "none": "None",
+      "noEffortLevels": "No effort levels",
+      "modelsLoading": "Loading models…",
+      "signInForModels": "Sign in to see the models you can use."
     },
     "streamFrame": {
       "streamFailed": "Transcript stream failed",
@@ -3107,7 +3170,17 @@
       "interruptedAfter": "Interrupted after {{value0}}",
       "failedAfter": "Failed after {{value0}}",
       "toggleDetails": "Toggle turn details",
-      "responding": "Agent is responding"
+      "responding": "Agent is responding",
+      "rateLimitedRetrying": "Rate limited · retrying",
+      "rateLimitedRetryingIn": "Rate limited · retrying",
+      "rateLimitedRetryingAttempts": "Rate limited · retrying",
+      "rateLimitedRetryingInAttempts": "Rate limited · retrying",
+      "serverBusyRetrying": "Server busy · retrying",
+      "serverBusyRetryingIn": "Server busy · retrying",
+      "serverBusyRetryingAttempts": "Server busy · retrying",
+      "serverBusyRetryingInAttempts": "Server busy · retrying",
+      "waitingFor": "Waiting for {{agent}}…",
+      "compacting": "Compacting context…"
     },
     "message": {
       "copyMessage": "Copy message",
@@ -3176,7 +3249,12 @@
       "triedFetch": "Tried to fetch",
       "searchingWeb": "Searching the web",
       "searchedWeb": "Searched the web",
-      "triedSearchWeb": "Tried to search the web"
+      "triedSearchWeb": "Tried to search the web",
+      "scheduled": "Scheduled",
+      "scheduling": "Scheduling",
+      "task": "Task",
+      "updatedPlan": "Updated plan",
+      "updatingPlan": "Updating plan"
     },
     "nativeChatUserMessageFold": {
       "showLess": "Show less",
@@ -3193,7 +3271,8 @@
       "historyRepaired": "Part of this chat's history couldn't be loaded.",
       "historyItemTooLarge": "This part of the chat was too large to show.",
       "continuedOutside": "Continued outside this chat.",
-      "continuedOutsideRewound": "Continued outside this chat. Earlier replies above are no longer in this conversation's history."
+      "continuedOutsideRewound": "Continued outside this chat. Earlier replies above are no longer in this conversation's history.",
+      "antigravityOutdated": "This part of the chat was generated by an older Orca version and is no longer editable."
     },
     "orcaStop": {
       "update": "Orca on {{machine}} restarted for an update while this response was in progress.",
@@ -3201,7 +3280,9 @@
       "crash": "Orca on {{machine}} stopped unexpectedly while this response was in progress.",
       "remote": "Orca on {{machine}} stopped while this response was in progress.",
       "canContinue": "You can continue in this conversation.",
-      "unnamedServer": "the remote server"
+      "unnamedServer": "the remote server",
+      "reboot": "{{machine}} restarted while this response was in progress.",
+      "rebootUnnamed": "The remote server restarted while this response was in progress."
     },
     "interruptedContinue": {
       "failed": "Couldn't continue this chat. Try again, or send a message.",
@@ -3378,7 +3459,9 @@
       "taskFromCoordinator": "Task from coordinator",
       "messageFromCoordinator": "Message from coordinator",
       "updateFromWorker": "Update from worker",
-      "messageFrom": "Message from"
+      "messageFrom": "Message from",
+      "followedUpWorker": "Followed up with worker",
+      "reopenedWorker": "Reopened worker"
     },
     "fork": {
       "busy": "Another chat or terminal is opening. Wait, then fork the {{agent}} chat again.",
@@ -3426,7 +3509,13 @@
       "unavailable": "Wait for the chat to finish connecting.",
       "outcomeUnknownReturned": "Orca couldn't confirm whether the conversation went back to this message. Your message is back in the composer, and Orca checks the conversation before your next message is sent.",
       "timeout": "The chat didn't update after going back to this message. Reopen it to see the latest.",
-      "pending": "Wait for the conversation to go back to the earlier message."
+      "pending": "Wait for the conversation to go back to the earlier message.",
+      "checkpointUnavailable": "This chat can't go back to an earlier message right now.",
+      "workspaceBusy": "The workspace is busy. Try again when it is idle.",
+      "gitIndexLocked": "Git is locked. Try again in a moment.",
+      "fileRestoreFailed": "Orca couldn't restore the files changed after this message.",
+      "filesRestoreFailedAfterRewind": "Orca couldn't restore the files changed after this message. Check the workspace before continuing.",
+      "filesRestorePartialAfterRewind": "Some files changed after this message could not be restored. Check the workspace before continuing."
     }
   },
   "sourceControl": {
@@ -3995,6 +4084,17 @@
       "unstageAll": "Unstage all",
       "onThisBranch": "On this branch {{count}}",
       "versusBase": "vs {{base}}"
+    },
+    "textGeneration": {
+      "commandTemplateEmptyDictationCleanup": "Command template is empty for dictation cleanup.",
+      "claudeCliCannotRunToolFree": "Claude Code needs an update.",
+      "dictationCleanupAgentUnsupported": "Choose a supported agent for AI cleanup in Settings -> Voice -> Cleanup. Supported agents: {{agents}}, or Custom command.",
+      "agentCannotGenerateDictationCleanup": "Agent '{{agent}}' does not support dictation cleanup. Supported agents: {{agents}}, or Custom command.",
+      "planCustomCommandEmpty": "Custom command is empty. Add one in Settings → Git → AI Commit Messages.",
+      "planAgentUnsupported": "Agent '{{agent}}' does not support AI commit messages.",
+      "planModelUnavailable": "Model '{{model}}' is not available for {{label}}.",
+      "planModelWithoutThinking": "Model '{{model}}' does not support a thinking effort level.",
+      "planThinkingLevelInvalid": "Thinking level '{{level}}' is not valid for {{model}}."
     }
   },
   "newWorkspace": {
@@ -4861,7 +4961,20 @@
         "error": "Project setup failed on the selected automation host.",
         "unsupported": "The selected automation host does not support this project."
       },
-      "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs."
+      "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.",
+      "botFolderMissing": "automations.runFailures.botFolderMissing",
+      "botMissing": "The bot this automation runs as no longer exists.",
+      "botPaused": "{{bot}} is paused, so Orca skipped this run.",
+      "botsOff": "Bots are turned off in Settings, so Orca skipped this run.",
+      "botsOffByTeam": "Bots are turned off by your team, so Orca skipped this run.",
+      "chatDidNotTakeRun": "automations.runFailures.chatDidNotTakeRun",
+      "earlierRunQueued": "An earlier scheduled run was still waiting to start, so Orca skipped this one.",
+      "newWorkspaceDidNotStart": "The new workspace and its agent did not start within {{seconds}} s.",
+      "precheckDidNotExit": "Precheck did not exit within {{seconds}} s.",
+      "runCancelled": "Cancelled before Orca saw it finish.",
+      "sessionBusy": "Session busy",
+      "terminalDidNotStart": "automations.runFailures.terminalDidNotStart",
+      "wslBridgeOffline": "Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from Orca."
     }
   },
   "auto": {
@@ -4878,6 +4991,86 @@
               "cc71e252ba": "{{day}}s at {{time}}"
             }
           }
+        }
+      },
+      "status": {
+        "bar": {
+          "StatusBar": {
+            "c676918adc": "System default"
+          },
+          "tooltip": {
+            "claudeNoUsageFromHost": "No usage from {{server}}",
+            "remoteOwnerNotConfigured": "Not configured on {{server}}",
+            "claudeUnknownOnHost": "Claude usage isn't available from {{server}}. It may not be signed in there, or it may use API-key billing.",
+            "remoteOwnerSignInSavedHere": "Its sign-in is saved on this computer only.",
+            "f8b8dbed85": "Usage unavailable",
+            "e2c6a4f917": "Run Grok to refresh",
+            "f90b3d7a16": "Run Kimi to refresh",
+            "codex": {
+              "waiting": {
+                "label": "Updates when Codex runs",
+                "message": "Codex usage updates the next time Codex runs."
+              }
+            },
+            "0d8d7cfe15": "Waiting for Claude session",
+            "claude": {
+              "waiting": {
+                "label": "Updates when Claude runs",
+                "message": "Claude usage updates the next time Claude runs."
+              }
+            },
+            "1804cd8c3f": "Refreshing sign-in",
+            "bf2e739f18": "Sign-in unavailable",
+            "f8f0f9d8cc": "Network issue",
+            "minimax": {
+              "expired": {
+                "label": "Sign-in expired",
+                "apiKey": "MiniMax API key expired. Replace it in Settings.",
+                "cookie": "MiniMax session cookie expired. Replace it in Settings."
+              }
+            },
+            "cursor": {
+              "expired": {
+                "label": "Sign-in expired",
+                "message": "Run cursor-agent login in a terminal on the computer running Orca, then retry usage."
+              }
+            },
+            "usage": {
+              "noSubscription": {
+                "label": "No subscription"
+              }
+            },
+            "7ad719c4bf": "Limited",
+            "e740f92596": "Refresh failed",
+            "2c35eca8d4": "Unable to fetch usage",
+            "d1b7f509ac": "Run grok in a terminal on the computer running Orca and wait for it to start. If prompted, complete sign-in, then retry usage. You do not need to send a chat message.",
+            "a37e8c15d4": "Run kimi in a terminal on the computer running Orca and wait for it to start, then retry usage.",
+            "3d3c9c0c1f": "Claude usage will refresh after the live Claude terminal rotates its credentials.",
+            "42fdd4da1d": "Claude sign-in is being refreshed. Agent sessions may still be signed in.",
+            "c06c1d215d": "Claude usage could not be refreshed because the network request failed.",
+            "cabdc2a9e0": "Claude sign-in credentials could not be read.",
+            "a7517cccb6": "Claude usage is unavailable right now.",
+            "deepseek": {
+              "expired": {
+                "apiKey": "DeepSeek API key was rejected. Replace it in Settings."
+              }
+            },
+            "8418ec448d": "{{value0}} usage could not be refreshed. Agent sessions may still be signed in."
+          }
+        }
+      }
+    },
+    "lib": {
+      "codex": {
+        "session": {
+          "restart": {
+            "9f0b1c2d3e": "Codex account"
+          }
+        }
+      },
+      "rateLimits": {
+        "errors": {
+          "opencodeInvalidWorkspaceId": "Invalid workspace ID format"
         }
       }
     }
@@ -4964,6 +5157,225 @@
     "activity": {
       "needsWindow": "Couldn’t update. Open Orca on {{desktop}}.",
       "failed": "Couldn’t update the agent list."
+    }
+  },
+  "chats": {
+    "delete": {
+      "groupRoom": "A group room's chat can't be deleted",
+      "home": "A managed agent's Home Chat can't be deleted",
+      "workerOwed": "An orchestration still waits on this chat",
+      "failed": "Couldn't delete the chat"
+    }
+  },
+  "queueBatch": {
+    "changed": "The queue changed. Check the latest messages and try again.",
+    "stopping": "Wait for the agent to stop before sending the queue.",
+    "working": "Wait for the agent to finish before sending the queue.",
+    "unavailable": "Wait for the conversation to be ready before sending the queue.",
+    "prompt": "Answer the pending request before sending the queue.",
+    "editing": "Finish editing the queued message before sending the queue.",
+    "held": "A queued message is held and must be sent on its own.",
+    "command": "Queued slash commands must be sent on their own.",
+    "separate": "A queued message must be delivered separately.",
+    "settings": "Queued messages use different settings.",
+    "limits": "The queued messages exceed the limits for one message.",
+    "incomplete": "The full queue must be loaded to send all messages."
+  },
+  "bots": {
+    "items": {
+      "link": {
+        "watchingPr": "Watching PR #{{number}}",
+        "automation": "Automation"
+      },
+      "activity": {
+        "onPr": "on PR #{{number}}",
+        "setWait": "set wait {{name}}",
+        "waitWokeOn": "Wait {{name}} woke when {{event}}",
+        "waitWoke": "Wait {{name}} woke",
+        "waitWokeAtDeadline": "Wait {{name}} woke at its deadline",
+        "waitExpired": "Wait {{name}} expired without waking",
+        "waitCancelled": "Wait {{name}} was cancelled"
+      },
+      "chat": {
+        "addedAndMoved": "Added and moved {{items}} to {{status}}",
+        "moved": "Moved {{items}} to {{status}}",
+        "addedAndAsked": "Added and asked you about {{items}}",
+        "askedYou": "Asked you about {{items}}",
+        "addedAndDone": "Added and marked {{items}} done",
+        "marked": "Marked {{items}} done",
+        "addedAndCanceled": "Added and canceled {{items}}",
+        "canceled": "Canceled {{items}}",
+        "added": "Added {{items}}",
+        "commented": "Commented on {{items}}",
+        "updated": "Updated {{items}}",
+        "linkedMany": "Linked {{count}} links to {{items}}",
+        "linked": "Linked {{link}} to {{items}}",
+        "aWorker": "a worker",
+        "byChat": {
+          "moved": "{{chat}} moved {{items}} to {{status}}",
+          "askedYou": "{{chat}} asked you about {{items}}",
+          "marked": "{{chat}} marked {{items}} done",
+          "canceled": "{{chat}} canceled {{items}}",
+          "added": "{{chat}} added {{items}}",
+          "commented": "{{chat}} commented on {{items}}",
+          "updated": "{{chat}} updated {{items}}",
+          "linkedMany": "{{chat}} linked {{count}} links to {{items}}",
+          "linked": "{{chat}} linked {{link}} to {{items}}"
+        },
+        "anotherAgent": "Another agent",
+        "anotherChat": "Another chat",
+        "youMarkedManyDone": "You marked {{count}} items done: {{items}}",
+        "youCanceledMany": "You canceled {{count}} items: {{items}}",
+        "youMovedMany": "You moved {{count}} items to {{status}}: {{items}}",
+        "youMarked": "You marked {{items}} done",
+        "youCanceled": "You canceled {{items}}",
+        "youMoved": "You moved {{items}} to {{status}}",
+        "youChanged": "You changed {{items}}",
+        "changes": "{{from}} → {{to}} · {{count}} changes"
+      },
+      "homeChat": "Home Chat",
+      "status": {
+        "planned": "Planned",
+        "working": "In progress",
+        "waiting": "Waiting",
+        "needsYou": "Needs you",
+        "done": "Done",
+        "canceled": "Canceled"
+      },
+      "group": {
+        "snoozed": "Snoozed",
+        "stale": "Stale",
+        "closed": "Closed"
+      }
+    },
+    "tools": {
+      "signInFailure": {
+        "unsupported": "This app isn’t supported yet.",
+        "unavailable": "Can’t reach this app. Check the address, then try again.",
+        "noTool": "This bot no longer has that tool.",
+        "desktopOnly": "Sign in from Orca on {{host}}.",
+        "denied": "Access wasn’t allowed.",
+        "expired": "The sign-in expired. Try again.",
+        "couldNotSignIn": "Couldn’t sign in. Try again."
+      },
+      "input": {
+        "invalid": "Enter a valid server name and URL or executable.",
+        "namesRepeat": "Each header or environment name must be unique.",
+        "rowInvalid": "Enter a valid name and value for every row, or remove the row."
+      },
+      "lostLogin": "Saved sign-in or key is missing"
+    },
+    "chats": {
+      "moreMatches_one": "{{count}} more match. Search for more of a name to narrow it.",
+      "moreMatches_other": "{{count}} more matches. Search for more of a name to narrow it.",
+      "needsYouCount": "{{count}} needs you",
+      "runningCount": "{{count}} running",
+      "showMoreWorkers_one": "Show {{count}} more worker",
+      "showMoreWorkers_other": "Show {{count}} more workers",
+      "home": "Home Chat"
+    },
+    "firstScreen": {
+      "namesMore": "{{names}} and {{count}} more",
+      "projectsReading": "Projects: looking at what you have in Orca…",
+      "projectsDone": "Looked at your projects",
+      "projectsNone": "No projects in Orca yet",
+      "projectsOne": "Found 1 project: {{names}}",
+      "projectsMany": "Found {{count}} projects: {{names}}",
+      "githubReading": "GitHub: reading your open PRs…",
+      "githubDone": "GitHub: looked at your work",
+      "githubOne": "GitHub: 1 open PR of yours",
+      "githubMany": "GitHub: {{count}} open PRs of yours",
+      "linearReading": "Linear: reading your open issues…",
+      "linearDone": "Linear: looked at your issues",
+      "linearMore": "Linear: {{count}}+ open issues assigned to you",
+      "linearOne": "Linear: 1 open issue assigned to you",
+      "linearMany": "Linear: {{count}} open issues assigned to you",
+      "workspacesReading": "Workspaces: looking at what your agents are doing…",
+      "workspacesDone": "Looked at your workspaces",
+      "workspacesNone": "No workspaces with an agent open",
+      "workspacesOne": "Workspaces: 1 with an agent open",
+      "workspacesMany": "Workspaces: {{count}} with an agent open",
+      "toolsReading": "Your tools: MCP servers…",
+      "toolsDone": "Looked at your MCP servers",
+      "toolsNone": "No MCP servers yet",
+      "toolsOne": "1 MCP server: {{names}}",
+      "toolsMany": "{{count}} MCP servers: {{names}}"
+    },
+    "groups": {
+      "remoteReplied": "Replied on {{computer}}",
+      "remoteNotice": "Didn't answer on {{computer}}",
+      "remoteNotSent": "Not sent to {{computer}}",
+      "remoteUnknown": "Delivery unknown",
+      "remoteStopped": "Stopped here",
+      "remoteSending": "Asking on {{computer}}…",
+      "remoteAsked": "Asked on {{computer}}",
+      "remoteMayAnswer": "May still answer on {{computer}}.",
+      "remoteShortened": "Shortened. Full answer is on {{computer}}."
+    },
+    "lookAroundEvery": {
+      "every4h": "Every 4 hours, 8 AM to 8 PM",
+      "every2h": "Every 2 hours, 8 AM to 8 PM",
+      "twiceDaily": "Twice a day, 8 AM and 1 PM",
+      "mornings": "Each morning at 8 AM"
+    },
+    "row": {
+      "replyingIn": "Replying in {{place}}",
+      "replyingOn": "Replying on {{place}}",
+      "paused": "Paused",
+      "permissionNeeded": "Permission needed",
+      "reading": "Reading your message",
+      "replying": "Replying",
+      "waitingCount": "Waiting on {{count}} events",
+      "waitingFor": "Waiting for {{label}}",
+      "waitingForUntil": "Waiting for {{label}} · until {{time}}"
+    },
+    "panel": {
+      "needYou_one": "{{count}} needs you",
+      "needYou_other": "{{count}} need you",
+      "working": "{{count}} working"
+    },
+    "settingsPage": {
+      "yesterdayAt": "yesterday {{time}}",
+      "today": "today",
+      "yesterday": "yesterday",
+      "off": "Off",
+      "lastLooked": "last looked {{when}}",
+      "lastTidied": "last tidied {{when}}"
+    },
+    "templateSkills": {
+      "nameWithFolder": "{{name}} ({{folder}})",
+      "prReviewChecklist": "pr-review-checklist",
+      "bugReproduction": "bug-reproduction",
+      "ciFailureTriage": "ci-failure-triage",
+      "releaseReadiness": "release-readiness",
+      "releaseNotesStyle": "release-notes-style",
+      "dependencyUpgrade": "dependency-upgrade",
+      "securityChecklist": "security-checklist",
+      "issueTriage": "issue-triage",
+      "feedbackThemes": "feedback-themes",
+      "statusBrief": "status-brief",
+      "specFormat": "spec-format",
+      "incidentTimeline": "incident-timeline",
+      "workspaceHygiene": "workspace-hygiene"
+    },
+    "usageLimit": {
+      "continuesAt": "Continues at {{time}}",
+      "hitLimit": "Hit limit · resets {{time}}"
+    }
+  },
+  "nativeChat": {
+    "hiddenCharacters": {
+      "kind": {
+        "tag": "Unicode tags",
+        "zeroWidth": "zero-width characters",
+        "direction": "text direction controls",
+        "variationSelector": "stray variation selectors",
+        "control": "control characters",
+        "other": "other invisible characters"
+      },
+      "listSeparator": ", ",
+      "removedOne": "1 hidden character removed ({{kinds}}). Hidden characters can carry instructions you can't see.",
+      "removedMany": "{{count}} hidden characters removed ({{kinds}}). Hidden characters can carry instructions you can't see."
     }
   }
 }

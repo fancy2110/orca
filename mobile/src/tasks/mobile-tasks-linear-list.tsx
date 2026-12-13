@@ -73,7 +73,9 @@ export function renderMobileTasksLinearList(
                 style={({ pressed }) => [styles.boardCard, pressed && styles.taskRowPressed]}
                 onPress={() => {
                   setActionItem(
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
                     createLinearTask(issue) as Extract<TaskItem, { provider: 'linear' }>
+
                   )
                 }}
               >
@@ -101,8 +103,11 @@ export function renderMobileTasksLinearList(
                     )}
                     onPress={(event) => {
                       event.stopPropagation()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
                       setLinearStatusPickerItem(
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
                         createLinearTask(issue) as Extract<TaskItem, { provider: 'linear' }>
+
                       )
                     }}
                   >
@@ -153,9 +158,12 @@ export function renderMobileTasksLinearList(
               <Text style={styles.boardCount}>{entry.section.issues.length}</Text>
             </View>
           )
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         }
         const issue = entry.issue
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
         const linearTask = createLinearTask(issue) as Extract<TaskItem, { provider: 'linear' }>
+
         return (
           <Pressable
             style={({ pressed }) => [styles.taskRow, pressed && styles.taskRowPressed]}

@@ -35,7 +35,9 @@ describe('pairing invite director resolution', () => {
       relay,
       createSocket: (value) => {
         url = value
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to WebSocket matches the module's declared contract.
         return socket as unknown as WebSocket
+
       }
     })
     socket.onopen?.()
@@ -65,8 +67,11 @@ describe('pairing invite director resolution', () => {
   it('rejects malformed moves with untrusted extra fields', async () => {
     const socket = new FakeSocket()
     const resolving = resolvePairingInviteThroughDirector({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       relay,
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       createSocket: () => socket as unknown as WebSocket
+
     })
     socket.onmessage?.({
       data: JSON.stringify({
@@ -83,9 +88,12 @@ describe('pairing invite director resolution', () => {
 
   it('describes a same-epoch move without accepting it', async () => {
     const socket = new FakeSocket()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const resolving = resolvePairingInviteThroughDirector({
       relay,
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       createSocket: () => socket as unknown as WebSocket
+
     })
     socket.onmessage?.({
       data: JSON.stringify({

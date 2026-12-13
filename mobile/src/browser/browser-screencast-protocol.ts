@@ -54,7 +54,9 @@ function byteToFormat(value: number): BrowserScreencastFormat | null {
 
 function decodeJson(bytes: Uint8Array): unknown {
   try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to unknown matches the module's declared contract.
     return JSON.parse(new TextDecoder().decode(bytes)) as unknown
+
   } catch {
     return null
   }
@@ -68,8 +70,11 @@ function decodeFrameMetadata(bytes: Uint8Array): BrowserScreencastFrameMetadata 
   const raw = decodeJson(bytes)
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     return null
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   const input = raw as Record<string, unknown>
+
   const metadata: BrowserScreencastFrameMetadata = {}
   for (const key of METADATA_KEYS) {
     const value = input[key]

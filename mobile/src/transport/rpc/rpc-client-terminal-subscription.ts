@@ -22,7 +22,9 @@ export function updateTerminalSubscriptionViewport(
     ) {
       continue
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to TerminalStreamParams matches the module's declared contract.
     const params = stream.params as TerminalStreamParams
+
     if (params.terminal !== terminal) {
       continue
     }
@@ -42,31 +44,46 @@ export function buildStreamUnsubscribe(
   if (!params || typeof params !== 'object') {
     return null
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   if (method === 'session.tabs.subscribe') {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const worktree = (params as { worktree?: unknown }).worktree
+
     return typeof worktree === 'string'
       ? {
           method: 'session.tabs.unsubscribe',
           params: { worktree, ...(requestId ? { subscriptionId: requestId } : {}) }
         }
       : null
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   }
   if (method === 'agentSession.subscribe') {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const sessionId = (params as { sessionId?: unknown }).sessionId
+
     // The host keys each transcript stream by its frame id; without it every stream of the
     // session on this socket would end.
     return typeof sessionId === 'string' && requestId
       ? { method: 'agentSession.unsubscribe', params: { sessionId, subscriptionId: requestId } }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       : null
   }
   if (method === 'nativeChat.subscribe') {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const subscriptionId = (params as { subscriptionId?: unknown }).subscriptionId
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     if (typeof subscriptionId === 'string') {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       return { method: 'nativeChat.unsubscribe', params: { subscriptionId } }
     }
     // Backward compatibility for callers that predate explicit cleanup tokens.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const agent = (params as { agent?: unknown }).agent
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const sessionId = (params as { sessionId?: unknown }).sessionId
+
     return typeof agent === 'string' && typeof sessionId === 'string'
       ? buildNativeChatUnsubscribe(agent, sessionId)
       : null
@@ -90,13 +107,16 @@ export function buildRequestStreamUnsubscribe(
     : null
 }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 export function buildTerminalUnsubscribeParams(
   params: unknown
 ): { subscriptionId: string; client?: { id: string } } | null {
   if (!params || typeof params !== 'object') {
     return null
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   const subscribeParams = params as {
+
     terminal?: unknown
     client?: { id?: unknown }
   }

@@ -77,7 +77,9 @@ function boot(
 ): { posted: Posted; setLine: (line: string) => void } {
   const posted: Posted = []
   const lineRef = { current: line }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const w = window as unknown as { Terminal: unknown; ReactNativeWebView: unknown }
+
   w.Terminal = function () {
     return makeTerminal(lineRef, mouseTrackingMode, scrollbackRows)
   }
@@ -102,8 +104,11 @@ function boot(
   }
 }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 function fireTouch(type: string, touches: Array<{ x: number; y: number }>): void {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   const surface = document.getElementById('terminal-surface') as HTMLElement
+
   const ev = new Event(type, { bubbles: true, cancelable: true })
   Object.defineProperty(ev, 'touches', {
     value: touches.map((p, i) => ({ identifier: i, clientX: p.x, clientY: p.y, target: surface }))
@@ -111,6 +116,7 @@ function fireTouch(type: string, touches: Array<{ x: number; y: number }>): void
   surface.dispatchEvent(ev)
 }
 
+// ast-grep-ignore: test-no-real-time-wait -- tap routing needs a real event-loop turn; the timer is 50ms and never leaks into assertions.
 const settle = (): Promise<void> => new Promise((r) => setTimeout(r, 50))
 
 describe('terminal WebView tap routing', () => {

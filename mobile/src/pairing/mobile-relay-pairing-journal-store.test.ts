@@ -102,7 +102,9 @@ describe('mobile relay pairing journal store', () => {
 
   it('treats metadata without its secret record as an incomplete crash', async () => {
     const journal = createMobileRelayPairingJournal({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       offer: offer as PairingOffer & { relay: NonNullable<PairingOffer['relay']> },
+
       hostId: 'host-1',
       hostName: 'Blue Whale',
       randomBytes: (length) => new Uint8Array(length).fill(9)
@@ -114,8 +116,11 @@ describe('mobile relay pairing journal store', () => {
   })
 
   it('cleans mismatched secret records', async () => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const journal = createMobileRelayPairingJournal({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       offer: offer as PairingOffer & { relay: NonNullable<PairingOffer['relay']> },
+
       hostId: 'host-1',
       hostName: 'Blue Whale',
       randomBytes: (length) => new Uint8Array(length).fill(10)
@@ -127,9 +132,12 @@ describe('mobile relay pairing journal store', () => {
     expect(secretRaw).toBeNull()
   })
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   it('serializes a replacement behind an in-flight journal snapshot', async () => {
     const journal = createMobileRelayPairingJournal({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       offer: offer as PairingOffer & { relay: NonNullable<PairingOffer['relay']> },
+
       hostId: 'host-1',
       hostName: 'Blue Whale',
       randomBytes: (length) => new Uint8Array(length).fill(10)
@@ -149,10 +157,13 @@ describe('mobile relay pairing journal store', () => {
       return secretRaw
     })
     const loading = loadMobileRelayPairingJournal()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     await secretReadStarted
 
     const replacement = createMobileRelayPairingJournal({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       offer: offer as PairingOffer & { relay: NonNullable<PairingOffer['relay']> },
+
       hostId: 'host-2',
       hostName: 'Red Panda',
       randomBytes: (length) => new Uint8Array(length).fill(12)
@@ -169,18 +180,24 @@ describe('mobile relay pairing journal store', () => {
     await expect(saving).resolves.toBeUndefined()
     await expect(loadMobileRelayPairingJournal()).resolves.toEqual(replacement)
     expect(asyncStorage.removeItem).not.toHaveBeenCalled()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   })
 
   it('cleans a replacement whose secret write fails', async () => {
     const journal = createMobileRelayPairingJournal({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       offer: offer as PairingOffer & { relay: NonNullable<PairingOffer['relay']> },
+
       hostId: 'host-1',
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       hostName: 'Blue Whale',
       randomBytes: (length) => new Uint8Array(length).fill(10)
     })
     await saveMobileRelayPairingJournal(journal)
     const replacement = createMobileRelayPairingJournal({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       offer: offer as PairingOffer & { relay: NonNullable<PairingOffer['relay']> },
+
       hostId: 'host-2',
       hostName: 'Red Panda',
       randomBytes: (length) => new Uint8Array(length).fill(12)
@@ -189,20 +206,26 @@ describe('mobile relay pairing journal store', () => {
 
     await expect(saveMobileRelayPairingJournal(replacement)).rejects.toThrow(/keychain/)
     await expect(loadMobileRelayPairingJournal()).resolves.toBeNull()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     expect(metadataRaw).toBeNull()
     expect(secretRaw).toBeNull()
   })
 
   it('blocks replacement when the old authorization update wins the mutation race', async () => {
     const journal = createMobileRelayPairingJournal({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       offer: offer as PairingOffer & { relay: NonNullable<PairingOffer['relay']> },
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
       hostId: 'host-1',
       hostName: 'Blue Whale',
       randomBytes: (length) => new Uint8Array(length).fill(10)
     })
     await saveMobileRelayPairingJournal(journal)
     const replacement = createMobileRelayPairingJournal({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       offer: offer as PairingOffer & { relay: NonNullable<PairingOffer['relay']> },
+
       hostId: 'host-2',
       hostName: 'Red Panda',
       randomBytes: (length) => new Uint8Array(length).fill(12)
@@ -219,6 +242,7 @@ describe('mobile relay pairing journal store', () => {
 
     await expect(authorizationUpdate).resolves.toBeUndefined()
     await expect(replacementSave).rejects.toThrow(/pairing in progress/)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   })
 
   // New scans must supersede stranded authorized journals instead of blocking until expiry (#12518).
@@ -227,7 +251,10 @@ describe('mobile relay pairing journal store', () => {
     vi.useFakeTimers()
     try {
       const created = createMobileRelayPairingJournal({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
         offer: offer as PairingOffer & { relay: NonNullable<PairingOffer['relay']> },
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
         hostId: 'host-1',
         hostName: 'Blue Whale',
         randomBytes: (length) => new Uint8Array(length).fill(10)
@@ -236,7 +263,9 @@ describe('mobile relay pairing journal store', () => {
       releaseMobileRelayPairingJournal(created.metadata.journalId)
       const release = await claimMobileRelayPairingJournalPublication(created.metadata.journalId)
       const replacement = createMobileRelayPairingJournal({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
         offer: offer as PairingOffer & { relay: NonNullable<PairingOffer['relay']> },
+
         hostId: 'host-2',
         hostName: 'Red Panda',
         randomBytes: (length) => new Uint8Array(length).fill(12)

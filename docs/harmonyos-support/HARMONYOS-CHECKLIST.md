@@ -72,7 +72,7 @@ documentation; it does not mean the surrounding phase is complete. The plan this
 - [ ] WebGL2 addon attaches; context loss routes through the existing recovery path.
 - [x] DOM renderer with no WebGL stays fully usable — ArkWeb on the emulator returns `null`
       for both GL contexts, so the whole subscribe/render/input chain above was exercised on
-      the DOM renderer. The explicit `disableWebGL` / shield *toggle* still needs a GPU
+      the DOM renderer. The explicit `disableWebGL` / shield _toggle_ still needs a GPU
       device to test ([terminal-session-evidence.md](./terminal-session-evidence.md)).
 - [x] Quick commands verified on device — the sheet reads `settings.getTerminalQuickCommands`,
       and launching one sends `session.tabs.createTerminal` with `command` +

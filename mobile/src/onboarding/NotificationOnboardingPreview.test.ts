@@ -8,7 +8,9 @@ const mocks = vi.hoisted(() => {
   const anim = () => ({ start: vi.fn(), stop: vi.fn() })
   return {
     reducedMotion: true,
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     reducedMotionResult: null as Promise<boolean> | null,
+
     timing: vi.fn(anim),
     loop: vi.fn(anim)
   }

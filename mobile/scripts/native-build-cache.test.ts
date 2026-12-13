@@ -60,7 +60,7 @@ describe('cache pruning', () => {
       const entryDir = path.join(cacheDir, key)
       fs.mkdirSync(entryDir, { recursive: true })
       fs.writeFileSync(path.join(entryDir, 'app-debug.apk'), key)
-      const time = new Date(Date.now() - (10 - index) * 60_000)
+      const time = new Date(1_700_000_000_000 - (10 - index) * 60_000)
       fs.utimesSync(entryDir, time, time)
     }
     // A lookup refreshes the entry, so `a` survives the next prune instead of `b`.

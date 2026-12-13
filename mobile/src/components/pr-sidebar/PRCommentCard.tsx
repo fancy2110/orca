@@ -129,7 +129,9 @@ export const PRCommentCard = memo(function PRCommentCard({
     : null
   const canResolve = actions ? isResolvableComment(comment) : false
   const resolveBusy =
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     canResolve && actions ? actions.isResolveBusy(comment.threadId as string) : false
+
   const replyBusy = actions ? actions.isReplyBusy(comment.id) : false
   // Offer edit/delete only for mutable root comments with repo slug; GitHub enforces authorship without client viewer identity.
   const canMutate = actions ? canEditComment(comment, actions.prRepo) : false

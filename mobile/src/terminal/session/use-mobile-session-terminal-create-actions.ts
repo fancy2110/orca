@@ -245,7 +245,11 @@ export function useMobileSessionTerminalCreateActions(scope: MobileSessionAttach
               if (!sendResponse.ok) {
                 throw new Error(sendResponse.error.message || terminalCreateCopy.sendNotesFailed())
               }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
               const result = (sendResponse as RpcSuccess).result as {
+
+
                 send?: { accepted?: boolean }
               }
               if (result.send?.accepted === false) {

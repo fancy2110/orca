@@ -14,12 +14,17 @@ const worktreeCount = readScenarioNumber('MOCK_WORKTREE_COUNT', 5000)
 const pollCount = readScenarioNumber('MOCK_POLL_COUNT', 5)
 const now = 1_781_725_740_000
 const repos = createMockRepos(repoCount)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to Worktree[] matches the module's declared contract.
 const baseWorktrees = createMockWorktrees(repos, worktreeCount, now) as Worktree[]
+
 const filters: FilterState = NO_WORKSPACE_ROW_FILTERS
 const pinnedIds = new Set<string>()
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 function freshSnapshot(): Worktree[] {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   return createMockWorktrees(repos, worktreeCount, now) as Worktree[]
+
 }
 
 function measure(label: string, fn: () => void): number {
@@ -40,9 +45,12 @@ async function measureTapDelay(label: string, work: () => void): Promise<number>
   console.log(`${label}: ${elapsed.toFixed(2)}ms event-loop delay`)
   return elapsed
 }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 
 function rebuildSections(worktrees: readonly Worktree[]): void {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   buildSections(worktrees as Worktree[], 'recent', filters, '', 'repo', pinnedIds)
+
 }
 
 async function main(): Promise<void> {

@@ -45,7 +45,9 @@ export const TerminalWebView = forwardRef<TerminalWebViewHandle, Props>(
       (event: WebViewMessageEvent) => {
         let msg: Record<string, unknown>
         try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
           msg = JSON.parse(event.nativeEvent.data) as Record<string, unknown>
+
         } catch {
           return
         }

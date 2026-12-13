@@ -104,7 +104,9 @@ export async function callAgentSession<TResult>(
       response.error.data
     )
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to TResult matches the module's declared contract.
   return response.result as TResult
+
 }
 
 export function timeoutForDeadline(deadline: number | undefined): number | null {

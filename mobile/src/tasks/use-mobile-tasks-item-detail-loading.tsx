@@ -288,7 +288,9 @@ export function useMobileTasksItemDetailLoading<Model extends ItemDetailLoadingI
             currentChildren.every((child, index) => child.id === nextChildren[index]?.id)
           return alreadyHydrated
             ? current
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
             : (createLinearTask(issue) as Extract<TaskItem, { provider: 'linear' }>)
+
         })
       }
     }

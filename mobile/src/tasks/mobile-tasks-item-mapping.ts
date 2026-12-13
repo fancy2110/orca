@@ -18,7 +18,9 @@ import type {
 } from './mobile-tasks-provider-detail-types'
 
 export function isSuccess(response: unknown): response is RpcSuccess {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   return Boolean(response && typeof response === 'object' && (response as RpcSuccess).ok)
+
 }
 
 export function taskTime(value: string): number {

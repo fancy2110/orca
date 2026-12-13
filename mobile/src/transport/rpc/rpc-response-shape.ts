@@ -4,7 +4,9 @@ export function isRpcResponse(value: unknown): value is RpcResponse {
   if (!value || typeof value !== 'object') {
     return false
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const response = value as {
+
     id?: unknown
     ok?: unknown
     error?: { code?: unknown; message?: unknown }

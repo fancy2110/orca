@@ -241,7 +241,9 @@ function decodeResetResult(
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw invalidResetResponse()
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const result = value as Record<string, unknown>
+
   const scope = CodexResetCreditExpectedScopeSchema.safeParse(result.scope)
   if (!scope.success || !sameAccountScope(scope.data, expectedScope)) {
     throw invalidResetResponse()

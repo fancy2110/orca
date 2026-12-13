@@ -12,7 +12,6 @@ import type {
 import { isStructuredAgentId } from '../../../../src/shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding'
 import { AGENT_LAUNCH_TAB_CLOSED_CODE } from '../../../../src/shared/agent-launch/contracts/agent-launch-tab-closed'
 import { makePaneKey } from '../../../../src/shared/workspace-layout/stable-pane-id'
-import { isAgentSessionId } from '../../../../src/shared/agent-session/identity/agent-session-id'
 import type { TuiAgent } from '../../../../src/shared/agent-launch/catalog/tui-agent'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { agentLaunchReplayRun } from '../../tasks/mobile-workspace-create-operations'

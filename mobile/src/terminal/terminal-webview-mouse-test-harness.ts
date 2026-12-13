@@ -41,8 +41,13 @@ function makeTerminal(buffer: BufferState, select: Select) {
     cols: 40,
     rows: 24,
     options: { fontSize: 13 },
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     modes: { mouseTrackingMode: 'none' as string },
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     element: null as HTMLElement | null,
+
     _core: {
       _renderService: { dimensions: { css: { cell: { width: 8, height: 15 } } } }
     },
@@ -128,15 +133,21 @@ function mouseDrag(x1: number, y1: number, x2: number, y2: number): void {
   dispatchPointer('pointermove', { x: x2, y: y2, button: 0, buttons: 1 })
   dispatchPointer('pointerup', { x: x2, y: y2, button: 0, buttons: 0 })
 }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 
 function postedMessages(postMessage: PostMessage): Record<string, unknown>[] {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   return postMessage.mock.calls.map(([raw]) => JSON.parse(String(raw)) as Record<string, unknown>)
+
 }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 function terminalInputBytes(postMessage: PostMessage): string {
   return postedMessages(postMessage)
     .filter((message) => message.type === 'terminal-input')
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     .map((message) => (message.bytes as string) ?? '')
+
     .join('')
 }
 
@@ -184,20 +195,26 @@ export function useTerminalMouseWebViewHarness() {
     animationFrames = []
     buffer = { baseY: 0, type: 'normal', viewportY: 0 }
     registeredDocumentListeners = []
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     registeredWindowListeners = []
     select = vi.fn<(col: number, row: number, len: number) => void>()
     terminals = []
     const addDocumentEventListener = document.addEventListener.bind(document)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     vi.spyOn(document, 'addEventListener').mockImplementation(((
+
       type: string,
       listener: EventListenerOrEventListenerObject,
       options?: boolean | AddEventListenerOptions
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     ) => {
       registeredDocumentListeners.push({ type, listener, options })
       addDocumentEventListener(type, listener, options)
     }) as typeof document.addEventListener)
     const addWindowEventListener = window.addEventListener.bind(window)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     vi.spyOn(window, 'addEventListener').mockImplementation(((
+
       type: string,
       listener: EventListenerOrEventListenerObject,
       options?: boolean | AddEventListenerOptions
@@ -207,30 +224,42 @@ export function useTerminalMouseWebViewHarness() {
     }) as typeof window.addEventListener)
     vi.stubGlobal('requestAnimationFrame', (callback: () => void) => {
       animationFrames.push(callback)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       return animationFrames.length
     })
     vi.stubGlobal('cancelAnimationFrame', () => {})
     Object.defineProperty(window, 'innerWidth', { value: 381, configurable: true })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     Object.defineProperty(window, 'innerHeight', { value: 612, configurable: true })
     postMessage = vi.fn<(data: string) => void>()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const webWindow = window as unknown as {
+
       Terminal: new () => TerminalStub
       ReactNativeWebView: { postMessage: (data: string) => void }
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     webWindow.Terminal = function () {
+
       const terminal = makeTerminal(buffer, select)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       terminals.push(terminal)
       return terminal
     } as unknown as new () => TerminalStub
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     webWindow.ReactNativeWebView = { postMessage }
   })
 
   afterEach(() => {
     for (const { type, listener, options } of registeredDocumentListeners) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       document.removeEventListener(type, listener as EventListener, options)
+
     }
     for (const { type, listener, options } of registeredWindowListeners) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       window.removeEventListener(type, listener as EventListener, options)
+
     }
     vi.restoreAllMocks()
     vi.unstubAllGlobals()

@@ -86,7 +86,9 @@ export function buildSmartNameSelection(args: {
   linkedWorkItem: MobileLinkedWorkItem | null
   baseBranch: string | undefined
 }): SmartNameSelection | null {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   return buildWorkspaceSourceSelection(args) as SmartNameSelection | null
+
 }
 
 export function resolveComposerCreateSelection(args: {

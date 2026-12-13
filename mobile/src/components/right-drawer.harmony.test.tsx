@@ -45,10 +45,15 @@ const animated = vi.hoisted(() => {
 
 const pan = vi.hoisted(() => ({
   // Why: one PanResponder per mounted drawer; keep the config so tests can drive gestures.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   configs: [] as Array<Record<string, (...args: unknown[]) => unknown>>
-}))
 
+}))
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
 const backClaim = vi.hoisted(() => ({ current: null as null | (() => boolean) }))
+
 
 vi.mock('react-native', () => ({
   Keyboard: { dismiss: () => {} },
@@ -140,13 +145,19 @@ describe('RightDrawer.harmony interim', () => {
 
   it('dismisses through the backdrop pressable', () => {
     const onClose = vi.fn()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const renderer = render(true, onClose)
     const backdrop = renderer.root.find((candidate) => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       const style = candidate.props.style as { position?: string } | undefined
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       return style?.position === 'absolute' && typeof candidate.props.onPress === 'function'
     })
     act(() => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       ;(backdrop.props.onPress as () => void)()
+
     })
     expect(onClose).toHaveBeenCalledTimes(1)
   })

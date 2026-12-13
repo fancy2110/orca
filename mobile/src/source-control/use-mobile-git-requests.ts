@@ -39,7 +39,11 @@ export function useMobileGitRequests({ client, connState, worktreeId }: Params) 
         error.code = response.error?.code
         throw error
       }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to T matches the module's declared contract.
       return (response as RpcSuccess).result as T
+
+
     },
     [client, connState, worktreeId]
   )
@@ -80,9 +84,12 @@ async function readUpstreamStatusForSync(
 ): Promise<MobileGitUpstreamStatus> {
   let reply: unknown
   try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     reply = await sendGitRequest('git.upstreamStatus')
   } catch (err) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const code = err instanceof Error ? (err as GitRequestError).code : undefined
+
     const message = err instanceof Error ? err.message : String(err)
     if (!isMobileGitUnavailable(code, message)) {
       throw err

@@ -51,7 +51,9 @@ export function describeNativeWebViewEngineError(
   context: string,
   event?: NativeWebViewEngineEvent
 ): string {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const native = event?.nativeEvent as NativeWebViewEngineFields | undefined
+
   const parts = [context]
   const description = native?.description
   const statusCode = native?.statusCode

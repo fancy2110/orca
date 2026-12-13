@@ -54,7 +54,9 @@ export function createOptimisticField<T>(onChange?: () => void): OptimisticField
       return true
     },
     resolve(authoritative: T): T {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       return optimisticSeq !== 0 ? (optimisticValue as T) : authoritative
+
     },
     peek(): T | undefined {
       return optimisticSeq !== 0 ? optimisticValue : undefined

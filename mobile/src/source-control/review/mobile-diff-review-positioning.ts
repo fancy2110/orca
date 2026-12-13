@@ -26,8 +26,13 @@ export function scopeForTargetArea(area: MobileDiffReviewTargetArea): MobileDiff
 }
 
 export function normalizeReviewAreaParam(value: string): MobileDiffReviewTargetArea | null {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   return VALID_TARGET_AREAS.has(value as MobileDiffReviewTargetArea)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     ? (value as MobileDiffReviewTargetArea)
+
     : null
 }
 

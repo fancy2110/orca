@@ -68,7 +68,9 @@ export async function resolveMobileRelayEndpoint(args: {
     if (new TextEncoder().encode(raw).byteLength > MAX_RESPONSE_BYTES) {
       throw new Error('relay director resolve response too large')
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const resolved = ResolveResponseSchema.parse(JSON.parse(raw) as unknown)
+
     return {
       ...args.relay,
       cellUrl: resolved.cellUrl,

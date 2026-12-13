@@ -1,18 +1,18 @@
-'use strict';
+'use strict'
 
 const ImpactFeedbackStyle = {
   Light: 'light',
   Medium: 'medium',
   Heavy: 'heavy',
   Rigid: 'rigid',
-  Soft: 'soft',
-};
+  Soft: 'soft'
+}
 
 const NotificationFeedbackType = {
   Success: 'success',
   Warning: 'warning',
-  Error: 'error',
-};
+  Error: 'error'
+}
 
 async function selectionAsync() {}
 
@@ -25,5 +25,5 @@ module.exports = {
   NotificationFeedbackType,
   selectionAsync,
   impactAsync,
-  notificationAsync,
-};
+  notificationAsync
+}

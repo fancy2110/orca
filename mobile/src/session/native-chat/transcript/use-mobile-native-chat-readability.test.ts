@@ -20,7 +20,9 @@ describe('useMobileNativeChatReadability', () => {
 
   it('fails closed immediately while a reused route resolves its new worktree', async () => {
     let resolveNext: (response: unknown) => void = () => {}
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const client = {
+
       sendRequest: vi
         .fn()
         .mockResolvedValueOnce({

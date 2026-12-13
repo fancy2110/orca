@@ -2,11 +2,8 @@ import type { TuiAgent } from '../../../src/shared/agent-launch/catalog/tui-agen
 import { isTuiAgent } from '../../../src/shared/agent-launch/catalog/tui-agent-config'
 import { TUI_AGENT_DISPLAY_NAMES } from '../../../src/shared/agent-launch/catalog/tui-agent-display-names'
 import { TUI_AGENT_FAVICON_DOMAINS } from '../../../src/shared/agent-launch/catalog/tui-agent-favicon-domains'
-import {
-  filterEnabledTuiAgents,
-  isTuiAgentEnabled,
-  pickTuiAgent
-} from '../../../src/shared/agent-launch/catalog/tui-agent-selection'
+import { isTuiAgentEnabled, pickTuiAgent } from '../../../src/shared/agent-launch/catalog/tui-agent-selection'
+import { listedAgentIds } from '../../../src/shared/agent-launch/picker/agent-launch-picker-listing'
 
 // Reuse the shared registry; Metro cannot load renderer ?url icons, so the phone draws favicons.
 
@@ -49,5 +46,7 @@ export function filterEnabledMobileTuiAgents<T extends TuiAgent>(
   agents: Iterable<T>,
   disabled?: unknown
 ): T[] {
-  return filterEnabledTuiAgents(agents, asDisabledList(disabled))
+  const listed = listedAgentIds({ detected: agents, disabled })
+  const listedSet = new Set(listed)
+  return Array.from(agents, (agent) => agent).filter((agent) => listedSet.has(agent))
 }

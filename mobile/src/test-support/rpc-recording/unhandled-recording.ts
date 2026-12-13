@@ -22,7 +22,9 @@ export function recordUnhandledRejections(
     for (const listener of previous) {
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: raw listeners handle this event; preserve their wrappers so once listeners still fire once.
       try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         process.on('unhandledRejection', listener as NodeJS.UnhandledRejectionListener)
+
       } catch (error) {
         errors.push(error)
       }

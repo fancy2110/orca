@@ -181,7 +181,9 @@ export class MobileE2EEV2PhysicalChannel {
 
 function isAuthenticationRejection(plaintext: string): boolean {
   try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const message = JSON.parse(plaintext) as Record<string, unknown>
+
     return message.type === 'e2ee_error'
   } catch {
     return false

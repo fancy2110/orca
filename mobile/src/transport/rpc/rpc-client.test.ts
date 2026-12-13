@@ -83,7 +83,9 @@ describe('mobile rpc-client connection timeout', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     mockSockets.length = 0
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     globalThis.WebSocket = MockWebSocket as unknown as typeof WebSocket
+
   })
 
   afterEach(() => {

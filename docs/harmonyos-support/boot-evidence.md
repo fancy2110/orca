@@ -74,7 +74,7 @@ Same emulator target, build `bngwi9e5x`.
   the existing gesture-detector wrapper) when the native platform is unsupported, plus a
   `ScreenContentWrapper.harmony` View shim.
 - Reanimated 4 / react-native-worklets has no Harmony native part (`WorkletsError: Native part
-of Worklets doesn't seem to be initialized`). Two interims: a harmony `MountedBottomDrawer`
+  of Worklets doesn't seem to be initialized`). Two interims: a harmony `MountedBottomDrawer`
   on RN-core `Animated` (same props/lifecycle, reuses fill-height, keyboard inset, styles, and
   back-claim modules), and paste-code-first pairing because the expo-camera shim has no
   `useCameraPermissions` hook. Both are automatic via the harmony `sourceExts`; no call sites

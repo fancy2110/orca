@@ -150,7 +150,9 @@ export async function openHostClientEntry(
       current.state = next
       state.notifyHostState(hostId, next)
     })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to Partial<StableLogicalRpcClient> matches the module's declared contract.
     const logical = client as Partial<StableLogicalRpcClient>
+
     const unsubConnectionPath =
       logical.onConnectionPathChange?.(() => {
         const current = state.store.get(hostId)

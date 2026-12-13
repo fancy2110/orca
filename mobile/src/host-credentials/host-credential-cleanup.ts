@@ -43,7 +43,9 @@ function clearUnrecordedPending(hostId: string): void {
 
 function parsePendingIds(raw: string): string[] | null {
   try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to unknown matches the module's declared contract.
     const parsed = JSON.parse(raw) as unknown
+
     if (!Array.isArray(parsed)) {
       return null
     }

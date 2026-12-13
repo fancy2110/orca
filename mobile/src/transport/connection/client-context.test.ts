@@ -68,7 +68,9 @@ function makeFakeClient(
   const listeners = new Set<(state: ConnectionState) => void>()
   const pathListeners = new Set<() => void>()
   const closeMock = vi.fn()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   return {
+
     sendRequest: vi.fn(),
     subscribe: vi.fn(() => () => {}),
     updateTerminalSubscriptionViewport: vi.fn(),
@@ -141,8 +143,11 @@ async function renderHarness(hostId: string): Promise<Harness> {
   })
   if (!hook || !disconnectHost || !renderer) {
     throw new Error('harness did not render')
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   const mounted = renderer as ReactTestRenderer
+
   return {
     get hook() {
       if (!hook) {

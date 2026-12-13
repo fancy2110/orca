@@ -126,8 +126,7 @@ function phoneRowFacts(
 ): WorkspaceRowFactReader<Worktree> {
   return {
     isArchived: (w) => w.isArchived === true,
-    isInHiddenProject: () => false,
-    isProjectHidden: () => false,
+    isInHiddenProject: () => false, isProjectHidden: () => false,
     isFolderWorkspace: (w) => w.workspaceKind === 'folder-workspace',
     repoId: (w) => w.repoId,
     hostId: (w) => resolveWorktreeHostId(w, repoHostIdByRepoId),
@@ -190,9 +189,7 @@ export function buildMobileWorkspacePlan(
   const filtered = filterWorktrees(worktrees, filters, search, repoHostIdByRepoId)
   const sorted = sortWorktrees(filtered, sortMode, Date.now(), hostSortsByStamps(worktrees))
   const childrenByParentIdentity = getMobileWorkspaceLineageChildren(
-    worktrees,
-    lineageStores,
-    filters.filterRepoIds
+    worktrees, lineageStores, filters.filterRepoIds
   )
   const repoMap = buildSectionRepoMap(projectCatalog.repos, worktrees)
   const projectIndex = buildProjectGroupingIndex(projectCatalog.grouping ?? undefined)

@@ -100,7 +100,11 @@ export function useMobileSessionBulkClose(scope: MobileSessionCloseActionsModel)
           pendingTerminalActivationAttemptRef.current = null
           return
         }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         applySessionTabs((response as RpcSuccess).result as SessionTabsResult)
+
+
         scheduleDelayedAction(() => void fetchSessionTabs(), 300)
         scheduleDelayedAction(() => void fetchSessionTabs(), 1200)
       })

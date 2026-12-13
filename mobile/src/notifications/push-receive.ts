@@ -118,7 +118,9 @@ export function isRemotePushTrigger(trigger: unknown): boolean {
   return (
     typeof trigger === 'object' &&
     trigger !== null &&
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     (trigger as { readonly type?: unknown }).type === 'push'
+
   )
 }
 

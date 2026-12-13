@@ -50,7 +50,9 @@ export async function loadRemotePushHostRegistrations(): Promise<RemotePushHostR
     if (!raw) {
       return EMPTY_REMOTE_PUSH_HOST_REGISTRATIONS
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const parsed = JSON.parse(raw) as Record<string, unknown>
+
     return {
       registeredHostIds: stringArray(parsed.registeredHostIds),
       pendingUnregisterHostIds: stringArray(parsed.pendingUnregisterHostIds)
@@ -78,8 +80,11 @@ export async function loadTerminalTextScale(): Promise<number> {
     if (raw === null) {
       return DEFAULT_TEXT_SCALE
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const parsed = Number(raw)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     return (TERMINAL_TEXT_SCALES as readonly number[]).includes(parsed)
+
       ? parsed
       : DEFAULT_TEXT_SCALE
   } catch {

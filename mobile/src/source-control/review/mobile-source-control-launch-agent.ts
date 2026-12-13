@@ -9,7 +9,7 @@ import {
   pickSourceControlLaunchAgent,
   readSourceControlLaunchRecipeAgentId
 } from '../../../../src/shared/source-control/ai/source-control-launch-agent-selection'
-import { filterEnabledTuiAgents } from '../../../../src/shared/agent-launch/catalog/tui-agent-selection'
+import { listedAgentIds } from '../../../../src/shared/agent-launch/picker/agent-launch-picker-listing'
 import type { TuiAgent } from '../../../../src/shared/agent-launch/catalog/tui-agent'
 import { isTuiAgent as isMobileTuiAgent } from '../../../../src/shared/agent-launch/catalog/tui-agent-config'
 import { translate } from '../../i18n/mobile-i18n'
@@ -35,7 +35,7 @@ export function resolveMobileSourceControlLaunchAgent(
   // No pre-launch dialog can show a substitution; fail an unavailable saved agent instead of silently swapping it.
   if (
     savedAgent &&
-    !filterEnabledTuiAgents(detectedAgents, settings?.disabledTuiAgents).includes(savedAgent)
+    !listedAgentIds({ detected: detectedAgents, disabled: settings?.disabledTuiAgents }).includes(savedAgent)
   ) {
     return {
       kind: 'unavailable',

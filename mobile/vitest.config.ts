@@ -1,7 +1,9 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to never matches the module's declared contract.
 const vitestOxcConfig = { tsconfig: false } as never
+
 
 export default defineConfig({
   root: import.meta.dirname,

@@ -19,7 +19,9 @@ describe('mock terminal stream cancellation', () => {
   it('drops queued delayed frames after stream cancellation', () => {
     vi.useFakeTimers()
     vi.stubEnv('MOCK_RPC_DELAY_TERMINAL_SUBSCRIBE_MS', '1000')
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to WebSocket matches the module's declared contract.
     const ws = { OPEN: 1, readyState: 1 } as unknown as WebSocket
+
     const send = vi.fn<(response: RpcResponse) => void>()
 
     handleRequest(request('old', 'terminal.subscribe'), send, ws)

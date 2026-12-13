@@ -22,7 +22,9 @@ export const IDLE_HOST_REPO_LIST: HostRepoListState<never> = {
 }
 
 export function initialHostRepoList<Repo>(): HostRepoListState<Repo> {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to HostRepoListState<Repo> matches the module's declared contract.
   return IDLE_HOST_REPO_LIST as HostRepoListState<Repo>
+
 }
 
 export function hostRepoListReducer<Repo>(

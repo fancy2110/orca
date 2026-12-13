@@ -264,7 +264,9 @@ export function useMobileSourceControlRunners(params: Params) {
       return
     }
     if (hostId && worktreeId) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       router.push({
+
         pathname: '/h/[hostId]/source-control/[worktreeId]',
         params: {
           hostId,

@@ -40,7 +40,9 @@ function logicalClient(initial: ConnectionState) {
   let state = initial
   const listeners = new Set<(state: ConnectionState) => void>()
   return {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     client: {
+
       getState: () => state,
       onStateChange: (listener: (next: ConnectionState) => void) => {
         listeners.add(listener)

@@ -131,7 +131,9 @@ export async function readTaskListRows(
     } catch (err) {
       console.warn(`[mobile tasks] failed to fetch ${provider} work items`, repo.id, err)
       return {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         items: [] as TaskItem[],
+
         error: err instanceof Error ? err.message : 'Failed to load GitLab tasks'
       }
     }

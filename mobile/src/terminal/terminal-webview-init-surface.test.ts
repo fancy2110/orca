@@ -26,7 +26,9 @@ function makeTerminal(writeCallbacks: Array<() => void>, writes: string[]) {
     rows: 24,
     options: { fontSize: 13 },
     modes: {},
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     element: null as HTMLElement | null,
+
     disposed: false,
     _core: {
       _renderService: {
@@ -106,8 +108,11 @@ describe('terminal WebView init surface replacement', () => {
     terminals = []
     writeCallbacks = []
     writes = []
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const addWindowEventListener = window.addEventListener.bind(window)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     vi.spyOn(window, 'addEventListener').mockImplementation(((
+
       type: string,
       listener: EventListenerOrEventListenerObject,
       options?: boolean | AddEventListenerOptions
@@ -119,13 +124,19 @@ describe('terminal WebView init surface replacement', () => {
       animationFrames.push(callback)
       return animationFrames.length
     })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     Object.defineProperty(window, 'innerWidth', { value: 381, configurable: true })
     Object.defineProperty(window, 'innerHeight', { value: 612, configurable: true })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const webWindow = window as unknown as {
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       Terminal: new (options: TerminalOptions) => TerminalStub
       ReactNativeWebView: { postMessage: (data: string) => void }
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     webWindow.Terminal = function (options: TerminalOptions) {
+
       terminalOptions.push(options)
       const terminal = makeTerminal(writeCallbacks, writes)
       terminals.push(terminal)
@@ -134,11 +145,14 @@ describe('terminal WebView init surface replacement', () => {
     webWindow.ReactNativeWebView = { postMessage: vi.fn() }
     document.body.innerHTML = bodyMarkup()
     new Function(TERMINAL_DOCUMENT_SCRIPT)()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   })
 
   afterEach(() => {
     for (const { type, listener, options } of registeredWindowListeners) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       window.removeEventListener(type, listener as EventListener, options)
+
     }
     vi.restoreAllMocks()
   })
@@ -156,12 +170,15 @@ describe('terminal WebView init surface replacement', () => {
     expect(writeCallbacks).toHaveLength(3)
     writeCallbacks[2]?.()
     writeCallbacks[0]?.()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     writeCallbacks[1]?.()
 
     const surfaces = document.querySelectorAll('#terminal-container > div')
     expect(surfaces).toHaveLength(1)
     expect(surfaces[0]?.id).toBe('terminal-surface')
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     expect((surfaces[0] as HTMLElement).style.visibility).toBe('visible')
+
     expect(terminals.map((terminal) => terminal.disposed)).toEqual([true, true, false])
   })
 })

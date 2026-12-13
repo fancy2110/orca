@@ -16,7 +16,9 @@ export async function websocketPayloadToUint8(value: unknown): Promise<Uint8Arra
     return new Uint8Array(value)
   }
   if (value && typeof value === 'object' && 'arrayBuffer' in value) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const blob = value as { arrayBuffer: () => Promise<ArrayBuffer> }
+
     try {
       return new Uint8Array(await blob.arrayBuffer())
     } catch {

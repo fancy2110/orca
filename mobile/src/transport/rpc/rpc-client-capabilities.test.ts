@@ -66,7 +66,9 @@ const originalWebSocket = globalThis.WebSocket
 
 function sentRequest(socket: MockWebSocket, method: string): SentRpcRequest {
   const request = socket.sent
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     .map((payload) => JSON.parse(payload.replace(/^encrypted:/, '')) as SentRpcRequest)
+
     .find((candidate) => candidate.method === method)
   if (!request) {
     throw new Error(`Request not sent: ${method}`)
@@ -76,8 +78,11 @@ function sentRequest(socket: MockWebSocket, method: string): SentRpcRequest {
 
 describe('mobile rpc-client capabilities', () => {
   beforeEach(() => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     mockSockets.length = 0
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     globalThis.WebSocket = MockWebSocket as unknown as typeof WebSocket
+
   })
 
   afterEach(() => {

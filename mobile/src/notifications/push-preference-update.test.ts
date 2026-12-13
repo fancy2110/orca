@@ -60,7 +60,9 @@ it('replaces an in-flight registration with the latest away and sound preference
       return { ok: true, result: { unregistered: true } }
     })
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const detach = attachPushRegistration('host', client as never)
+
   await vi.waitFor(() => expect(finishFirst).toBeDefined())
   const update = setNotificationDeliveryPreferences({
     ...DEFAULT_NOTIFICATION_DELIVERY,

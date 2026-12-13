@@ -1,22 +1,22 @@
-'use strict';
+'use strict'
 
-const secureStore = new Map();
+const secureStore = new Map()
 
 async function isAvailableAsync() {
-  return true;
+  return true
 }
 
 async function setItemAsync(key, value) {
-  secureStore.set(String(key), String(value));
+  secureStore.set(String(key), String(value))
 }
 
 async function getItemAsync(key) {
-  const normalizedKey = String(key);
-  return secureStore.has(normalizedKey) ? secureStore.get(normalizedKey) : null;
+  const normalizedKey = String(key)
+  return secureStore.has(normalizedKey) ? secureStore.get(normalizedKey) : null
 }
 
 async function deleteItemAsync(key) {
-  secureStore.delete(String(key));
+  secureStore.delete(String(key))
 }
 
 module.exports = {
@@ -30,5 +30,5 @@ module.exports = {
   isAvailableAsync,
   setItemAsync,
   getItemAsync,
-  deleteItemAsync,
-};
+  deleteItemAsync
+}

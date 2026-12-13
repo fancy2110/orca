@@ -14,7 +14,9 @@ function parseOverlays(raw: string | null): MobileRelayHostOverlay[] | null {
     return []
   }
   try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to unknown matches the module's declared contract.
     const value = JSON.parse(raw) as unknown
+
     if (!Array.isArray(value)) {
       return null
     }

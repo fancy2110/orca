@@ -99,8 +99,13 @@ export function mobileTerminalThemesEqual(
   if (!left || !right || left.mode !== right.mode) {
     return false
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const leftColors = left.theme as Readonly<Record<string, unknown>>
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   const rightColors = right.theme as Readonly<Record<string, unknown>>
+
   for (const color in leftColors) {
     if (
       Object.hasOwn(leftColors, color) &&

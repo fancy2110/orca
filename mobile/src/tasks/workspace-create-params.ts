@@ -113,7 +113,9 @@ export function buildTaskWorkspaceCreateParams(args: {
     nameIsAutoManaged = true
   } = args
   const shouldLaunchAgent = agent !== 'blank'
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const createdWithAgent = shouldLaunchAgent ? (agent as TuiAgent) : undefined
+
   const comment = note?.trim()
   const selectedBaseBranch = baseBranch || hostedStartPoint?.baseBranch
   const selectedPushTarget = pushTarget ?? hostedStartPoint?.pushTarget

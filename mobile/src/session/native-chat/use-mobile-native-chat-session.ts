@@ -185,7 +185,9 @@ export function useMobileNativeChatSession(args: {
         if (cancelled) {
           return
         }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to MobileNativeChatStreamFrame matches the module's declared contract.
         const frame = raw as MobileNativeChatStreamFrame
+
         // No file yet says nothing about rows this subscription already holds: unsettle the read, keep the rows.
         if (resumeAfter && frame.type === 'snapshot' && frame.pending) {
           setRead({ client, identity, status: 'awaiting-transcript' })

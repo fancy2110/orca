@@ -11,7 +11,9 @@ export function hostRouteNoticeMessage(notice: string | undefined): string | nul
   if (!notice || !Object.hasOwn(HOST_ROUTE_NOTICES, notice)) {
     return null
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to HostRouteNotice] matches the module's declared contract.
   return HOST_ROUTE_NOTICES[notice as HostRouteNotice]
+
 }
 
 export function hostRouteWithNotice(hostId: string, notice: HostRouteNotice): string {

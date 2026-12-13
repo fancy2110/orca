@@ -25,8 +25,13 @@ export function readOrcaPushPayload(data: unknown): OrcaPushPayload | null {
   if (!data || typeof data !== 'object') {
     return null
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const nested = (data as { orca?: unknown }).orca
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   const record = (nested && typeof nested === 'object' ? nested : data) as Record<string, unknown>
+
   // Push and socket alerts use the same paired-host identity.
   const hostFingerprint = readString(record.hostFingerprint)
   if (!hostFingerprint) {

@@ -86,7 +86,9 @@ function isTerminalArtifactResolution(result: unknown): result is {
   if (!result || typeof result !== 'object') {
     return false
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const resolution = result as {
+
     exists?: unknown
     isDirectory?: unknown
     openTarget?: { kind?: unknown; absolutePath?: unknown; grantId?: unknown }

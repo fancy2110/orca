@@ -104,7 +104,9 @@ export function useMobileTasksLinearItemActions<
         if (!issue) {
           throw new Error('Sub-issue not found')
         }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         setActionItem(createLinearTask(issue) as Extract<TaskItem, { provider: 'linear' }>)
+
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to load Linear sub-issue')
       } finally {

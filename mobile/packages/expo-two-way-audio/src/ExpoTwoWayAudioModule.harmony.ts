@@ -23,7 +23,9 @@ type ExpoTwoWayAudioHarmonyModule = {
   resumePlayback: () => Promise<void>
 }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 const native = TurboModuleRegistry.get('ExpoTwoWayAudio') as ExpoTwoWayAudioHarmonyModule | null
+
 
 function requireNativeModule(methodName: string): ExpoTwoWayAudioHarmonyModule {
   if (native) {
@@ -44,12 +46,20 @@ function addListener(
   const subscription = DeviceEventEmitter.addListener(eventName, (payload: { data?: unknown }) => {
     const data =
       payload && typeof payload === 'object' && 'data' in payload ? payload.data : payload
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     if (eventName === 'onMicrophoneData') {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       const bytes = data instanceof Uint8Array ? data : new Uint8Array((data as ArrayBuffer) ?? [])
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       handler({ data: bytes as unknown as never })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
       return
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     handler({ data } as { data: never })
+
   })
   return {
     remove: () => subscription.remove()

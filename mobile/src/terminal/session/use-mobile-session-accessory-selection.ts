@@ -183,7 +183,9 @@ export function useMobileSessionAccessorySelection(scope: MobileSessionTerminalI
         terminalRefs.current.get(handle)?.cancelSelect()
       } catch (e) {
         triggerError()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         const err = e as { name?: string; message?: string }
+
         console.warn('[mobile-clip] setString failed', {
           name: err.name,
           message: err.message

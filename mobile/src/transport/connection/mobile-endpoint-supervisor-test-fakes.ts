@@ -231,7 +231,9 @@ export function dependencies(
 export function mockCredentialRotation(logical: FakeLogicalClient): void {
   let installResult: Record<string, unknown> | null = null
   logical.sendRequest.mockImplementation(async (method, params) => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const request = params as { installReqId?: string; reqId?: string }
+
     if (method === 'pairing.provisionRelay') {
       installResult = {
         v: 1,

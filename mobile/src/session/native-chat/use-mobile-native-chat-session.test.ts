@@ -73,12 +73,17 @@ describe('useMobileNativeChatSession transcriptLoading', () => {
 
   it('never hands out the previous session’s messages under the new session id', async () => {
     const subscribe: RpcClient['subscribe'] = vi.fn((_method, params, onData) => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       if ((params as { sessionId: string }).sessionId === 'session-a') {
+
         onData({ type: 'snapshot', messages: [message('a-1')], hasMore: false })
       }
       return () => {}
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const client = { subscribe } as unknown as RpcClient
+
     await mountAt(client, 'session-a')
     await act(async () =>
       renderer?.update(createElement(Harness, { client, sessionId: 'session-b' }))

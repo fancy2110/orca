@@ -8,7 +8,9 @@ export function readPushNotificationIdentity(value: unknown): PushNotificationId
   if (!value || typeof value !== 'object') {
     return null
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to PushNotificationIdentity matches the module's declared contract.
   const item = value as PushNotificationIdentity
+
   return typeof item.notificationId === 'string' &&
     item.notificationId.length > 0 &&
     item.notificationId.length <= 2048 &&

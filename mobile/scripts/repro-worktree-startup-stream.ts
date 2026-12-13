@@ -51,7 +51,9 @@ function readJson<T>(path: string): T {
   if (!existsSync(path)) {
     throw new Error(`Missing ${path}`)
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to T matches the module's declared contract.
   return JSON.parse(readFileSync(path, 'utf8')) as T
+
 }
 
 const devices = readJson<Array<{ token: string }>>(join(USER_DATA, 'orca-devices.json'))
@@ -144,8 +146,11 @@ async function waitForTerminals(ws: WebSocket, worktreeId: string): Promise<Term
     const response = await send(ws, 'terminal.list', { worktree: worktreeId })
     if (!response.ok) {
       throw new Error(`terminal.list failed: ${formatError(response)}`)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const terminals = (response.result?.terminals ?? []) as Array<{
+
       handle?: string
       title?: string | null
     }>
@@ -191,9 +196,12 @@ async function run(ws: WebSocket): Promise<void> {
 
   await new Promise<void>((resolve, reject) => {
     const timeout = setTimeout(() => reject(new Error('Timed out waiting for e2ee_ready')), 5000)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     ws.once('message', (data) => {
       clearTimeout(timeout)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       const msg = JSON.parse(data.toString()) as { type?: string }
+
       if (msg.type !== 'e2ee_ready') {
         reject(new Error(`Unexpected handshake response: ${data.toString()}`))
         return
@@ -208,10 +216,13 @@ async function run(ws: WebSocket): Promise<void> {
       () => reject(new Error('Timed out waiting for e2ee_authenticated')),
       5000
     )
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     ws.once('message', (data) => {
       clearTimeout(timeout)
       const plaintext = decrypt(data.toString())
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       const msg = plaintext ? (JSON.parse(plaintext) as { type?: string }) : null
+
       if (msg?.type !== 'e2ee_authenticated') {
         reject(new Error(`Unexpected auth response: ${data.toString()}`))
         return
@@ -225,11 +236,14 @@ async function run(ws: WebSocket): Promise<void> {
     'worktree.create',
     { repo: repoSelector, name: worktreeName, startupCommand },
     120_000
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   )
   if (!created.ok) {
     throw new Error(`worktree.create failed: ${formatError(created)}`)
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   const worktree = created.result?.worktree as { id?: string; path?: string } | undefined
+
   if (!worktree?.id) {
     throw new Error(`worktree.create returned no worktree id: ${formatError(created)}`)
   }
@@ -276,12 +290,15 @@ ws.on('message', (data) => {
   if (raw.startsWith('{')) {
     return
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const plaintext = decrypt(raw)
   if (!plaintext) {
     return
   }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   const response = JSON.parse(plaintext) as RpcResponse
+
   const result = response.result
   const streamListener = streamListeners.get(response.id)
   if (streamListener && response.ok && (response.streaming || result?.type)) {

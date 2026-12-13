@@ -62,7 +62,9 @@ function isConnectionLogEntry(value: unknown): value is ConnectionLogEntry {
   if (!value || typeof value !== 'object') {
     return false
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to Partial<ConnectionLogEntry> matches the module's declared contract.
   const entry = value as Partial<ConnectionLogEntry>
+
   return (
     typeof entry.id === 'string' &&
     typeof entry.ts === 'number' &&

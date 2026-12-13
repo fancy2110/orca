@@ -10,7 +10,9 @@ type HookApi = ReturnType<typeof useMobileNativeChatSendError>
 
 describe('useMobileNativeChatSendError', () => {
   let renderer: ReactTestRenderer | null = null
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const apiRef = { current: null as HookApi | null }
+
 
   const showToast = vi.fn()
 

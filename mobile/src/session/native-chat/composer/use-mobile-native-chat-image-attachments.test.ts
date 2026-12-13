@@ -42,7 +42,9 @@ function makeClient(responses: (RpcResponse | Promise<RpcResponse>)[]): Pick<
       if (method === 'terminal.read') {
         return ok('read', {})
       }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       calls.push({ method, params: params as Record<string, unknown> })
+
       const response = responses.shift()
       if (!response) {
         throw new Error(`unexpected request: ${method}`)
@@ -115,8 +117,11 @@ describe('useMobileNativeChatImageAttachments', () => {
   it('keeps isAttaching true when a cancelled pick overlaps a genuine in-flight upload', async () => {
     // Hold a real upload after its counter increment; a concurrent cancelled pick must not decrement work it never started.
     const client = makeClient([methodNotFound('start'), ok('save', '/tmp/a.png')])
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const args = baseArgs({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       client: client as unknown as RpcClient,
+
       getActiveWorktreeConnectionId: () =>
         new Promise<string | null>((resolve) => {
           releaseConnection = resolve

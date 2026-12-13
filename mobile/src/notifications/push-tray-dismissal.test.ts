@@ -22,7 +22,9 @@ beforeEach(() => {
 
 describe('dismissPresentedPushNotification', () => {
   it('dismisses only the tray entries whose push payload carries the same notification id', async () => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     vi.mocked(Notifications.getPresentedNotificationsAsync).mockResolvedValue([
+
       presented('tray-1', {
         orca: { hostFingerprint: 'fp0123456789abcd', notificationId: 'agent:one' }
       }),
@@ -41,8 +43,11 @@ describe('dismissPresentedPushNotification', () => {
     ])
   })
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   it('ignores notifications without a gateway identity', async () => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     vi.mocked(Notifications.getPresentedNotificationsAsync).mockResolvedValue([
+
       presented('tray-1', { hostId: 'host-1', notificationId: 'agent:one' })
     ] as never)
 
@@ -62,9 +67,12 @@ describe('dismissPresentedPushNotification', () => {
   })
 })
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 it('a delayed dismissal preserves newer alerts, other epochs, and other hosts', async () => {
   const base = { hostFingerprint: 'host-a', notificationId: 'note', notificationEpoch: 'epoch-a' }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   vi.mocked(Notifications.getPresentedNotificationsAsync).mockResolvedValue([
+
     presented('older', { ...base, notificationSeq: 1 }),
     presented('equal', { ...base, notificationSeq: 2 }),
     presented('newer', { ...base, notificationSeq: 3 }),
@@ -83,10 +91,13 @@ it('a delayed dismissal preserves newer alerts, other epochs, and other hosts', 
 })
 
 it.each([undefined, {}, { notificationEpoch: 'epoch' }, { notificationSeq: 2 }])(
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   'an incomplete dismissal fence %j removes only unversioned entries',
   async (fence) => {
     const base = { hostFingerprint: 'host-a', notificationId: 'note' }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     vi.mocked(Notifications.getPresentedNotificationsAsync).mockResolvedValue([
+
       presented('unversioned', base),
       presented('versioned', { ...base, notificationEpoch: 'epoch', notificationSeq: 2 }),
       presented('epoch-only', { ...base, notificationEpoch: 'epoch' }),

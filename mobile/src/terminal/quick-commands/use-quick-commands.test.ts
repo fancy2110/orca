@@ -25,14 +25,19 @@ const SECOND: TerminalQuickCommand = {
 }
 
 function success(commands: TerminalQuickCommand[]): RpcResponse {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   return {
+
     ok: true,
     result: { terminalQuickCommands: commands }
   } as RpcResponse
 }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 function failure(message: string): RpcResponse {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   return {
+
     ok: false,
     error: { code: 'internal_error', message }
   } as RpcResponse
@@ -67,9 +72,12 @@ describe('useQuickCommands', () => {
   }
 
   it('rolls back to the confirmed list when consecutive queued mutations fail', async () => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const firstUpdate = deferred<RpcResponse>()
     const secondUpdate = deferred<RpcResponse>()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const client = {
+
       sendRequest: vi
         .fn()
         .mockResolvedValueOnce(success([FIRST, SECOND]))

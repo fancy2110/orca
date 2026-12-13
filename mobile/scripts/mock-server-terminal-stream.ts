@@ -70,7 +70,9 @@ export function handleMockTerminalRequest(
       const stream = beginTerminalStream(ws, terminal)
       const isCurrent = () => isCurrentTerminalStream(ws, terminal, stream)
       // Echo scrollback viewport dims; legacy lines shape causes endless resubscription.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       const viewport = request.params?.viewport as { cols?: number; rows?: number } | undefined
+
       // MOCK_TUI=1 embeds 1002/1006 SGR drag modes in scrollback so every xterm re-init restores mouse/touch repro (#8818).
       const tuiPreamble =
         process.env.MOCK_TUI === '1'

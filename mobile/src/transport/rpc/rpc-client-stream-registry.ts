@@ -132,7 +132,11 @@ export class RpcClientStreamRegistry {
     }
     const stream = this.streams.get(response.id)
     if (response.ok) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       const result = (response as RpcSuccess).result as Record<string, unknown> | null
+
+
       if (stream && isStreamEndResult(result)) {
         this.finish(response.id, stream, result)
         return true

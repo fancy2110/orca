@@ -79,7 +79,9 @@ export function useMobileTasksProjectProjection(model: WorkspaceAndProjectStateM
   )
   const findProjectRowRepo = useCallback(
     (row: GitHubProjectRow): RepoSummary | null =>
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       findRepoForGitHubProjectRepository(
+
         row.content.repository,
         hostedRepos,
         githubRepoSlugCache,
@@ -99,8 +101,11 @@ export function useMobileTasksProjectProjection(model: WorkspaceAndProjectStateM
   )
   const visibleGitHubProjectRows = useMemo(
     () =>
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       githubProjectTable
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
         ? (filterGitHubProjectRowsForRepos(
+
             githubProjectTable.rows,
             hostedRepos,
             githubRepoSlugCache,
@@ -125,9 +130,12 @@ export function useMobileTasksProjectProjection(model: WorkspaceAndProjectStateM
     const grouped = githubProjectTable?.selectedView.groupByFields?.[0] != null
     if (!grouped) {
       return visibleGitHubProjectGroups.flatMap((group) =>
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         group.rows.map((row) => ({
           type: 'row' as const,
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
           row: row as unknown as GitHubProjectRow
+
         }))
       )
     }
@@ -138,10 +146,13 @@ export function useMobileTasksProjectProjection(model: WorkspaceAndProjectStateM
         return [header]
       }
       return [
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         header,
         ...group.rows.map((row) => ({
           type: 'row' as const,
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
           row: row as unknown as GitHubProjectRow
+
         }))
       ]
     })

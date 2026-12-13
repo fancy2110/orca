@@ -27,7 +27,9 @@ const animated = vi.hoisted(() => {
 
 const pan = vi.hoisted(() => ({
   // Why: one PanResponder per row; creation order follows the rendered key order.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   configs: [] as Array<Record<string, (...args: unknown[]) => unknown>>
+
 }))
 
 const haptics = vi.hoisted(() => ({

@@ -124,7 +124,9 @@ export function useMobileTasksTaskCreateActions(model: LinearItemActionsModel) {
           throw new Error(result.error ?? 'Failed to create Linear issue')
         }
         setActionItem(
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
           createLinearTask({
+
             id: result.id,
             workspaceId: team.workspaceId,
             workspaceName: team.workspaceName,

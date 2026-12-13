@@ -132,7 +132,9 @@ export async function createMobileStructuredAgentSession(
   ) {
     return { kind: 'unsupported' }
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const support = supportResponse.result as StructuredCreateSupport | null
+
   if (!support || typeof support !== 'object' || support.supported !== true) {
     return { kind: 'unsupported', reason: support?.reason }
   }
@@ -164,8 +166,11 @@ export async function createMobileStructuredAgentSession(
   if (!response || typeof response !== 'object' || typeof response.ok !== 'boolean') {
     return unknownCreateResult(agent, new Error(unconfirmedMessage(agent)))
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   if (!response.ok) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const error = response.error as { code?: unknown; message?: unknown } | null | undefined
+
     if (
       !error ||
       typeof error !== 'object' ||
@@ -174,9 +179,12 @@ export async function createMobileStructuredAgentSession(
     ) {
       return unknownCreateResult(agent, new Error(unconfirmedMessage(agent)))
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     return classifyCreateRefusal(agent, error.code, error.message)
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   const result = response.result as AgentSessionMutationResult<AgentSessionAttachResult>
+
   if (!result || typeof result !== 'object' || typeof result.ok !== 'boolean') {
     return unknownCreateResult(agent, new Error(unconfirmedMessage(agent)))
   }

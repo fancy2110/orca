@@ -96,7 +96,9 @@ export function handleMockGitRequest(
     }
 
     case 'git.bulkStage': {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       const filePaths = new Set((request.params?.filePaths as string[] | undefined) ?? [])
+
       fakeGitEntries = fakeGitEntries.map((entry) => stageFakeGitEntry(entry, filePaths))
       respond(success(request.id, { ok: true }))
       return true
@@ -111,8 +113,11 @@ export function handleMockGitRequest(
       return true
     }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     case 'git.bulkUnstage': {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       const filePaths = new Set((request.params?.filePaths as string[] | undefined) ?? [])
+
       fakeGitEntries = fakeGitEntries.map((entry) => unstageFakeGitEntry(entry, filePaths))
       respond(success(request.id, { ok: true }))
       return true

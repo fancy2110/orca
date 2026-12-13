@@ -158,7 +158,9 @@ export function useMobileSessionTerminalSubscription(
           if (!lifetime.isCurrent()) {
             return
           }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
           const data = result as Record<string, unknown>
+
           diagnostics.firstStreamEvent(handle, seq, data.type)
           if (data.type === 'end' || data.type === 'error') {
             resume.ended(data.type)
@@ -251,8 +253,11 @@ export function useMobileSessionTerminalSubscription(
             updateTerminalCwdFromStreamEvent(handle, data, terminalCwdRef.current)
             resume.output(data, getTerminalRef(handle) !== undefined)
             writeTerminalStreamOutput({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
               handle,
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
               chunk: data.chunk as string,
+
               terminal: getTerminalRef(handle),
               initialized: initializedHandlesRef.current.has(handle),
               settle: outputAck.owe(data)

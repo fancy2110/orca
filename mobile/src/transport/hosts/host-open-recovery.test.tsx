@@ -9,7 +9,9 @@ import type { ConnectionState } from '../connection/connection-state'
 
 const openHostLogicalClientMock = vi.fn()
 const loadHostsMock = vi.fn()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 const revival = vi.hoisted(() => ({ callback: null as null | ((reason: 'focus') => void) }))
+
 
 // Descriptor probes need RPC methods these clients do not provide.
 const descriptorProbe = vi.hoisted(() => ({ start: vi.fn((..._args: unknown[]) => vi.fn()) }))

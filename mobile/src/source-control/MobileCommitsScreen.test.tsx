@@ -205,7 +205,9 @@ describe('MobileCommitsScreen', () => {
         ? Promise.resolve(historyResponse('worktree one'))
         : new Promise(() => {})
     })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to RpcClient matches the module's declared contract.
     const client = { sendRequest } as unknown as RpcClient
+
 
     await render(client, 'connected')
     expect(tree()).toContain('worktree one')

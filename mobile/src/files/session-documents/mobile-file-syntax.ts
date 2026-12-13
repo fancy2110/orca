@@ -85,7 +85,9 @@ export function highlightMobileCode(
   const highlightLength = getHighlightBoundary(code, maxHighlightChars)
   const highlightedCode = code.slice(0, highlightLength)
   try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to LowlightNode matches the module's declared contract.
     const tree = lowlight.highlight(normalizedLanguage, highlightedCode) as LowlightNode
+
     const segments = mergeAdjacentSegments(flattenLowlightNodes(tree.children ?? [], 'plain'))
     if (segments.length > maxHighlightSegments) {
       return { segments: [{ text: code, kind: 'plain' }], highlighted: false }

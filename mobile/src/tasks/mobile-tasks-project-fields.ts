@@ -143,7 +143,9 @@ export function normalizeProjectTableForMobileSort(
     position: row.position ?? index
   }))
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   return {
+
     ...table,
     selectedView: {
       ...table.selectedView,

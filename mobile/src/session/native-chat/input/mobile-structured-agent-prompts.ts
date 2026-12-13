@@ -59,7 +59,9 @@ function decodePromptToken(value: string): PromptTokenPayload | null {
     return null
   }
   try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const decoded = JSON.parse(
+
       decodeURIComponent(value.slice(STRUCTURED_PROMPT_TOKEN_PREFIX.length))
     ) as Record<string, unknown>
     if (

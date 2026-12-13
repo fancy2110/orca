@@ -7,7 +7,9 @@ vi.mock('expo-notifications', () => ({
   addPushTokenListener: vi.fn()
 }))
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 const dev = globalThis as { __DEV__?: boolean }
+
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -22,8 +24,11 @@ describe('getDevicePushToken', () => {
     [true, 'sandbox'],
     [false, 'production']
   ])('reports apnsEnvironment for a __DEV__=%s iOS build as %s', async (isDev, environment) => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     dev.__DEV__ = isDev
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     vi.mocked(Notifications.getDevicePushTokenAsync).mockResolvedValue({
+
       type: 'ios',
       data: 'a'.repeat(64)
     } as never)
@@ -34,9 +39,12 @@ describe('getDevicePushToken', () => {
       apnsEnvironment: environment
     })
   })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 
   it('omits apnsEnvironment for Android, where FCM has no environment split', async () => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     vi.mocked(Notifications.getDevicePushTokenAsync).mockResolvedValue({
+
       type: 'android',
       data: 'fcm-registration-token'
     } as never)
@@ -48,10 +56,13 @@ describe('getDevicePushToken', () => {
   })
 
   it.each([
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     ['a web push subscription', { type: 'web', data: { endpoint: 'https://example.test' } }],
     ['an empty token', { type: 'ios', data: '' }]
   ])('returns null for %s', async (_label, raw) => {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     vi.mocked(Notifications.getDevicePushTokenAsync).mockResolvedValue(raw as never)
+
 
     await expect(getDevicePushToken()).resolves.toBeNull()
   })

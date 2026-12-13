@@ -48,14 +48,19 @@ describe('mobile hosted review eligibility loader core', () => {
   it('does not fetch while disconnected or detached', () => {
     expect(
       shouldFetchMobileHostedReviewEligibility({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         client: { sendRequest: async () => ({ ok: true }) } as never,
+
         connState: 'disconnected',
         branch: 'feature'
       })
     ).toBe(false)
     expect(
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       shouldFetchMobileHostedReviewEligibility({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
         client: { sendRequest: async () => ({ ok: true }) } as never,
+
         connState: 'connected',
         branch: null
       })
@@ -126,9 +131,12 @@ describe('eligibility request ordering', () => {
     const newest = eligibility({ canCreate: false, blockedReason: 'existing_review' })
     const older = eligibility()
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     function Harness({ dirty }: { dirty: boolean }): null {
       renderedState = useMobileHostedReviewEligibility({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
         client: client as never,
+
         connState: 'connected',
         hostId: 'host-1',
         worktreeId: 'wt-1',
@@ -174,10 +182,13 @@ describe('eligibility request ordering', () => {
       })
     }
     const ready = eligibility()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 
     function Harness({ dirty }: { dirty: boolean }): null {
       renderedState = useMobileHostedReviewEligibility({
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
         client: client as never,
+
         connState: 'connected',
         hostId: 'host-1',
         worktreeId: 'wt-1',

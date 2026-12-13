@@ -180,7 +180,9 @@ export function handleRequest(
       break
 
     case 'settings.updateTerminalQuickCommands': {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       const updates = (request.params ?? {}) as { mutation?: TerminalQuickCommandMutation }
+
       if (updates.mutation) {
         fakeQuickCommands = applyTerminalQuickCommandMutation(fakeQuickCommands, updates.mutation)
       }

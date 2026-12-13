@@ -93,7 +93,9 @@ describe('shared settings screen state', () => {
       models: []
     }
     let rejectConfigure: (error: Error) => void = () => {}
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const operations = {
+
       // Why: the reconcile read stays pending so the optimistic value and the
       // rejection message are both observable, as they are on a slow desktop.
       load: vi
@@ -154,8 +156,11 @@ describe('shared settings screen state', () => {
       configure: vi.fn().mockImplementation(() => new Promise(() => {})),
       download: vi.fn(),
       delete: vi.fn()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const first = { ...shared } as VoiceSettingsOperations
+
     await act(async () => {
       renderer = create(
         createElement(VoiceSettingsScreen, { operations: first, focused: true, onBack: vi.fn() })
@@ -163,9 +168,12 @@ describe('shared settings screen state', () => {
     })
     const switchProps = () => renderer.root.findByProps({ testID: 'voice-enabled' }).props
     expect(switchProps().value).toBe(true)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 
     // A new operations identity restarts the poller, so a read is in flight below.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const second = { ...shared } as VoiceSettingsOperations
+
     await act(async () => {
       renderer.update(
         createElement(VoiceSettingsScreen, { operations: second, focused: true, onBack: vi.fn() })

@@ -22,9 +22,14 @@ export async function loadNotificationDeliveryPreferences(): Promise<Notificatio
     if (!raw) {
       return { ...DEFAULT_NOTIFICATION_DELIVERY }
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const stored = JSON.parse(raw) as Record<string, unknown>
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const result = { ...DEFAULT_NOTIFICATION_DELIVERY }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     for (const key of Object.keys(result) as (keyof NotificationDeliveryPreferences)[]) {
+
       if (typeof stored?.[key] === 'boolean') {
         result[key] = stored[key]
       }

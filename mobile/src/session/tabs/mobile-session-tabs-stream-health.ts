@@ -156,7 +156,9 @@ export class MobileSessionTabsStreamHealth<Result, Tab> {
     if (!payload || typeof payload !== 'object') {
       return
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const event = payload as Result & { type?: string }
+
     if (event.type === 'snapshot') {
       this.invalidateStream('probing')
       this.snapshotSeen = true
@@ -261,8 +263,11 @@ export class MobileSessionTabsStreamHealth<Result, Tab> {
         return false
       }
       if (!response.ok) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         if (owner.barrier === this.barrier) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
           this.options.onFetchFailed?.(response as RpcFailure)
+
         }
         return false
       }

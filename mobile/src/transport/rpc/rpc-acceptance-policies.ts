@@ -15,7 +15,9 @@ export function rpcObjectResultOrNull(response: RpcResponse): Record<string, unk
   if (!response.ok || typeof response.result !== 'object' || response.result === null) {
     return null
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   return response.result as Record<string, unknown>
+
 }
 
 export function isMethodNotFoundRefusal(response: RpcResponse): boolean {

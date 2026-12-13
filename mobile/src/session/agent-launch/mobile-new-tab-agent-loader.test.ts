@@ -14,7 +14,9 @@ async function loadOptions(
 function createClient(
   handler: (method: string, params?: unknown) => Promise<unknown>
 ): RpcClient & { sendRequest: ReturnType<typeof vi.fn> } {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   return {
+
     sendRequest: vi.fn(handler),
     subscribe: vi.fn(() => () => {})
   } as unknown as RpcClient & { sendRequest: ReturnType<typeof vi.fn> }

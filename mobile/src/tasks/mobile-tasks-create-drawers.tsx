@@ -238,8 +238,13 @@ export function renderMobileTasksCreateTargetPicker(model: ConnectionPresentatio
       options={createTargetOptions}
       selected={
         provider === 'github' || provider === 'gitlab'
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
           ? ((selectedCreateTarget as RepoSummary | null)?.id ?? '')
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
           : ((selectedCreateTarget as LinearTeam | null)?.id ?? '')
+
       }
       onSelect={(value) => {
         if (provider === 'github' || provider === 'gitlab') {

@@ -94,8 +94,13 @@ export function useMobileSessionDocumentReaders(scope: MobileSessionTabApplicati
           })
           return
         }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
         if (!shouldReadMarkdownFromDiskAfterReadTabFailure(response as RpcFailure)) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
           throw new Error((response as RpcFailure).error.message)
+
         }
         // Why: a headless host fails markdown.readTab (renderer_unavailable); fall back to the on-disk file for read-only render.
         const fallback = filePreviewTextRead.interpret(

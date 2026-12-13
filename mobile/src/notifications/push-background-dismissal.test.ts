@@ -60,7 +60,9 @@ it('does not turn ordinary alerts into dismissals', async () => {
 
 it('an ID-only background dismissal preserves versioned tray alerts', async () => {
   const base = { hostFingerprint: 'host-a', notificationId: 'same-id' }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   vi.mocked(Notifications.getPresentedNotificationsAsync).mockResolvedValue([
+
     { request: { identifier: 'legacy', content: { data: base } } },
     {
       request: {

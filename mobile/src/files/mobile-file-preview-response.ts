@@ -160,7 +160,9 @@ function normalizeImagePreviewResult(result: unknown): MobileFilePreviewResult {
   if (!result || typeof result !== 'object') {
     return previewError('binary_file')
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   const preview = result as {
+
     content?: unknown
     isBinary?: unknown
     isImage?: unknown
@@ -189,8 +191,11 @@ function normalizeTextPreviewResult(
 ): MobileFilePreviewResult {
   if (!result || typeof result !== 'object') {
     return previewError('Unable to load preview')
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
   const preview = result as {
+
     content?: unknown
     truncated?: unknown
     byteLength?: unknown

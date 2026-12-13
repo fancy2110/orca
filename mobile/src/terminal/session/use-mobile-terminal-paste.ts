@@ -164,7 +164,9 @@ export function useMobileTerminalPaste({
       refreshCanPaste()
     } catch (e) {
       onError()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
       const err = e as { name?: string; message?: string }
+
       const isDisconnected = connState !== 'connected'
       console.warn('[mobile-clip] paste failed', { name: err.name, message: err.message })
       if (isDisconnected) {

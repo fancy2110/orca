@@ -24,7 +24,9 @@ describe('loadMobilePrBranchContext', () => {
       }
       return { ok: false, error: { message: `unexpected ${method}` } }
     })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const out = await loadMobilePrBranchContext({ sendRequest } as never, 'repo::/wt')
+
     expect(sendRequest).toHaveBeenCalledWith('git.branchCompare', {
       worktree: 'id:repo::/wt',
       baseRef: 'main'

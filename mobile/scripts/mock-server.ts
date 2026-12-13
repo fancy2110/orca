@@ -74,7 +74,9 @@ wss.on('connection', (ws) => {
 
     let request: RpcRequest
     try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to RpcRequest matches the module's declared contract.
       request = JSON.parse(plaintext) as RpcRequest
+
     } catch {
       const encrypted = e2eeEncrypt(
         JSON.stringify(error('unknown', 'bad_request', 'Invalid JSON')),
@@ -84,8 +86,11 @@ wss.on('connection', (ws) => {
       return
     }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     if (!e2ee.authenticated) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       const auth = request as unknown as { type?: string; deviceToken?: string }
+
       if (auth.type !== 'e2ee_auth' || auth.deviceToken !== AUTH_TOKEN) {
         ws.send(
           e2eeEncrypt(

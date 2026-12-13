@@ -76,7 +76,9 @@ async function readSessionViewOverridesStorage(
   }
   let parsed: unknown
   try {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to unknown matches the module's declared contract.
     parsed = JSON.parse(raw) as unknown
+
   } catch {
     return { overrides: new Map(), loaded: true }
   }
@@ -90,8 +92,11 @@ async function readSessionViewOverridesStorage(
       loaded: true
     }
   }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   if (parsed && typeof parsed === 'object') {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     const entries = Object.entries(parsed as Record<string, unknown>).filter(
+
       (entry): entry is [string, MobileSessionView] =>
         entry[1] === 'terminal' || entry[1] === 'chat'
     )

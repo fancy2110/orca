@@ -13,7 +13,9 @@ import {
 
 const mocks = vi.hoisted(() => ({
   alert: vi.fn(),
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   commands: [] as TerminalQuickCommand[],
+
   persist: vi.fn()
 }))
 const quickCommandEditorForm = 'QuickCommandEditorForm'

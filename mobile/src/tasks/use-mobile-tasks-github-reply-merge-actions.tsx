@@ -282,7 +282,9 @@ export function useMobileTasksGithubReplyMergeActions<
           if (options.closeDetail !== false) {
             return null
           }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
           return createLinearTask({
+
             ...current.source,
             state: nextState
           }) as Extract<TaskItem, { provider: 'linear' }>

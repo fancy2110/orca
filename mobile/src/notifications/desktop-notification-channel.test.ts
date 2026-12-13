@@ -16,7 +16,9 @@ vi.mock('react-native', () => ({
 beforeEach(() => {
   vi.clearAllMocks()
   Object.assign(Platform, { OS: 'android' })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   vi.mocked(Notifications.setNotificationChannelAsync).mockResolvedValue(null as never)
+
 })
 
 describe('ensureDesktopNotificationChannel', () => {

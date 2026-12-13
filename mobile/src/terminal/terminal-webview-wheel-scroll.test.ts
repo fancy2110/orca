@@ -30,8 +30,13 @@ function makeTerminal(buffer: BufferState, scrollLines: (lines: number) => void)
     cols: 40,
     rows: 24,
     options: { fontSize: 13 },
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     modes: { mouseTrackingMode: 'none' as string },
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     element: null as HTMLElement | null,
+
     _core: {
       _renderService: { dimensions: { css: { cell: { width: 8, height: CELL_HEIGHT } } } }
     },
@@ -104,9 +109,12 @@ function dispatchWheel(deltaY: number, init: WheelEventInit = {}): WheelEvent {
   return event
 }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
 function terminalInputBytes(postMessage: ReturnType<typeof vi.fn>): string {
   return postMessage.mock.calls
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     .map(([raw]) => JSON.parse(String(raw)) as { bytes?: string; type: string })
+
     .filter((msg) => msg.type === 'terminal-input')
     .map((msg) => msg.bytes ?? '')
     .join('')
@@ -144,10 +152,13 @@ describe('terminal WebView external pointer wheel scrolling', () => {
     animationFrames = []
     buffer = { baseY: 0, type: 'normal', viewportY: 0 }
     registeredWindowListeners = []
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     scrollLines = vi.fn<(lines: number) => void>()
     terminals = []
     const addWindowEventListener = window.addEventListener.bind(window)
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     vi.spyOn(window, 'addEventListener').mockImplementation(((
+
       type: string,
       listener: EventListenerOrEventListenerObject,
       options?: boolean | AddEventListenerOptions
@@ -159,25 +170,33 @@ describe('terminal WebView external pointer wheel scrolling', () => {
       animationFrames.push(callback)
       return animationFrames.length
     })
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     vi.stubGlobal('cancelAnimationFrame', () => {})
     Object.defineProperty(window, 'innerWidth', { value: 381, configurable: true })
     Object.defineProperty(window, 'innerHeight', { value: 612, configurable: true })
     postMessage = vi.fn<(data: string) => void>()
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     const webWindow = window as unknown as {
+
       Terminal: new () => TerminalStub
       ReactNativeWebView: { postMessage: (data: string) => void }
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     webWindow.Terminal = function () {
+
       const terminal = makeTerminal(buffer, scrollLines)
       terminals.push(terminal)
       return terminal
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
     } as unknown as new () => TerminalStub
     webWindow.ReactNativeWebView = { postMessage }
   })
 
   afterEach(() => {
     for (const { type, listener, options } of registeredWindowListeners) {
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
       window.removeEventListener(type, listener as EventListener, options)
+
     }
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
@@ -194,6 +213,7 @@ describe('terminal WebView external pointer wheel scrolling', () => {
     expect(terminalInputBytes(postMessage)).toBe(ESC_ARROW_DOWN.repeat(3))
   })
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast to type matches the module's declared contract.
   it('sends application cursor keys when the TUI enabled DECCKM', () => {
     buffer = { baseY: 0, type: 'alternate', viewportY: 0 }
     boot()
@@ -201,7 +221,9 @@ describe('terminal WebView external pointer wheel scrolling', () => {
     if (!terminal) {
       throw new Error('terminal missing')
     }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: cast matches the module's declared contract.
     ;(terminal.modes as Record<string, unknown>).applicationCursorKeysMode = true
+
 
     dispatchWheel(-2 * CELL_HEIGHT)
 

@@ -153,7 +153,7 @@ export async function openMobileStructuredSession(args: {
 export function mobileStructuredSessionHref(
   hostId: string,
   target: StructuredSessionOpenTarget,
-  tab: StructuredSessionOpenTab
+  _tab: StructuredSessionOpenTab
 ): string {
   const paneKey = chatPaneKey(target.sessionId)
   return `/h/${encodeURIComponent(hostId)}/session/${encodeURIComponent(target.worktreeId)}?paneKey=${encodeURIComponent(paneKey)}`
