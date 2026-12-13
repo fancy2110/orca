@@ -9,7 +9,7 @@ import { MOBILE_TASKS_CAPABILITY } from './mobile-tasks-capability'
 import {
   WORKTREE_OPEN_EXISTING_BRANCH_V2_RUNTIME_CAPABILITY,
   WORKTREE_OPEN_EXISTING_BRANCH_V2_REQUEST_RUNTIME_CAPABILITY
-} from '../../../src/shared/remote-runtime/protocol/worktree-runtime-capabilities.ts'
+} from '../../../src/shared/remote-runtime/protocol/worktree-runtime-capabilities'
 import {
   WORKTREE_CREATE_DEDUPE_TTL_LEGACY_HOST_MS,
   resolveWorktreeCreateIdempotencySupport,

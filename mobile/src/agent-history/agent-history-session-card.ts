@@ -1,4 +1,4 @@
-import { isPathInsideOrEqual } from '../../../src/shared/file-access/cross-platform-path.ts'
+import { isPathInsideOrEqual } from '../../../src/shared/file-access/cross-platform-path'
 import { latestSessionConversationTurn } from '../../../src/shared/ai-vault/session-display/ai-vault-session-display'
 import {
   aiVaultAgentLabel,

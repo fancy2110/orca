@@ -1,5 +1,5 @@
-import { getRepoExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
-import { resolveRepoBadgeColor } from '../../../src/shared/repository/appearance/repo-badge-color.ts'
+import { getRepoExecutionHostId } from '../../../src/shared/execution-host/execution-host'
+import { resolveRepoBadgeColor } from '../../../src/shared/repository/appearance/repo-badge-color'
 import { buildSectionRepoMap, type SectionRepo, type Worktree } from './workspace-list-sections'
 
 export type WorkspaceSectionRepo = {

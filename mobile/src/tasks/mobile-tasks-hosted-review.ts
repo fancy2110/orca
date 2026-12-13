@@ -13,7 +13,7 @@ import type {
   GitHubPRReviewerRow,
   GitHubWorkItem
 } from './mobile-tasks-provider-detail-types'
-import { GITHUB_PR_MERGE_METHOD_I18N_KEYS } from '../../../src/shared/github/pull-requests/merge/pull-request-merge-methods.ts'
+import { GITHUB_PR_MERGE_METHOD_I18N_KEYS } from '../../../src/shared/github/pull-requests/merge/pull-request-merge-methods'
 import { translate } from '../i18n/mobile-i18n'
 
 export const LINEAR_PRIORITY_LABELS: Record<number, string> = {

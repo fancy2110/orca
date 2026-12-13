@@ -6,7 +6,7 @@ import {
   normalizeCreateReviewBaseSearchResults,
   normalizeHostedReviewBaseRef
 } from '../../../src/shared/source-control/hosted-review/hosted-review-refs'
-import { TEXT_GENERATION_CLIENT_TIMEOUT_MS } from '../../../src/shared/text-generation/text-generation-client-timeout.ts'
+import { TEXT_GENERATION_CLIENT_TIMEOUT_MS } from '../../../src/shared/text-generation/text-generation-client-timeout'
 import type { HostedReviewProvider } from '../../../src/shared/source-control/hosted-review/hosted-review-contracts'
 import type { MobileGitStatusResult } from './mobile-git-status'
 import { fetchMobileGitHistory } from './mobile-git-history'

@@ -20,7 +20,7 @@ const route = vi.hoisted(() => {
 vi.mock('./route-handoff', () => ({ useRouteHandoff: () => route.router }))
 
 import { useWorkspaceRouteHandoff } from './workspace-route-handoff'
-import { normalizeExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
+import { normalizeExecutionHostId } from '../../../src/shared/execution-host/execution-host'
 import { WorkspaceExecutionHostContext } from './workspace-execution-host'
 
 const trees: ReactTestRenderer[] = []

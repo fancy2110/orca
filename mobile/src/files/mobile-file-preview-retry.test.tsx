@@ -57,7 +57,7 @@ vi.mock('../transport/connection/host-client-hooks', () => ({
 import { MobileFilePreviewScreen } from './MobileFilePreviewScreen'
 import { WorkspaceExecutionHostContext } from '../navigation/workspace-execution-host'
 import { resetDocumentEditDraftsForTests } from '../drafts/document-edit-draft-rows'
-import type { ExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
+import type { ExecutionHostId } from '../../../src/shared/execution-host/execution-host'
 
 let tree: ReactTestRenderer | null = null
 

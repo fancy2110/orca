@@ -1,5 +1,5 @@
 import type * as z from 'zod'
-import { collectSalvageDrops } from '../../../../src/shared/validation/zod-salvage.ts'
+import { collectSalvageDrops } from '../../../../src/shared/validation/zod-salvage'
 import type { RpcCompatibleReader, RpcDecodeIssue } from './rpc-operation-contract'
 
 const MAX_REPORTED_DECODE_ISSUES = 20

@@ -1,5 +1,5 @@
 import { useCallback, useState, type SetStateAction } from 'react'
-import type { DiffComment } from '../../../../src/shared/file-review/diff-comment-types.ts'
+import type { DiffComment } from '../../../../src/shared/file-review/diff-comment-types'
 import { useDurableDraftField } from '../../drafts/durable-draft-fields'
 import type { ReviewSheet, ReviewSheetIntents } from './mobile-diff-review-sheets'
 

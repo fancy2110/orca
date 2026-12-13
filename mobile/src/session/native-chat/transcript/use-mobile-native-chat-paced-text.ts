@@ -11,7 +11,7 @@ import {
   receiveNativeChatText,
   startNativeChatTextReveal,
   type NativeChatTextRevealFrames
-} from '../../../../../src/shared/native-chat/transcript/row-content/native-chat-text-reveal.ts'
+} from '../../../../../src/shared/native-chat/transcript/row-content/native-chat-text-reveal'
 import { MobileNativeChatReplyRevealsContext } from './mobile-native-chat-reply-reveals'
 import { MobileNativeChatGrowthHoldContext } from './mobile-native-chat-growth-hold'
 

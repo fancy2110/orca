@@ -1,5 +1,5 @@
 import * as z from 'zod'
-import { openEnum, salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage.ts'
+import { openEnum, salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage'
 
 // Require only unguarded consumer fields; unread host metadata must not become a compatibility gate.
 

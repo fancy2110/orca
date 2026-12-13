@@ -1,21 +1,21 @@
 import type { QueryClient, QueryKey } from '@tanstack/react-query'
-import type { PRComment } from '../../../../src/shared/github/comments/comment-types.ts'
-import type { PRCheckDetail } from '../../../../src/shared/github/checks/check-types.ts'
+import type { PRComment } from '../../../../src/shared/github/comments/comment-types'
+import type { PRCheckDetail } from '../../../../src/shared/github/checks/check-types'
 import {
   acceptPRCheckObservation,
   completePRCheckOwnerScope
-} from '../../../../src/shared/github/checks/complete-pr-check-owner.ts'
+} from '../../../../src/shared/github/checks/complete-pr-check-owner'
 import type {
   GitHubAssignableUser,
   GitHubOwnerRepo,
   PRInfo
-} from '../../../../src/shared/github/pull-requests/pull-request-types.ts'
+} from '../../../../src/shared/github/pull-requests/pull-request-types'
 import {
   matchesGitHubWorkItemTarget,
   resolveGitHubWorkItemTarget
-} from '../../../../src/shared/github/work-items/work-item-target.ts'
-import type { GitHubWorkItemDetails } from '../../../../src/shared/github/work-items/work-item-types.ts'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../../src/shared/execution-host/execution-host.ts'
+} from '../../../../src/shared/github/work-items/work-item-target'
+import type { GitHubWorkItemDetails } from '../../../../src/shared/github/work-items/work-item-types'
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../src/shared/execution-host/execution-host'
 import { worktreeIdsEqual } from '../../../../src/shared/worktree/id'
 import { defineHostQuery, type HostQuerySignal, type HostSignalEvent } from '../../query/host-query'
 import {

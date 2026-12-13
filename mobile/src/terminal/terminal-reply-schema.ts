@@ -1,5 +1,5 @@
 import * as z from 'zod'
-import { salvagedOptional } from '../../../src/shared/validation/zod-salvage.ts'
+import { salvagedOptional } from '../../../src/shared/validation/zod-salvage'
 
 export const terminalComposerDraftSchema = z.looseObject({
   terminal: salvagedOptional(

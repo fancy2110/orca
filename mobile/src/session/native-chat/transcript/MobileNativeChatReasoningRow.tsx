@@ -7,9 +7,9 @@ import {
   nativeChatReasoningDisclosureKey,
   nativeChatReasoningHeadline,
   nativeChatReasoningHeadlineText
-} from '../../../../../src/shared/native-chat/transcript/row-content/native-chat-reasoning-row.ts'
+} from '../../../../../src/shared/native-chat/transcript/row-content/native-chat-reasoning-row'
 import type { NativeChatMessage } from '../../../../../src/shared/native-chat/native-chat-types'
-import { deriveNativeChatRowContent } from '../../../../../src/shared/native-chat/transcript/row-content/native-chat-row-content.ts'
+import { deriveNativeChatRowContent } from '../../../../../src/shared/native-chat/transcript/row-content/native-chat-row-content'
 import { useMobileNativeChatFullMessage } from './MobileNativeChatFullContent'
 import { MobileNativeChatMarkdown } from './MobileNativeChatMarkdown'
 import { colors } from '../../../theme/mobile-theme'

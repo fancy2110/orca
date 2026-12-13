@@ -2,7 +2,7 @@ import type { AgentJournalRenderItem } from '../../../../../src/shared/agent-ses
 import {
   agentSessionPromptQuestions,
   type AgentSessionQuestionAnswer
-} from '../../../../../src/shared/agent-session/requests/prompts/agent-session-question-answer.ts'
+} from '../../../../../src/shared/agent-session/requests/prompts/agent-session-question-answer'
 import { chatApprovalFromJournal } from '../../../../../src/shared/native-chat/input/native-chat-interactive-prompt'
 import type { MobileChatPermission } from './mobile-native-chat-permission'
 import type { MobileChatQuestion } from './mobile-native-chat-question'

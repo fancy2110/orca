@@ -2,7 +2,7 @@ import type {
   PRCheckAnnotation,
   PRCheckJob,
   PRCheckRunDetails
-} from '../../../../src/shared/github/checks/check-types.ts'
+} from '../../../../src/shared/github/checks/check-types'
 import {
   resolveStepOutcome,
   summarizeJobSteps

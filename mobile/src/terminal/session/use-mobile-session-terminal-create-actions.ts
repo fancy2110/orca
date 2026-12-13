@@ -22,7 +22,7 @@ import {
   requestMobileSessionTerminalCreate,
   type MobileSessionTerminalCreateOptions
 } from './mobile-session-terminal-create-request'
-import { isAgentSessionHandleProvider } from '../../../../src/shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle.ts'
+import { isAgentSessionHandleProvider } from '../../../../src/shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import { createMobileStructuredAgentSession } from '../../session/native-chat/agent-session/mobile-structured-agent-session-launch'
 import {
   launchesThroughHost,
@@ -35,9 +35,9 @@ import {
   withoutPendingHandle
 } from '../../session/tabs/pending-session-selection'
 import { releaseTerminalCreateLock } from './terminal-create-lock'
-import { placeCreatedSessionTab } from '../../../../src/shared/workspace-layout/tab-groups/session-tab-placement.ts'
+import { placeCreatedSessionTab } from '../../../../src/shared/workspace-layout/tab-groups/session-tab-placement'
 import '../../../../src/shared/remote-runtime/protocol/protocol-version.ts'
-import { SESSION_TABS_SPLIT_GROUP_PLACEMENT_RUNTIME_CAPABILITY } from '../../../../src/shared/remote-runtime/protocol/session-tabs-runtime-capabilities.ts'
+import { SESSION_TABS_SPLIT_GROUP_PLACEMENT_RUNTIME_CAPABILITY } from '../../../../src/shared/remote-runtime/protocol/session-tabs-runtime-capabilities'
 
 export function useMobileSessionTerminalCreateActions(scope: MobileSessionAttachmentsModel) {
   const {

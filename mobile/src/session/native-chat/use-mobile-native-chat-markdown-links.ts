@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import * as z from 'zod'
-import { relativePathInsideRoot } from '../../../../src/shared/file-access/cross-platform-path.ts'
+import { relativePathInsideRoot } from '../../../../src/shared/file-access/cross-platform-path'
 import {
   githubReferenceRepo,
   type GitHubRepoReference
-} from '../../../../src/shared/github/markdown/github-reference-links.ts'
-import { githubRepoIdentityKey } from '../../../../src/shared/github/repositories/repository-identity-key.ts'
+} from '../../../../src/shared/github/markdown/github-reference-links'
+import { githubRepoIdentityKey } from '../../../../src/shared/github/repositories/repository-identity-key'
 import {
   createNativeChatFileLinkChecker,
   type NativeChatFileLinkExistence
-} from '../../../../src/shared/native-chat/file-access/native-chat-file-link-existence.ts'
+} from '../../../../src/shared/native-chat/file-access/native-chat-file-link-existence'
 import {
   createPathExistenceBatch,
   requirePathExistenceResults

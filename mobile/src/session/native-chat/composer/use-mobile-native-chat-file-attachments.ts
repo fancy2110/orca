@@ -1,4 +1,4 @@
-import { createNonSecureContextUuid as createUuidV4 } from '../../../../../src/shared/identifiers/non-secure-context-uuid.ts'
+import { createNonSecureContextUuid as createUuidV4 } from '../../../../../src/shared/identifiers/non-secure-context-uuid'
 import {
   useMobileNativeChatDraftInputs,
   updateMobileNativeChatDraftInputs,

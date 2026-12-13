@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { hostOs } from '../../../platform/host-os'
-import { createNativeChatSteerChordPreviewHook } from '../../../../../src/shared/native-chat/input/composer/use-native-chat-steer-chord-preview.ts'
+import { createNativeChatSteerChordPreviewHook } from '../../../../../src/shared/native-chat/input/composer/use-native-chat-steer-chord-preview'
 import type { MobileNativeChatSteerChordPreviewInput } from './use-mobile-native-chat-steer-chord-preview'
 
 const useNativeChatSteerChordPreview = createNativeChatSteerChordPreviewHook({

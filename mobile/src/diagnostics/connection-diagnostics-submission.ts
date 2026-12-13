@@ -1,4 +1,4 @@
-import { clampUtf8TextPrefix } from '../../../src/shared/text/utf8-byte-limits.ts'
+import { clampUtf8TextPrefix } from '../../../src/shared/text/utf8-byte-limits'
 
 const CONNECTION_DIAGNOSTICS_ENDPOINT = 'https://www.onorca.dev/v1/feedback'
 const SUBMISSION_TIMEOUT_MS = 10_000

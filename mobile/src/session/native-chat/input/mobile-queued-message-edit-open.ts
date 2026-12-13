@@ -1,10 +1,10 @@
-import type { QueuedEditLeaseLoss } from '../../../../../src/shared/native-chat/input/queued-messages/queued-message-edit-lease.ts'
+import type { QueuedEditLeaseLoss } from '../../../../../src/shared/native-chat/input/queued-messages/queued-message-edit-lease'
 import {
   queuedMessageEditableText,
   queuedEditKeptImages
-} from '../../../../../src/shared/native-chat/input/queued-messages/queued-message-edit.ts'
+} from '../../../../../src/shared/native-chat/input/queued-messages/queued-message-edit'
 import { agentSessionSendBodyFingerprint } from '../../../../../src/shared/agent-session/requests/structured-agent-session-send-mutation'
-import { createNonSecureContextUuid as createUuidV4 } from '../../../../../src/shared/identifiers/non-secure-context-uuid.ts'
+import { createNonSecureContextUuid as createUuidV4 } from '../../../../../src/shared/identifiers/non-secure-context-uuid'
 import { startMobileQueuedEditLease } from './mobile-queued-message-edit-lease'
 import { mobileQueuedEditValueKey } from './mobile-queued-message-edit-value'
 import {

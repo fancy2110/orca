@@ -1,4 +1,4 @@
-import type { DiffComment } from '../../../../src/shared/file-review/diff-comment-types.ts'
+import type { DiffComment } from '../../../../src/shared/file-review/diff-comment-types'
 
 export type UpdateMobileDiffCommentInput = {
   id: string

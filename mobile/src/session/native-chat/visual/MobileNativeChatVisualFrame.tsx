@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { buildNativeChatVisualDocument } from '../../../../../src/shared/native-chat/visuals/native-chat-visual-shell.ts'
+import { buildNativeChatVisualDocument } from '../../../../../src/shared/native-chat/visuals/native-chat-visual-shell'
 import type { MobileNativeChatVisualHostMode } from './mobile-native-chat-visual-host-document'
 import { MOBILE_NATIVE_CHAT_VISUAL_THEME } from './mobile-native-chat-visual-theme'
 import { useMobileColorScheme } from '../../../theme/use-mobile-color-scheme'

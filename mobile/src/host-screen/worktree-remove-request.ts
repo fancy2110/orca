@@ -1,5 +1,5 @@
-import { worktreeRemovalReplyTimeoutMs } from '../../../src/shared/worktree/removal/archive-hook-removal-gate.ts'
-import { RECIPE_REMOVAL_REPLY_TIMEOUT_MS } from '../../../src/shared/remote-runtime/ephemeral-vm-recipes/recipe-host-removal.ts'
+import { worktreeRemovalReplyTimeoutMs } from '../../../src/shared/worktree/removal/archive-hook-removal-gate'
+import { RECIPE_REMOVAL_REPLY_TIMEOUT_MS } from '../../../src/shared/remote-runtime/ephemeral-vm-recipes/recipe-host-removal'
 import type { Worktree } from '../worktree/workspace-list-sections'
 
 export type WorktreeRemoveHooks = {

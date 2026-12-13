@@ -2,10 +2,10 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   getWorktreeExecutionHostId,
   type ExecutionHostId
-} from '../../../src/shared/execution-host/execution-host.ts'
+} from '../../../src/shared/execution-host/execution-host'
 import { folderWorkspaceToWorktree } from '../../../src/shared/folder-workspaces/folder-workspace-worktree'
 import { getFolderWorkspaceHostId } from '../../../src/shared/sidebar-list/hosts/folder-workspace-host-id'
-import type { HostSectionRow } from '../../../src/shared/sidebar-list/hosts/host-section-rows.ts'
+import type { HostSectionRow } from '../../../src/shared/sidebar-list/hosts/host-section-rows'
 import type { GroupHeaderRow } from '../../../src/shared/sidebar-list/row-types'
 import { PR_GROUP_LABELS } from '../../../src/shared/workspace-view/workspace-pr-groups'
 import type { Worktree as HostWorktree } from '../../../src/shared/worktree/types'

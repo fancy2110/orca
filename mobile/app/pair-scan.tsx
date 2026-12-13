@@ -303,7 +303,6 @@ export default function PairScanScreen() {
                   ? () => setPasteVisible(true)
                   : () => void Linking.openSettings()
             }
->>>>>>> fancy2110/catchup-baseline-1111
           >
             {canAskAgain && <QrCode size={16} color={colors.bgBase} />}
             {cameraUnavailable && <ClipboardIcon size={16} color={colors.bgBase} />}

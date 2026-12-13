@@ -1,4 +1,4 @@
-import type { StructuredAgentSessionState } from '../../../../../src/shared/agent-session/view/live-read/structured-agent-session-reducer.ts'
+import type { StructuredAgentSessionState } from '../../../../../src/shared/agent-session/view/live-read/structured-agent-session-reducer'
 import {
   runningStructuredAgentSessionTurnId,
   structuredAgentSessionHostSaysWorking

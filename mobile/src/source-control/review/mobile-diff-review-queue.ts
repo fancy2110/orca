@@ -4,7 +4,7 @@ import type {
   DiffComment,
   DiffReviewScope,
   MobileDiffReviewState
-} from '../../../../src/shared/file-review/diff-comment-types.ts'
+} from '../../../../src/shared/file-review/diff-comment-types'
 import type { MobileGitBranchChangeEntry, MobileGitChangedFile } from '../git-compare-reply-schema'
 import {
   isMobileGitDiscardableEntry,

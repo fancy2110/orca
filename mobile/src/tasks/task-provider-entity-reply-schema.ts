@@ -1,7 +1,7 @@
-import { normalizePRCheckHeadSha } from '../../../src/shared/github/checks/pr-check-head.ts'
+import { normalizePRCheckHeadSha } from '../../../src/shared/github/checks/pr-check-head'
 import * as z from 'zod'
-import type { GitHubPRFile } from '../../../src/shared/github/pull-requests/pull-request-types.ts'
-import { hostUnionArms, salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage.ts'
+import type { GitHubPRFile } from '../../../src/shared/github/pull-requests/pull-request-types'
+import { hostUnionArms, salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage'
 import {
   prCount,
   prFlag,

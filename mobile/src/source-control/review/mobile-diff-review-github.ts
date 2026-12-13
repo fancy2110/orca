@@ -1,6 +1,6 @@
-import type { GitHubPRFile } from '../../../../src/shared/github/pull-requests/pull-request-types.ts'
-import type { GitHubWorkItemDetails } from '../../../../src/shared/github/work-items/work-item-types.ts'
-import { getPRInlineCommentPlacement } from '../../../../src/shared/github/comments/pr-inline-comment-placement.ts'
+import type { GitHubPRFile } from '../../../../src/shared/github/pull-requests/pull-request-types'
+import type { GitHubWorkItemDetails } from '../../../../src/shared/github/work-items/work-item-types'
+import { getPRInlineCommentPlacement } from '../../../../src/shared/github/comments/pr-inline-comment-placement'
 import {
   groupPRComments,
   type PRCommentGroup

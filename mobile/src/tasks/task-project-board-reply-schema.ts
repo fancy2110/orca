@@ -1,6 +1,6 @@
 import * as z from 'zod'
 import type { GitHubProjectOwnerType } from '../../../src/shared/github/projects/project-types'
-import { hostUnionArms, salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage.ts'
+import { hostUnionArms, salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage'
 import {
   assignableUserListSchema,
   detailCheckListSchema,

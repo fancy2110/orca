@@ -1,8 +1,8 @@
 import type { NativeChatMessage } from '../../../../../src/shared/native-chat/native-chat-types'
-import type { NativeChatResolvedPrompt } from '../../../../../src/shared/native-chat/input/questions/native-chat-resolution-receipt.ts'
+import type { NativeChatResolvedPrompt } from '../../../../../src/shared/native-chat/input/questions/native-chat-resolution-receipt'
 import { splitNativeChatBlocks } from '../../../../../src/shared/native-chat/tools/native-chat-tool-fold'
-import { nativeChatWorkRunEntries } from '../../../../../src/shared/native-chat/transcript/folding/native-chat-work-run.ts'
-import { nativeChatAskRunBlocks } from '../../../../../src/shared/native-chat/input/questions/native-chat-ask-row.ts'
+import { nativeChatWorkRunEntries } from '../../../../../src/shared/native-chat/transcript/folding/native-chat-work-run'
+import { nativeChatAskRunBlocks } from '../../../../../src/shared/native-chat/input/questions/native-chat-ask-row'
 import type { MobileNativeChatWorkRuns } from './use-mobile-native-chat-transcript-rows'
 import type { MobileNativeChatRowSources } from './mobile-native-chat-row-keys'
 

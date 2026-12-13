@@ -2,7 +2,7 @@ import {
   agentSessionConversationCommandFields,
   type AgentSessionConversationCommand,
   type AgentSessionConversationCommandResult
-} from '../../../../../src/shared/agent-session/conversation-context/agent-session-conversation-command.ts'
+} from '../../../../../src/shared/agent-session/conversation-context/agent-session-conversation-command'
 import type { AgentSessionFailureFact } from '../../../../../src/shared/agent-session/failures/agent-session-failure'
 import {
   dispatchStructuredAgentSessionComposerCommand,
@@ -14,7 +14,7 @@ import {
   conversationCommandReply,
   heldConversationCommandParts,
   structuredConversationCommandHold
-} from '../../../../../src/shared/native-chat/input/commands/structured-conversation-command-hold.ts'
+} from '../../../../../src/shared/native-chat/input/commands/structured-conversation-command-hold'
 import { mobileAgentSessionWriteNoticeText } from '../agent-session/agent-session-write-notice-copy'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import { translate } from '../../../i18n/mobile-i18n'

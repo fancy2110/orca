@@ -1,6 +1,6 @@
 import { NO_WORKSPACE_ROW_FILTERS } from '../../../src/shared/workspace-view/workspace-row-filters'
 import { describe, expect, it } from 'vitest'
-import { getRepoExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
+import { getRepoExecutionHostId } from '../../../src/shared/execution-host/execution-host'
 import {
   PROJECT_SECTION_PARITY_HEADERS,
   PROJECT_SECTION_PARITY_ROWS,

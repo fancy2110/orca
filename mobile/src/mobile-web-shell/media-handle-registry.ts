@@ -4,7 +4,7 @@ import {
   BRIDGE_MEDIA_READ_MAX_BYTES,
   type BridgeMediaItem
 } from './bridge/bridge-media-verbs'
-import { CLIPBOARD_IMAGE_MAX_SOURCE_BYTES } from '../../../src/shared/clipboard/clipboard-image.ts'
+import { CLIPBOARD_IMAGE_MAX_SOURCE_BYTES } from '../../../src/shared/clipboard/clipboard-image'
 
 // Expire abandoned picks after five idle minutes; refresh on touch so chunked reads cannot lose their file mid-transfer.
 export const MEDIA_HANDLE_TTL_MS = 5 * 60 * 1000

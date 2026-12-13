@@ -1,4 +1,4 @@
-import { parseExecutionHostId, type ExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
+import { parseExecutionHostId, type ExecutionHostId } from '../../../src/shared/execution-host/execution-host'
 import type { Worktree } from './workspace-list-types'
 
 // Kept free of storage and React Native: the e2e phone-list helper builds sections through this.

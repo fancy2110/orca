@@ -1,5 +1,5 @@
-import type { ClassifiedError } from '../../../src/shared/errors/classified-error.ts'
-import { getWorkItemPageErrorTypes } from '../../../src/shared/github/work-items/work-item-page-errors.ts'
+import type { ClassifiedError } from '../../../src/shared/errors/classified-error'
+import { getWorkItemPageErrorTypes } from '../../../src/shared/github/work-items/work-item-page-errors'
 import type { RuntimeHydrationModel } from './use-mobile-tasks-runtime-hydration'
 import { readJiraConnection, reconcileJiraConnection } from './jira-mobile-connection'
 import {
@@ -9,7 +9,7 @@ import {
   getWorkItemCountedTotalPages,
   taskPageToGitHubApiPage
 } from '../../../src/shared/work-items/work-item-pagination'
-import { isGitHubWorkItemsSshRemoteRequiredError } from '../../../src/shared/github/work-items/work-item-ssh-error.ts'
+import { isGitHubWorkItemsSshRemoteRequiredError } from '../../../src/shared/github/work-items/work-item-ssh-error'
 import {
   type GitHubIssueSourceError,
   type GitHubIssueSourceFallback,

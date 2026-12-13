@@ -2,7 +2,7 @@ import type {
   DiffReviewScope,
   MobileDiffReviewFileState,
   MobileDiffReviewState
-} from '../../../../src/shared/file-review/diff-comment-types.ts'
+} from '../../../../src/shared/file-review/diff-comment-types'
 
 export type MobileDiffReviewFileDescriptor = {
   key: string

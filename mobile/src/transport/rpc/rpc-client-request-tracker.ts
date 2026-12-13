@@ -1,8 +1,8 @@
 import {
   throwIfSignalAborted,
   waitForPromiseWithSignal
-} from '../../../../src/shared/concurrency/abort-signal-reason.ts'
-import { sharedPromiseSettlementWaiters } from '../../../../src/shared/concurrency/promise-settlement-waiters.ts'
+} from '../../../../src/shared/concurrency/abort-signal-reason'
+import { sharedPromiseSettlementWaiters } from '../../../../src/shared/concurrency/promise-settlement-waiters'
 import { markRpcDeliveryUnknown } from './rpc-delivery-ambiguity'
 import { openRpcRequestBudget, resolvePostConnectRequestTimeout } from './rpc-request-budget'
 import type { SendRequestOptions } from './unvalidated-rpc-request-port'

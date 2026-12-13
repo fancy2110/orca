@@ -1,4 +1,4 @@
-import { buildNativeChatUnsubscribe } from '../../../../src/shared/native-chat/transcript/streaming/native-chat-stream-unsubscribe.ts'
+import { buildNativeChatUnsubscribe } from '../../../../src/shared/native-chat/transcript/streaming/native-chat-stream-unsubscribe'
 
 type TerminalStreamParams = {
   terminal?: unknown

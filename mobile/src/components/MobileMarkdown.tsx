@@ -13,7 +13,7 @@ import {
   MobileMarkdownLinksContext,
   useNativeChatFileLinkExistsFrom
 } from './mobile-markdown-links-context'
-import type { NativeChatVisualDirective } from '../../../src/shared/native-chat/visuals/native-chat-visual-directive.ts'
+import type { NativeChatVisualDirective } from '../../../src/shared/native-chat/visuals/native-chat-visual-directive'
 
 type Props = {
   content?: string

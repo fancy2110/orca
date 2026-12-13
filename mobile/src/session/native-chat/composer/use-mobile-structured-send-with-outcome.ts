@@ -1,12 +1,12 @@
-import { agentSessionInteractionCommand } from '../../../../../src/shared/agent-session/options/permissions/agent-session-interaction-mode.ts'
+import { agentSessionInteractionCommand } from '../../../../../src/shared/agent-session/options/permissions/agent-session-interaction-mode'
 import { selectAgentSessionCurrentRequests } from '../../../../../src/shared/agent-session/requests/agent-session-current-requests'
 import { useCallback } from 'react'
 import { runningStructuredAgentSessionTurnId } from '../../../../../src/shared/agent-session/view/structured-agent-session-live-turn'
 import { mobileStructuredAgentSessionWorking } from '../agent-session/mobile-structured-agent-session-working'
-import { structuredSessionBackgroundTasksView } from '../../../../../src/shared/agent-session/view/structured-session-background-tasks-view.ts'
+import { structuredSessionBackgroundTasksView } from '../../../../../src/shared/agent-session/view/structured-session-background-tasks-view'
 import { agentSessionVisibleFailureFacts } from '../../../../../src/shared/agent-session/failures/agent-session-visible-failures'
 import { tuiAgentDisplayName } from '../../../../../src/shared/agent-launch/catalog/tui-agent-display-names'
-import { pendingPromptsAllUnanswerableHere } from '../../../../../src/shared/agent-session/requests/prompts/agent-session-approval-subject.ts'
+import { pendingPromptsAllUnanswerableHere } from '../../../../../src/shared/agent-session/requests/prompts/agent-session-approval-subject'
 import {
   SkillRefLimitError,
   structuredAgentSessionSendBody,
@@ -14,14 +14,14 @@ import {
   type StructuredAgentSessionSendControl
 } from '../../../../../src/shared/agent-session/requests/structured-agent-session-send-mutation'
 import type { AgentJournalSkillRef } from '../../../../../src/shared/agent-session/journal/agent-session-journal-types'
-import { MAX_SKILL_REFS } from '../../../../../src/shared/rpc-contract/structured-agent-session/structured-agent-session-message-params.ts'
+import { MAX_SKILL_REFS } from '../../../../../src/shared/rpc-contract/structured-agent-session/structured-agent-session-message-params'
 import {
   structuredAgentSessionGoalObjective,
   type StructuredAgentSessionComposerOptions
 } from '../../../../../src/shared/agent-session/view/structured-agent-session-composer'
 import { translate } from '../../../i18n/mobile-i18n'
 import type { AgentSessionSlashCommand } from '../../../../../src/shared/agent-session/agent-session-wire'
-import type { StructuredAgentSessionState } from '../../../../../src/shared/agent-session/view/live-read/structured-agent-session-reducer.ts'
+import type { StructuredAgentSessionState } from '../../../../../src/shared/agent-session/view/live-read/structured-agent-session-reducer'
 import { mobileStructuredSendQueues } from './mobile-structured-send-queue-rule'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import type {

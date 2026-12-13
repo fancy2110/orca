@@ -1,5 +1,5 @@
-import type { PRCheckDetail } from '../../../../src/shared/github/checks/check-types.ts'
-import type { PRState } from '../../../../src/shared/github/pull-requests/pull-request-types.ts'
+import type { PRCheckDetail } from '../../../../src/shared/github/checks/check-types'
+import type { PRState } from '../../../../src/shared/github/pull-requests/pull-request-types'
 import {
   getProviderChecksOutcome,
   summarizeProviderChecks

@@ -1,4 +1,4 @@
-import type { AgentSessionConversationCommand } from '../../../../../src/shared/agent-session/conversation-context/agent-session-conversation-command.ts'
+import type { AgentSessionConversationCommand } from '../../../../../src/shared/agent-session/conversation-context/agent-session-conversation-command'
 import {
   useCallback,
   useEffect,
@@ -12,7 +12,7 @@ import { getAgentSessionOptionCatalog } from '../../../../../src/shared/agent-se
 import type {
   CatalogCommandDelivery,
   CatalogModel
-} from '../../../../../src/shared/agent-session/options/catalog-providers/agent-session-option-catalog-types.ts'
+} from '../../../../../src/shared/agent-session/options/catalog-providers/agent-session-option-catalog-types'
 import type {
   NativeChatSessionOptionSettingsMutation,
   SessionOptionsSurface,
@@ -23,16 +23,16 @@ import type { MobileNativeChatSendOutcome } from '../composer/mobile-native-chat
 import {
   createNativeChatPtySessionOptions,
   type NativeChatPtySessionOptionsSurface
-} from '../../../../../src/shared/native-chat/input/session-options/native-chat-pty-session-options.ts'
+} from '../../../../../src/shared/native-chat/input/session-options/native-chat-pty-session-options'
 import {
   readNativeChatSessionOptionCache,
   writeNativeChatSessionOptionCache
-} from '../../../../../src/shared/native-chat/input/session-options/native-chat-session-option-cache.ts'
+} from '../../../../../src/shared/native-chat/input/session-options/native-chat-session-option-cache'
 import {
   createNativeChatSessionOptionRecord,
   matchNativeChatCatalogModelId
-} from '../../../../../src/shared/native-chat/input/session-options/native-chat-session-option-state.ts'
-import { setBoundedScopeCacheEntry } from '../../../../../src/shared/native-chat/input/composer/native-chat-scope-cache.ts'
+} from '../../../../../src/shared/native-chat/input/session-options/native-chat-session-option-state'
+import { setBoundedScopeCacheEntry } from '../../../../../src/shared/native-chat/input/composer/native-chat-scope-cache'
 import { sayMobileNativeChatSessionOption } from './native-chat-session-option-copy'
 
 export type MobileNativeChatSessionOptionsController = {

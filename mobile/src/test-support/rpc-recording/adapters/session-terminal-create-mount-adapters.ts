@@ -9,7 +9,7 @@ import type {
   MobileSessionTabType
 } from '../../../session/tabs/mobile-session-tabs'
 import type { Terminal } from '../../../terminal/session/mobile-terminal-model'
-import { SESSION_TABS_SPLIT_GROUP_PLACEMENT_RUNTIME_CAPABILITY } from '../../../../../src/shared/remote-runtime/protocol/protocol-version.ts'
+import { SESSION_TABS_SPLIT_GROUP_PLACEMENT_RUNTIME_CAPABILITY } from '../../../../../src/shared/remote-runtime/protocol/protocol-version'
 
 const PREVIOUS_HANDLE = 'terminal-0'
 

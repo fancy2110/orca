@@ -1,7 +1,7 @@
 import { bindDeferredRpcOperation, defineRpcOperation } from '../transport/rpc/rpc-operation'
 import type { RpcCompatibleReader } from '../transport/rpc/rpc-operation-contract'
 import { normalizeSourceControlGroupOrder } from '../../../src/shared/source-control/listing/source-control-group-order'
-import type { SourceControlGroupOrder } from '../../../src/shared/ui-chrome/ui-chrome-types.ts'
+import type { SourceControlGroupOrder } from '../../../src/shared/ui-chrome/ui-chrome-types'
 import { settingsMember, settingsField } from '../settings/mobile-settings-projection'
 
 export type MobileSourceControlSettings = {

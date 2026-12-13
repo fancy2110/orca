@@ -1,4 +1,4 @@
-import { separateImagePasteFromFollowingText } from '../../../../src/shared/terminal/input/image-paste-following-text.ts'
+import { separateImagePasteFromFollowingText } from '../../../../src/shared/terminal/input/image-paste-following-text'
 import {
   buildMobileTerminalImagePastePayload,
   saveMobileClipboardImageAsTempFile

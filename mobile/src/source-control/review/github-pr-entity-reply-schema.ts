@@ -1,7 +1,7 @@
-import { normalizePRCheckHeadSha } from '../../../../src/shared/github/checks/pr-check-head.ts'
+import { normalizePRCheckHeadSha } from '../../../../src/shared/github/checks/pr-check-head'
 import * as z from 'zod'
-import { openEnum, salvagedOptional, salvagingArray } from '../../../../src/shared/validation/zod-salvage.ts'
-import type { GitHubReaction, PRComment } from '../../../../src/shared/github/comments/comment-types.ts'
+import { openEnum, salvagedOptional, salvagingArray } from '../../../../src/shared/validation/zod-salvage'
+import type { GitHubReaction, PRComment } from '../../../../src/shared/github/comments/comment-types'
 import type {
   GitHubAssignableUser,
   GitHubPRFile,
@@ -9,8 +9,8 @@ import type {
   GitHubPRReviewSummary,
   GitHubRepositoryIdentity,
   ProviderCheckSummary
-} from '../../../../src/shared/github/pull-requests/pull-request-types.ts'
-import type { PRCheckDetail } from '../../../../src/shared/github/checks/check-types.ts'
+} from '../../../../src/shared/github/pull-requests/pull-request-types'
+import type { PRCheckDetail } from '../../../../src/shared/github/checks/check-types'
 
 // Require entity identity, salvage malformed list members, and default other fields for unguarded renderers.
 

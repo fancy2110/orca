@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import * as z from 'zod'
-import type { ProjectGroup } from '../../../src/shared/project/groups/project-group-types.ts'
-import { ProjectSectionCatalogSchema } from '../../../src/shared/sidebar-list/catalog/project-section-catalog-schema.ts'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../src/shared/sidebar-list/feed/sidebar-inputs-switch.ts'
+import type { ProjectGroup } from '../../../src/shared/project/groups/project-group-types'
+import { ProjectSectionCatalogSchema } from '../../../src/shared/sidebar-list/catalog/project-section-catalog-schema'
+import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../src/shared/sidebar-list/feed/sidebar-inputs-switch'
 import { defineHostQuery, useHostQuery } from '../query/host-query'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import {

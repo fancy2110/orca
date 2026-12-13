@@ -1,24 +1,24 @@
-import type { AgentSessionConversationCommand } from '../../../../../src/shared/agent-session/conversation-context/agent-session-conversation-command.ts'
+import type { AgentSessionConversationCommand } from '../../../../../src/shared/agent-session/conversation-context/agent-session-conversation-command'
 import type { AgentSessionSlashCommand } from '../../../../../src/shared/agent-session/agent-session-wire'
 import {
   getAgentAnsweredNativeChatCommands,
   getNativeChatAgentProfile,
   type NativeChatAgentProfile
-} from '../../../../../src/shared/native-chat/input/commands/native-chat-agent-profiles.ts'
-import { nativeChatPickerScannedSkills } from '../../../../../src/shared/native-chat/input/composer/native-chat-composer-autocomplete.ts'
+} from '../../../../../src/shared/native-chat/input/commands/native-chat-agent-profiles'
+import { nativeChatPickerScannedSkills } from '../../../../../src/shared/native-chat/input/composer/native-chat-composer-autocomplete'
 import {
   buildNativeChatPickerItems,
   type NativeChatPickerItem,
   type NativeChatSkillDiscoverySnapshot
-} from '../../../../../src/shared/native-chat/input/composer/native-chat-picker-items.ts'
+} from '../../../../../src/shared/native-chat/input/composer/native-chat-picker-items'
 import {
   nativeChatPickerCommands,
   nativeChatSessionSkills
-} from '../../../../../src/shared/native-chat/input/commands/native-chat-skill-visibility.ts'
+} from '../../../../../src/shared/native-chat/input/commands/native-chat-skill-visibility'
 import type {
   NativeChatSessionSkill,
   SlashCommandSuggestion
-} from '../../../../../src/shared/native-chat/input/commands/native-chat-slash-commands.ts'
+} from '../../../../../src/shared/native-chat/input/commands/native-chat-slash-commands'
 import { structuredSessionSlashCommands } from '../../../../../src/shared/agent-session/view/structured-agent-session-composer'
 
 // Why: the menu is a plain ScrollView right above a streaming transcript, so it mounts a bounded

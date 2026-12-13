@@ -1,6 +1,6 @@
-import type { PRComment } from '../../../../src/shared/github/comments/comment-types.ts'
-import { isMutablePRConversationComment } from '../../../../src/shared/github/comments/pr-comment-mutability.ts'
-import type { GitHubOwnerRepo, PRState } from '../../../../src/shared/github/pull-requests/pull-request-types.ts'
+import type { PRComment } from '../../../../src/shared/github/comments/comment-types'
+import { isMutablePRConversationComment } from '../../../../src/shared/github/comments/pr-comment-mutability'
+import type { GitHubOwnerRepo, PRState } from '../../../../src/shared/github/pull-requests/pull-request-types'
 
 // Only inline review threads have resolvable node ids; conversation comments cannot resolve.
 export function isResolvableComment(comment: Pick<PRComment, 'threadId'>): boolean {

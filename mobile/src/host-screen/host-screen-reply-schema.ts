@@ -1,7 +1,7 @@
 import * as z from 'zod'
-import type { PersistedUIState } from '../../../src/shared/orca-profiles/persisted-ui-state-types.ts'
-import type { RepoIcon } from '../../../src/shared/repository/appearance/repo-icon.ts'
-import { hostUnionArms, salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage.ts'
+import type { PersistedUIState } from '../../../src/shared/orca-profiles/persisted-ui-state-types'
+import type { RepoIcon } from '../../../src/shared/repository/appearance/repo-icon'
+import { hostUnionArms, salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage'
 import { NODE_PLATFORM_NAMES } from '../transport/connection/mobile-runtime-host-platform'
 
 export const WORKSPACE_GROUP_BY_ARMS = hostUnionArms<PersistedUIState['groupBy']>({

@@ -1,17 +1,17 @@
 import type { Worktree } from './workspace-list-types'
-import type { WorktreeStatus } from '../../../src/shared/worktree/row-display/worktree-status-rollup.ts'
+import type { WorktreeStatus } from '../../../src/shared/worktree/row-display/worktree-status-rollup'
 import type { WorkspaceSortBy } from '../../../src/shared/workspace-view/workspace-view-options'
 import {
   buildWorkspaceRowComparator,
   recentActivityWithCreateGrace
 } from '../../../src/shared/workspace-view/workspace-row-sort'
-import { compareCodePoints, compareSidebarText } from '../../../src/shared/sidebar-list/sorting/text-order.ts'
+import { compareCodePoints, compareSidebarText } from '../../../src/shared/sidebar-list/sorting/text-order'
 import { getWorktreeRowIdentity } from './worktree-host-row-identity'
 import {
   compareSmartStamps,
   recentStamp,
   type StampOrderRow
-} from '../../../src/shared/sidebar-list/sorting/stamp-order.ts'
+} from '../../../src/shared/sidebar-list/sorting/stamp-order'
 
 function finiteOr(value: number | undefined, fallback: number): number {
   return value !== undefined && Number.isFinite(value) ? value : fallback

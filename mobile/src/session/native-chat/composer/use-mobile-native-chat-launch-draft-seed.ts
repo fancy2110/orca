@@ -4,8 +4,8 @@ import {
   launchDraftResolvedByTranscript,
   nativeChatLaunchDraftTurnBaseline,
   type NativeChatLaunchDraftTurnBaseline
-} from '../../../../../src/shared/native-chat/transcript/pending-sends/native-chat-launch-draft-resolution.ts'
-import { normalizedNativeChatUserMessageText } from '../../../../../src/shared/native-chat/transcript/images/native-chat-image-transcript-markers.ts'
+} from '../../../../../src/shared/native-chat/transcript/pending-sends/native-chat-launch-draft-resolution'
+import { normalizedNativeChatUserMessageText } from '../../../../../src/shared/native-chat/transcript/images/native-chat-image-transcript-markers'
 import { mobileNativeChatLaunchDraftSeeds } from './mobile-native-chat-draft-store'
 import { mobileNativeChatDraftDestination } from './mobile-native-chat-draft-inputs'
 

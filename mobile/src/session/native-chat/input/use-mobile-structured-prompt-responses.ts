@@ -7,8 +7,8 @@ import {
   isValidAgentSessionQuestionAnswers,
   legacyAgentSessionSelectedOptionId,
   type AgentSessionQuestionAnswer
-} from '../../../../../src/shared/agent-session/requests/prompts/agent-session-question-answer.ts'
-import type { StructuredAgentSessionState } from '../../../../../src/shared/agent-session/view/live-read/structured-agent-session-reducer.ts'
+} from '../../../../../src/shared/agent-session/requests/prompts/agent-session-question-answer'
+import type { StructuredAgentSessionState } from '../../../../../src/shared/agent-session/view/live-read/structured-agent-session-reducer'
 import {
   actionableStructuredApproval,
   actionableStructuredQuestion

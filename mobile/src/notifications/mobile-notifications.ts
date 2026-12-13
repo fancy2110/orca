@@ -15,8 +15,8 @@ import { loadNotificationDeliveryPreferences } from './notification-delivery-pre
 import {
   allowsMobilePushDelivery,
   mobilePushAlertContent
-} from '../../../src/shared/notifications/mobile-push-alert.ts'
-import { reserveNotificationCooldown } from '../../../src/shared/notifications/notification-burst-cooldown.ts'
+} from '../../../src/shared/notifications/mobile-push-alert'
+import { reserveNotificationCooldown } from '../../../src/shared/notifications/notification-burst-cooldown'
 import type { MobileNotificationDispatchEvent } from '../../../src/main/runtime/push/notifications/runtime-mobile-notification-controller'
 
 export {

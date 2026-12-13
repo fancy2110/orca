@@ -1,6 +1,6 @@
 import type { AgentJournalMessageItem } from '../../../../../src/shared/agent-session/journal/agent-session-journal-types'
-import { queuedEditTextForKeptImages } from '../../../../../src/shared/native-chat/input/queued-messages/queued-message-edit.ts'
-import { appendReturnedDraftText } from '../../../../../src/shared/native-chat/input/drafts/returned-draft-text.ts'
+import { queuedEditTextForKeptImages } from '../../../../../src/shared/native-chat/input/queued-messages/queued-message-edit'
+import { appendReturnedDraftText } from '../../../../../src/shared/native-chat/input/drafts/returned-draft-text'
 import { mobileDraftImageOfBlock } from '../input/mobile-queued-message-edit-draft'
 import {
   readMobileNativeChatDraftInputs,

@@ -3,16 +3,16 @@ import {
   getRepoExecutionHostId,
   normalizeExecutionHostId,
   type ExecutionHostId
-} from '../../../src/shared/execution-host/execution-host.ts'
+} from '../../../src/shared/execution-host/execution-host'
 import {
   getHostContextLabel,
   getMixedHostContextLabels as getSharedMixedHostContextLabels
-} from '../../../src/shared/worktree/row-display/host-context-labels.ts'
+} from '../../../src/shared/worktree/row-display/host-context-labels'
 import { composeWorktreeHostIdentity } from '../../../src/shared/worktree/host-qualified-identity'
 export {
   buildHostLabelById,
   getHostContextLabel
-} from '../../../src/shared/worktree/row-display/host-context-labels.ts'
+} from '../../../src/shared/worktree/row-display/host-context-labels'
 import type { ExecutionHostHealth } from '../../../src/shared/execution-host/execution-host-health'
 import type { Worktree, WorktreeHostContextView } from './workspace-list-types'
 import { getHostHealthBadgeLabel } from './worktree-host-health'

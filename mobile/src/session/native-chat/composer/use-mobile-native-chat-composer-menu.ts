@@ -1,11 +1,11 @@
-import { prepareQueuedMessageEditText } from '../../../../../src/shared/native-chat/input/queued-messages/queued-message-edit-command.ts'
+import { prepareQueuedMessageEditText } from '../../../../../src/shared/native-chat/input/queued-messages/queued-message-edit-command'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   applyMentionSuggestion,
   deriveComposerAutocomplete,
   isSkillPickerTriggered
-} from '../../../../../src/shared/native-chat/input/composer/native-chat-composer-autocomplete.ts'
-import { applyPickerSuggestion } from '../../../../../src/shared/native-chat/input/composer/native-chat-picker-triggers.ts'
+} from '../../../../../src/shared/native-chat/input/composer/native-chat-composer-autocomplete'
+import { applyPickerSuggestion } from '../../../../../src/shared/native-chat/input/composer/native-chat-picker-triggers'
 import {
   structuredAgentSessionModePickDraft,
   structuredAgentSessionPickEntersGoalMode
@@ -13,8 +13,8 @@ import {
 import {
   agentSessionInteractionCommand,
   type AgentSessionInteractionMode
-} from '../../../../../src/shared/agent-session/options/permissions/agent-session-interaction-mode.ts'
-import type { NativeChatSkillDiscoverySnapshot } from '../../../../../src/shared/native-chat/input/composer/native-chat-picker-items.ts'
+} from '../../../../../src/shared/agent-session/options/permissions/agent-session-interaction-mode'
+import type { NativeChatSkillDiscoverySnapshot } from '../../../../../src/shared/native-chat/input/composer/native-chat-picker-items'
 import {
   boundedMenuItems,
   draftAfterSkillEdit,

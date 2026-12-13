@@ -1,8 +1,8 @@
 import {
   GITHUB_OWNER_NUMBER_SHORTHAND_RE,
   GITHUB_OWNER_SLUG_RE
-} from '../../../src/shared/github/repositories/owner-slug.ts'
-import type { GitHubProjectIdentity } from '../../../src/shared/github/projects/project-identity.ts'
+} from '../../../src/shared/github/repositories/owner-slug'
+import type { GitHubProjectIdentity } from '../../../src/shared/github/projects/project-identity'
 
 export type GitHubProjectOwnerType = GitHubProjectIdentity['ownerType']
 export type GitHubProjectRef = GitHubProjectIdentity

@@ -2,23 +2,23 @@ import { formatAgentTypeLabel } from '../../../../../src/shared/agent-status/pre
 import { describeLoadError } from '../../../components/load-error-description'
 import type { NativeChatEmptyStateCopy } from '../../../../../src/shared/native-chat/native-chat-empty-state'
 import { isRootAgentJournalItem } from '../../../../../src/shared/agent-session/journal/agent-session-journal-producer'
-import { stripNoiseMessages } from '../../../../../src/shared/native-chat/transcript/messages/native-chat-noise.ts'
-import { nativeChatStreamingMessage } from '../../../../../src/shared/native-chat/transcript/streaming/native-chat-streaming.ts'
-import { isWordlessProviderFrameMessage } from '../../../../../src/shared/native-chat/transcript/notices/native-chat-provider-frame-summary.ts'
+import { stripNoiseMessages } from '../../../../../src/shared/native-chat/transcript/messages/native-chat-noise'
+import { nativeChatStreamingMessage } from '../../../../../src/shared/native-chat/transcript/streaming/native-chat-streaming'
+import { isWordlessProviderFrameMessage } from '../../../../../src/shared/native-chat/transcript/notices/native-chat-provider-frame-summary'
 import {
   foldToolMessages,
   isUndrawnProviderFrameMessage
 } from '../../../../../src/shared/native-chat/tools/native-chat-tool-fold'
-import { projectNativeChatTaskListFrames } from '../../../../../src/shared/native-chat/input/task-lists/native-chat-task-list-frames.ts'
-import { foldSubagentItems } from '../../../../../src/shared/native-chat/transcript/subagents/native-chat-subagent-items.ts'
-import { prepareNativeChatMessages } from '../../../../../src/shared/native-chat/transcript/messages/native-chat-message-preparation.ts'
+import { projectNativeChatTaskListFrames } from '../../../../../src/shared/native-chat/input/task-lists/native-chat-task-list-frames'
+import { foldSubagentItems } from '../../../../../src/shared/native-chat/transcript/subagents/native-chat-subagent-items'
+import { prepareNativeChatMessages } from '../../../../../src/shared/native-chat/transcript/messages/native-chat-message-preparation'
 import {
   isImageRefBlock,
   type NativeChatMessage
 } from '../../../../../src/shared/native-chat/native-chat-types'
 import type { AgentType } from '../../../../../src/shared/agent-status/contracts/agent-status-types'
 import type { MobileNativeChatStatus } from '../mobile-native-chat-session-status'
-import { orderNativeChatDisplayMessages } from '../../../../../src/shared/native-chat/transcript/messages/native-chat-message-order.ts'
+import { orderNativeChatDisplayMessages } from '../../../../../src/shared/native-chat/transcript/messages/native-chat-message-order'
 import { translate } from '../../../i18n/mobile-i18n'
 
 function mobileNativeChatEmptyStateCopy(

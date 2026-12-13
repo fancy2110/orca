@@ -1,6 +1,6 @@
-import { isWindowsAbsolutePathLike } from '../../../../src/shared/file-access/cross-platform-path.ts'
-import { formatImageDropPasteText } from '../../../../src/shared/terminal/input/image-path-paste.ts'
-import { formatAgentImagePath } from '../../../../src/shared/native-chat/input/composer/agent-image-paste.ts'
+import { isWindowsAbsolutePathLike } from '../../../../src/shared/file-access/cross-platform-path'
+import { formatImageDropPasteText } from '../../../../src/shared/terminal/input/image-path-paste'
+import { formatAgentImagePath } from '../../../../src/shared/native-chat/input/composer/agent-image-paste'
 import {
   computeMobileClipboardImageDownscale,
   type MobileClipboardImageResizer

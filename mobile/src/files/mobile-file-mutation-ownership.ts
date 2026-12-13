@@ -1,6 +1,6 @@
-import { parseExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
+import { parseExecutionHostId } from '../../../src/shared/execution-host/execution-host'
 import { assertFileMutationOwnershipCapability } from '../../../src/shared/file-write/file-mutation-ownership'
-import type { SshConnectionState, SshMutationExpectation } from '../../../src/shared/remote-runtime/ssh/ssh-types.ts'
+import type { SshConnectionState, SshMutationExpectation } from '../../../src/shared/remote-runtime/ssh/ssh-types'
 import { translate } from '../i18n/mobile-i18n'
 import {
   fileOwnershipRuntimeStatusRead,

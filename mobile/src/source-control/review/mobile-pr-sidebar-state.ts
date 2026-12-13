@@ -1,25 +1,25 @@
 import {
   resolveGitHubWorkItemTarget,
   githubWorkItemTargetKey
-} from '../../../../src/shared/github/work-items/work-item-target.ts'
-import type { PRCheckDetail } from '../../../../src/shared/github/checks/check-types.ts'
-import type { PRInfo } from '../../../../src/shared/github/pull-requests/pull-request-types.ts'
+} from '../../../../src/shared/github/work-items/work-item-target'
+import type { PRCheckDetail } from '../../../../src/shared/github/checks/check-types'
+import type { PRInfo } from '../../../../src/shared/github/pull-requests/pull-request-types'
 import type { GitPushTarget } from '../../../../src/shared/worktree/types'
-import type { GitHubWorkItemDetails } from '../../../../src/shared/github/work-items/work-item-types.ts'
+import type { GitHubWorkItemDetails } from '../../../../src/shared/github/work-items/work-item-types'
 import type { HostedReviewInfo } from '../../../../src/shared/source-control/hosted-review/hosted-review-contracts'
 import type { GitHubPrReadOutcome } from './github-pr-rpc'
-import { isGitHubPRSuppressed } from '../../../../src/shared/worktree/hosted-review/github-pr-suppression.ts'
+import { isGitHubPRSuppressed } from '../../../../src/shared/worktree/hosted-review/github-pr-suppression'
 import {
   prBranchFallbackNeedsHint,
   resolvePRBranchFallback,
   shouldAcceptMergedFallbackPR
-} from '../../../../src/shared/github/pull-requests/refresh/pr-branch-fallback-rule.ts'
+} from '../../../../src/shared/github/pull-requests/refresh/pr-branch-fallback-rule'
 import {
   shouldApplyBranchMismatchedLinkedPRClear,
   shouldApplyDivergedLinkedPRClear,
   shouldClearBranchMismatchedLinkedOpenPR,
   shouldClearDivergedLinkedMergedPR
-} from '../../../../src/shared/github/pull-requests/refresh/linked-pr-staleness.ts'
+} from '../../../../src/shared/github/pull-requests/refresh/linked-pr-staleness'
 import type { MobileWorktreeSummary } from '../mobile-worktree-metadata-operations'
 import type { WorktreeGitHubPRLink } from '../mobile-pr-link'
 import { translate } from '../../i18n/mobile-i18n'

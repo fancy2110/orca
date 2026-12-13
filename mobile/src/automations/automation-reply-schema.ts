@@ -1,6 +1,6 @@
 import * as z from 'zod'
-import { normalizeExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
-import { salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage.ts'
+import { normalizeExecutionHostId } from '../../../src/shared/execution-host/execution-host'
+import { salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage'
 
 const hostId = z.string().transform((value, ctx) => {
   const parsed = normalizeExecutionHostId(value)

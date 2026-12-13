@@ -133,18 +133,18 @@ export {
   clearMobileTaskCopyFeedbackTimer,
   scheduleMobileTaskCopyFeedbackReset
 } from './mobile-task-copy-feedback-timer'
-export type { BaseRefSearchResult } from '../../../src/shared/repository/repo-types.ts'
+export type { BaseRefSearchResult } from '../../../src/shared/repository/repo-types'
 export type {
   GitHubOwnerRepo,
   ProviderCheckSummary
-} from '../../../src/shared/github/pull-requests/pull-request-types.ts'
-export type { PersistedTrustedOrcaHooks } from '../../../src/shared/workspace-setup/orca-yaml-hook-types.ts'
+} from '../../../src/shared/github/pull-requests/pull-request-types'
+export type { PersistedTrustedOrcaHooks } from '../../../src/shared/workspace-setup/orca-yaml-hook-types'
 export type { SparsePreset } from '../../../src/shared/worktree/create-types'
 
-export type { SshConnectionState } from '../../../src/shared/remote-runtime/ssh/ssh-types.ts'
+export type { SshConnectionState } from '../../../src/shared/remote-runtime/ssh/ssh-types'
 
 export {
   githubProjectHost,
   githubProjectIdentityKey as githubProjectKey,
   toGitHubProjectIdentity
-} from '../../../src/shared/github/projects/project-identity.ts'
+} from '../../../src/shared/github/projects/project-identity'

@@ -1,4 +1,4 @@
-import type { ExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
+import type { ExecutionHostId } from '../../../src/shared/execution-host/execution-host'
 import { HOST_SESSION_ROUTE, type HostStackRouteTarget } from '../navigation/host-stack-navigation'
 
 export type MobileSessionRouteParams = {

@@ -1,5 +1,5 @@
-import type { SidebarFeedDomains } from '../../../src/shared/sidebar-list/feed/sidebar-feed-domains.ts'
-import type { WorkspaceRow } from '../../../src/shared/sidebar-list/feed-facts/workspace-rows.ts'
+import type { SidebarFeedDomains } from '../../../src/shared/sidebar-list/feed/sidebar-feed-domains'
+import type { WorkspaceRow } from '../../../src/shared/sidebar-list/feed-facts/workspace-rows'
 import {
   parseWorktreeHostIdentity,
   type HostScopedWorktreeKey

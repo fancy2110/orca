@@ -1,7 +1,7 @@
 import {
   githubRepoIdentityKey,
   isDefaultGitHubHost
-} from '../../../src/shared/github/repositories/repository-identity-key.ts'
+} from '../../../src/shared/github/repositories/repository-identity-key'
 
 export type GitHubProjectRepoMatch = {
   id: string

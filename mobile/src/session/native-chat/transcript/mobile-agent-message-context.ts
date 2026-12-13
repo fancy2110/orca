@@ -1,13 +1,13 @@
-import { parseOrcaSessionAddress } from '../../../../../src/shared/agent-session/identity/orca-session-address.ts'
+import { parseOrcaSessionAddress } from '../../../../../src/shared/agent-session/identity/orca-session-address'
 import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from 'react'
 import type { MobileSessionTab } from '../../tabs/mobile-session-tabs'
-import type { AgentMessageSource } from '../../../../../src/shared/agent-session/journal/agent-session-message-source.ts'
+import type { AgentMessageSource } from '../../../../../src/shared/agent-session/journal/agent-session-message-source'
 import {
   agentMessageSavedKind,
   agentMessageSenderLabel,
   agentMessageSenderView,
   type AgentMessageSenderView
-} from '../../../../../src/shared/agent-session/view/messages/agent-message-presentation.ts'
+} from '../../../../../src/shared/agent-session/view/messages/agent-message-presentation'
 import { resolveMobileTerminalTabAgentId } from '../../../terminal/session/mobile-terminal-tab-agent'
 import { agentDotState } from '../../../worktree/agent-row-display'
 

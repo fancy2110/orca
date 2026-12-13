@@ -11,7 +11,7 @@ import {
   loadNotificationDeliveryPreferences,
   type NotificationDeliveryPreferences
 } from './notification-delivery-preferences'
-import { allowsMobilePushAlertKind } from '../../../src/shared/notifications/mobile-push-alert.ts'
+import { allowsMobilePushAlertKind } from '../../../src/shared/notifications/mobile-push-alert'
 
 const RECENT_FOREGROUND_PUSH_CAP = 512
 const recentForegroundPushes = new Set<string>()

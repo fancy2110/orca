@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { EMPTY_NATIVE_CHAT_TRANSCRIPT } from '../../../../src/shared/native-chat/transcript/messages/native-chat-transcript-retention.ts'
+import { EMPTY_NATIVE_CHAT_TRANSCRIPT } from '../../../../src/shared/native-chat/transcript/messages/native-chat-transcript-retention'
 import {
   createNativeChatMerger,
   replaceList
-} from '../../../../src/shared/native-chat/transcript/streaming/native-chat-merge.ts'
+} from '../../../../src/shared/native-chat/transcript/streaming/native-chat-merge'
 import type {
   NativeChatMessage,
   NativeChatTurnLifecycle
 } from '../../../../src/shared/native-chat/native-chat-types'
-import type { NativeChatTranscriptPage } from '../../../../src/shared/native-chat/transcript/streaming/native-chat-transcript-frames.ts'
-import { buildNativeChatSubscriptionId } from '../../../../src/shared/native-chat/transcript/streaming/native-chat-stream-unsubscribe.ts'
+import type { NativeChatTranscriptPage } from '../../../../src/shared/native-chat/transcript/streaming/native-chat-transcript-frames'
+import { buildNativeChatSubscriptionId } from '../../../../src/shared/native-chat/transcript/streaming/native-chat-stream-unsubscribe'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { nativeChatSessionPageRead } from './agent-session/mobile-native-chat-page-read-operations'
 import {

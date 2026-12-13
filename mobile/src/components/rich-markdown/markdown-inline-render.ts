@@ -1,7 +1,7 @@
 import {
   createRawMarkdownCodeSpanScanner,
   type MarkdownCodeSpanScanner
-} from '../../../../src/shared/markdown/markdown-code-span-runs.ts'
+} from '../../../../src/shared/markdown/markdown-code-span-runs'
 import {
   decodeMarkdownEntities,
   escapeAttr,

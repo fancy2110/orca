@@ -1,11 +1,11 @@
 import {
   projectContentField,
   projectContentFieldLabel
-} from '../../../src/shared/github/projects/project-content-field.ts'
+} from '../../../src/shared/github/projects/project-content-field'
 import { translate } from '../i18n/mobile-i18n'
 import type { GitHubProjectTable as SharedGitHubProjectTable } from '../../../src/shared/github/projects/project-types'
-import { isIterationCurrent } from '../../../src/shared/github/projects/project-group-sort.ts'
-import type { ProjectGroup } from '../../../src/shared/github/projects/project-group-sort.ts'
+import { isIterationCurrent } from '../../../src/shared/github/projects/project-group-sort'
+import type { ProjectGroup } from '../../../src/shared/github/projects/project-group-sort'
 import type { ProjectSortOverride } from './mobile-tasks-options'
 import type {
   GitHubProjectField,

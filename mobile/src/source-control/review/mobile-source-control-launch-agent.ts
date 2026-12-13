@@ -1,5 +1,5 @@
-import type { GlobalSettings } from '../../../../src/shared/settings/global-settings-types.ts'
-import type { Repo } from '../../../../src/shared/repository/repo-types.ts'
+import type { GlobalSettings } from '../../../../src/shared/settings/global-settings-types'
+import type { Repo } from '../../../../src/shared/repository/repo-types'
 import type {
   SourceControlActionRecipe,
   SourceControlLaunchActionId

@@ -1,4 +1,4 @@
-import { errorMessage } from '../../../src/shared/errors/error-message.ts'
+import { errorMessage } from '../../../src/shared/errors/error-message'
 import {
   isDictationSetupRequiredError,
   isSpeechlessServerError

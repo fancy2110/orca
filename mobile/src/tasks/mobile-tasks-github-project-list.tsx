@@ -1,4 +1,4 @@
-import { projectContentField } from '../../../src/shared/github/projects/project-content-field.ts'
+import { projectContentField } from '../../../src/shared/github/projects/project-content-field'
 import type { ConnectionPresentationModel } from './use-mobile-tasks-connection-presentation'
 import { translate } from '../i18n/mobile-i18n'
 import {

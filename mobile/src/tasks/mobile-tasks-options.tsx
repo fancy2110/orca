@@ -7,7 +7,7 @@ import {
 } from './mobile-tasks-dependencies'
 import type { TaskProvider } from '../../../src/shared/work-items/task-providers'
 import type { GitHubProjectSortDirection } from '../../../src/shared/github/projects/project-types'
-import type { ProjectGroup } from '../../../src/shared/github/projects/project-group-sort.ts'
+import type { ProjectGroup } from '../../../src/shared/github/projects/project-group-sort'
 import type {
   GitHubMode,
   GitHubPreset,

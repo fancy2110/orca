@@ -20,7 +20,7 @@ import {
   shouldShowTrigger
 } from './mobile-pr-sidebar-presentation'
 import { mobileDiffReviewPositionLabel } from '../source-control/review/mobile-diff-review-screen-model'
-import { getRuntimePathBasename } from '../../../src/shared/file-access/cross-platform-path.ts'
+import { getRuntimePathBasename } from '../../../src/shared/file-access/cross-platform-path'
 import { mobileDiffReviewStyles as styles } from './mobile-diff-review-screen-styles'
 import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
 import type { HostConnectionInputs } from '../transport/connection/client-context-connection-metrics'

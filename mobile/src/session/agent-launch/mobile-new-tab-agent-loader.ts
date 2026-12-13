@@ -3,7 +3,7 @@ import '../../../../src/shared/remote-runtime/protocol/protocol-version.ts'
 import {
   PREFLIGHT_OTHER_RUNTIME_REFUSAL_RUNTIME_CAPABILITY,
   WORKSPACE_ON_OTHER_RUNTIME
-} from '../../../../src/shared/remote-runtime/protocol/preflight-runtime-capabilities.ts'
+} from '../../../../src/shared/remote-runtime/protocol/preflight-runtime-capabilities'
 import {
   findFolderWorkspaceCandidateRepos,
   resolveFolderWorkspaceHost
@@ -13,7 +13,7 @@ import {
   newTabFolderProjectGroupListRead,
   newTabFolderRepoListRead
 } from './mobile-new-tab-folder-host-operations'
-import { parseExecutionHostId } from '../../../../src/shared/execution-host/execution-host.ts'
+import { parseExecutionHostId } from '../../../../src/shared/execution-host/execution-host'
 import { newTabSettingsRead } from './mobile-new-tab-settings-operations'
 import { type MobileRuntimeRepoSummary, newTabRepoListRead } from './mobile-runtime-repo-operations'
 import {
