@@ -1,8 +1,6 @@
-// Which emulator backend owns a device/session. Lives here (the low-level types
-// file) so both the bridge types and the backend interface import it without a cycle.
-export type EmulatorBackendKind = 'ios' | 'android'
+// Which emulator backend owns a device/session.
+export type EmulatorBackendKind = 'ios' | 'android' | 'harmonyos'
 
-// How the live pane decodes a backend's frames: iOS serve-sim is MJPEG, Android scrcpy is H.264.
 export type EmulatorStreamCodec = 'mjpeg' | 'h264'
 
 export type EmulatorSessionInfo = {
@@ -13,4 +11,9 @@ export type EmulatorSessionInfo = {
   helperPid?: number
   streamCodec?: EmulatorStreamCodec
   backend?: EmulatorBackendKind
+}
+
+export type EmulatorActiveSession = EmulatorSessionInfo & {
+  worktreeId: string
+  backend: EmulatorBackendKind
 }
