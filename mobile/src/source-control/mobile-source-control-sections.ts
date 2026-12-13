@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import type { SourceControlGroupOrder } from '../../../src/shared/ui-chrome-types'
+import type { SourceControlGroupOrder } from '../../../src/shared/ui-chrome/ui-chrome-types.ts'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { buildMobileSourceControlSections, type MobileGitStatusEntry } from './mobile-git-status'
 

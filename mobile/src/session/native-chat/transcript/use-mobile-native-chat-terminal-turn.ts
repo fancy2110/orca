@@ -1,13 +1,13 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { AgentStatusEntry } from '../../../../../src/shared/agent-status/contracts/agent-status-types'
 import type { NativeChatMessage } from '../../../../../src/shared/native-chat/native-chat-types'
-import type { NativeChatSettledTurns } from '../../../../../src/shared/native-chat/transcript/native-chat-turn-status'
+import type { NativeChatSettledTurns } from '../../../../../src/shared/native-chat/transcript/turns/native-chat-turn-status.ts'
 import {
   mergeNativeChatLiveSession,
   nativeChatHookHasWorkingSubagents,
   resolveNativeChatHookState
-} from '../../../../../src/shared/native-chat/native-chat-live-status'
-import { shouldClearNativeChatWorkingSuppression } from '../../../../../src/shared/native-chat/native-chat-working-suppression'
+} from '../../../../../src/shared/native-chat/transcript/streaming/native-chat-live-status.ts'
+import { shouldClearNativeChatWorkingSuppression } from '../../../../../src/shared/native-chat/transcript/streaming/native-chat-working-suppression.ts'
 import {
   nativeChatHookLatestTurnWorkedSeconds,
   nativeChatHookTurnStartedAt,
@@ -16,8 +16,8 @@ import {
   nativeChatTranscriptSettledTurns,
   resolveNativeChatTerminalTurn,
   type NativeChatTerminalTurn
-} from '../../../../../src/shared/native-chat/native-chat-terminal-turn'
-import { deriveNativeChatStreamingText } from '../../../../../src/shared/native-chat/native-chat-streaming'
+} from '../../../../../src/shared/native-chat/transcript/turns/native-chat-terminal-turn.ts'
+import { deriveNativeChatStreamingText } from '../../../../../src/shared/native-chat/transcript/streaming/native-chat-streaming.ts'
 import { useThrottledLatestValue } from './use-throttled-latest-value'
 import type { MobileNativeChatSession } from '../use-mobile-native-chat-session'
 import type { MobileNativeChatResolution } from '../mobile-native-chat-eligibility'
@@ -25,7 +25,7 @@ import type { MobileNativeChatResolution } from '../mobile-native-chat-eligibili
 import {
   pendingSendsAsMessages,
   type NativeChatPendingSend
-} from '../../../../../src/shared/native-chat/transcript/native-chat-pending-sends'
+} from '../../../../../src/shared/native-chat/transcript/pending-sends/native-chat-pending-sends.ts'
 
 const NO_MESSAGES: NativeChatMessage[] = []
 

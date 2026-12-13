@@ -1,11 +1,11 @@
 import { createContext, useMemo, useState } from 'react'
-import { NATIVE_CHAT_STREAMING_ID } from '../../../../../src/shared/native-chat/native-chat-streaming'
+import { NATIVE_CHAT_STREAMING_ID } from '../../../../../src/shared/native-chat/transcript/streaming/native-chat-streaming.ts'
 import type { NativeChatMessage } from '../../../../../src/shared/native-chat/native-chat-types'
 import {
   createNativeChatReplyRevealTracker,
   trackNativeChatReplyRows,
   type NativeChatReplyReveals
-} from '../../../../../src/shared/native-chat/transcript/native-chat-reply-reveals'
+} from '../../../../../src/shared/native-chat/transcript/row-content/native-chat-reply-reveals.ts'
 import { useReducedMotionEnabled } from '../../../platform/use-reduced-motion'
 
 // Retain reveal state above list remounts/view toggles so replies resume instead of replaying.

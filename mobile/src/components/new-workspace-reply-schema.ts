@@ -1,6 +1,6 @@
 import * as z from 'zod'
-import type { SetupRunPolicy } from '../../../src/shared/orca-yaml-hook-types'
-import { hostUnionArms, salvagedOptional, salvagingRecord } from '../../../src/shared/zod-salvage'
+import type { SetupRunPolicy } from '../../../src/shared/workspace-setup/orca-yaml-hook-types.ts'
+import { hostUnionArms, salvagedOptional, salvagingRecord } from '../../../src/shared/validation/zod-salvage.ts'
 
 // Schemas match runtime repo.hooks/getRepoHooks and client-ui ui.get ({ui} envelope).
 

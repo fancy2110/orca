@@ -1,5 +1,5 @@
 import * as z from 'zod'
-import { salvagedOptional, salvagingArray } from '../../../src/shared/zod-salvage'
+import { salvagedOptional, salvagingArray } from '../../../src/shared/validation/zod-salvage.ts'
 import { prFlag, prText } from '../source-control/review/github-pr-entity-reply-schema'
 import { taskMutationEnvelopeSchema } from './task-provider-entity-reply-schema'
 

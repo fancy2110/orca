@@ -2,17 +2,17 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 
 import {
   latestNativeChatUsageLimitCut,
   NATIVE_CHAT_USAGE_LIMIT_CONTINUE_MESSAGE
-} from '../../../../src/shared/native-chat/native-chat-usage-limit-cut'
+} from '../../../../src/shared/native-chat/transcript/continuation/native-chat-usage-limit-cut.ts'
 import {
   nativeChatUsageLimitAutoContinueKind,
   usageLimitContinueStateForCut,
   type NativeChatUsageLimitAutoContinueKind
-} from '../../../../src/shared/native-chat/native-chat-usage-limit-auto-continue'
+} from '../../../../src/shared/native-chat/transcript/continuation/native-chat-usage-limit-auto-continue'
 import type {
   AgentJournalRenderItem,
   AgentJournalSubmission
 } from '../../../../src/shared/agent-session/journal/agent-session-journal-types'
-import type { AgentSessionOptionsResult } from '../../../../src/shared/agent-session/options/agent-session-options-result'
+import type { AgentSessionOptionsResult } from '../../../../src/shared/agent-session/options/protocol/agent-session-options-result.ts'
 import type { AgentJournalCursor } from '../../../../src/shared/agent-session/journal/agent-session-journal-identity'
 import { mobileStructuredSessionStatusFeed } from './agent-session/mobile-structured-session-status-feed'
 import { callAgentSession } from './agent-session/mobile-structured-agent-session-rpc'

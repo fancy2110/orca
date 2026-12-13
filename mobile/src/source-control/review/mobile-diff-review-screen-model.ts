@@ -1,4 +1,4 @@
-import type { DiffComment, MobileDiffReviewState } from '../../../../src/shared/diff-comment-types'
+import type { DiffComment, MobileDiffReviewState } from '../../../../src/shared/file-review/diff-comment-types.ts'
 import type { MobileGitBranchCompareResult } from '../mobile-branch-compare'
 import type { MobileGitStatusResult } from '../mobile-git-status'
 import type { MobileGitChangedFile } from '../git-compare-reply-schema'

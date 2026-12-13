@@ -1,8 +1,8 @@
 import { memo, useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { ShieldQuestion } from 'lucide-react-native'
-import { approvalDetailPreview } from '../../../../../src/shared/agent-session/agent-session-approval-detail-preview'
-import { approvalBlockedPathToShow } from '../../../../../src/shared/agent-session/agent-session-approval-blocked-path'
+import { approvalDetailPreview } from '../../../../../src/shared/agent-session/requests/prompts/agent-session-approval-detail-preview.ts'
+import { approvalBlockedPathToShow } from '../../../../../src/shared/agent-session/requests/prompts/agent-session-approval-blocked-path.ts'
 import { MobileNativeChatCardHeaderAction } from './MobileNativeChatCardHeaderAction'
 import { MobileNativeChatMarkdown } from '../transcript/MobileNativeChatMarkdown'
 import { colors, radii, spacing, typography } from '../../../theme/mobile-theme'
@@ -12,7 +12,7 @@ import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 import {
   isNewerApprovalSubject,
   isPlanApprovalSubject
-} from '../../../../../src/shared/agent-session/agent-session-approval-subject'
+} from '../../../../../src/shared/agent-session/requests/prompts/agent-session-approval-subject.ts'
 import type { MobileChatPermission } from './mobile-native-chat-permission'
 
 function MobileNativeChatPermissionImpl({

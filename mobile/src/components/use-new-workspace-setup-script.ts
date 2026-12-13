@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getRepoExecutionHostId } from '../../../src/shared/execution-host'
+import { getRepoExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import { normalizeSetupHookTrust, readRepoHooksSetupCommand } from '../tasks/setup-hook-trust'
 import { newWorkspaceSetupHooksRead } from './new-workspace-operations'

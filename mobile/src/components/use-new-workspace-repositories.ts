@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { getRepoExecutionHostId, type ExecutionHostId } from '../../../src/shared/execution-host'
+import { getRepoExecutionHostId, type ExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import { cachedHostRepos } from '../host-screen/host-list-queries'
 import { listHostRepos } from '../worktree/server-repos'
@@ -10,7 +10,7 @@ import { refreshMobileNewWorkspaceDialogSelectedRepo } from '../worktree/new-wor
 import {
   getNewWorkspaceDialogEligibleRepos,
   resolveNewWorkspaceDialogRepoId
-} from '../../../src/shared/new-workspace-dialog-repo'
+} from '../../../src/shared/new-workspace/new-workspace-dialog-repo.ts'
 import type { MobileWorkspaceRepo } from './new-worktree-modal-types'
 
 const NO_SERVER_CLIENTS: ReadonlyMap<ExecutionHostId, RpcClient> = new Map()

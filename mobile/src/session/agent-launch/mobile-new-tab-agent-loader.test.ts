@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
-import '../../../../src/shared/protocol-version'
+import '../../../../src/shared/remote-runtime/protocol/protocol-version.ts'
 
 import { loadMobileAgentLaunchContext, newTabAgentOptionsFrom } from './mobile-new-tab-agent-loader'
 

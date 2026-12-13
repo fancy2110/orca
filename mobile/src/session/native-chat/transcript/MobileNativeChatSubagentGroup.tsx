@@ -4,10 +4,10 @@ import {
   formatSubagentTokens,
   nativeChatSubagentGroupHeader,
   subagentStateLabel
-} from '../../../../../src/shared/native-chat/transcript/native-chat-subagent-group-header'
+} from '../../../../../src/shared/native-chat/transcript/subagents/native-chat-subagent-group-header.ts'
 import { sayMobileNativeChatSubagentGroup as say } from './native-chat-subagent-group-copy'
-import { normalizeSubagentState } from '../../../../../src/shared/native-chat/transcript/native-chat-subagent-summary'
-import { formatNativeChatDuration } from '../../../../../src/shared/native-chat/transcript/native-chat-turn-status'
+import { normalizeSubagentState } from '../../../../../src/shared/native-chat/transcript/subagents/native-chat-subagent-summary.ts'
+import { formatNativeChatDuration } from '../../../../../src/shared/native-chat/transcript/turns/native-chat-turn-status.ts'
 import type {
   NativeChatSubagentGroupBlock,
   NativeChatSubagentState

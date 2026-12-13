@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import type { DiffComment, MobileDiffReviewState } from '../../../../src/shared/diff-comment-types'
+import type { DiffComment, MobileDiffReviewState } from '../../../../src/shared/file-review/diff-comment-types.ts'
 import { addMobileDiffComment } from './mobile-diff-comments'
 import type { MobileDiffReviewQueueItem } from './mobile-diff-review-queue'
 import type { ReviewScreenState } from './mobile-diff-review-screen-model'

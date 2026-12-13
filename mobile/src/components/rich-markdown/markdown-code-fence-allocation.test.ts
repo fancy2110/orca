@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { quietRichMarkdownEditorHost } from './rich-markdown-editor-host.test-support'
-import { MOBILE_MARKDOWN_EDIT_MAX_BYTES } from '../../../../src/shared/mobile-markdown-document'
+import { MOBILE_MARKDOWN_EDIT_MAX_BYTES } from '../../../../src/shared/editor/markdown/mobile-markdown-document.ts'
 import { createRichMarkdownEditorDocument } from './create-rich-markdown-editor-document'
 import { RICH_MARKDOWN_EDITOR_MARKUP } from './document-markup'
 

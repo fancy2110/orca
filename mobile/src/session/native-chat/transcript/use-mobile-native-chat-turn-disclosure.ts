@@ -6,29 +6,29 @@ import {
   isSubagentGroupBlock,
   type NativeChatMessage
 } from '../../../../../src/shared/native-chat/native-chat-types'
-import { nativeChatReasoningDisclosureKey } from '../../../../../src/shared/native-chat/transcript/native-chat-reasoning-row'
+import { nativeChatReasoningDisclosureKey } from '../../../../../src/shared/native-chat/transcript/row-content/native-chat-reasoning-row.ts'
 import {
   nativeChatLiveLine,
   type NativeChatLiveLine
-} from '../../../../../src/shared/native-chat/transcript/native-chat-live-line'
+} from '../../../../../src/shared/native-chat/transcript/row-content/native-chat-live-line.ts'
 import type {
   NativeChatSettledTurns,
   NativeChatTurnStatus
-} from '../../../../../src/shared/native-chat/transcript/native-chat-turn-status'
-import { isNativeChatRowInLiveWorkingTurn } from '../../../../../src/shared/native-chat/transcript/native-chat-live-turn-membership'
+} from '../../../../../src/shared/native-chat/transcript/turns/native-chat-turn-status.ts'
+import { isNativeChatRowInLiveWorkingTurn } from '../../../../../src/shared/native-chat/transcript/turns/native-chat-live-turn-membership.ts'
 import {
   nativeChatTurnMembership,
   type NativeChatTurnJournal
-} from '../../../../../src/shared/native-chat/transcript/native-chat-turn-membership'
-import { nativeChatMessagesWaitingBehindLiveTurn } from '../../../../../src/shared/native-chat/transcript/native-chat-messages-waiting-behind-live-turn'
-import { NATIVE_CHAT_STREAMING_ID } from '../../../../../src/shared/native-chat/native-chat-streaming'
-import type { NativeChatResolvedPrompt } from '../../../../../src/shared/native-chat/native-chat-resolution-receipt'
+} from '../../../../../src/shared/native-chat/transcript/turns/native-chat-turn-membership.ts'
+import { nativeChatMessagesWaitingBehindLiveTurn } from '../../../../../src/shared/native-chat/transcript/turns/native-chat-messages-waiting-behind-live-turn.ts'
+import { NATIVE_CHAT_STREAMING_ID } from '../../../../../src/shared/native-chat/transcript/streaming/native-chat-streaming.ts'
+import type { NativeChatResolvedPrompt } from '../../../../../src/shared/native-chat/input/questions/native-chat-resolution-receipt.ts'
 import { useMobileNativeChatTranscriptRows } from './use-mobile-native-chat-transcript-rows'
 import type { MobileNativeChatRunPresentation } from './mobile-native-chat-run-descriptors'
 import {
   nativeChatRowsInDrawOrder,
   nativeChatTurnBarRows
-} from '../../../../../src/shared/native-chat/transcript/native-chat-turn-grouping'
+} from '../../../../../src/shared/native-chat/transcript/turns/native-chat-turn-grouping.ts'
 import { useMobileNativeChatTurnStatus } from './use-mobile-native-chat-turn-status'
 
 const EMPTY_TURN_IDS: ReadonlySet<string> = new Set()

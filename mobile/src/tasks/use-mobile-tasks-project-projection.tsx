@@ -8,8 +8,8 @@ import {
   useCallback,
   useMemo
 } from './mobile-tasks-dependencies'
-import { groupRows, sortRows } from '../../../src/shared/github/project-group-sort'
-import type { ProjectGroup } from '../../../src/shared/github/project-group-sort'
+import { groupRows, sortRows } from '../../../src/shared/github/projects/project-group-sort.ts'
+import type { ProjectGroup } from '../../../src/shared/github/projects/project-group-sort.ts'
 import {
   type GitHubProjectRow,
   type ProjectListEntry,

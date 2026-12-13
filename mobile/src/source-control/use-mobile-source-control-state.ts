@@ -15,7 +15,7 @@ import { useMobileSourceControlSections } from './mobile-source-control-sections
 import { useMobileSourceControlRunners } from './use-mobile-source-control-runners'
 import { useMobileSourceControlCreatePrAction } from './use-mobile-source-control-create-pr-action'
 import { useMobileSourceControlKeyboardLift } from './use-mobile-source-control-keyboard-lift'
-import type { RuntimeGitLocalBranches } from '../../../src/shared/runtime-types'
+import type { RuntimeGitLocalBranches } from '../../../src/shared/worktree/catalog/runtime-worktree-contracts'
 import {
   buildMobileBranchCompareSection,
   canOpenMobileBranchCompareDiff

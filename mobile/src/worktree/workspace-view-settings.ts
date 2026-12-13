@@ -4,22 +4,22 @@ import type { WorkspaceStatusDefinition } from '../../../src/shared/worktree/typ
 import {
   withDefaultWorkspaceStatuses,
   DEFAULT_WORKSPACE_STATUSES
-} from '../../../src/shared/workspace-statuses'
+} from '../../../src/shared/workspace/status/workspace-statuses.ts'
 import {
   NO_WORKSPACE_ROW_FILTERS,
   WORKSPACE_ROW_FILTER_KEYS,
   WORKSPACE_ROW_FILTER_UI_FIELDS
 } from '../../../src/shared/workspace-view/workspace-row-filters'
 import { resolveVisibleWorkspaceHostIds } from '../../../src/shared/workspace-view/workspace-host-visibility'
-import type { PersistedUIState } from '../../../src/shared/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../src/shared/orca-profiles/persisted-ui-state-types.ts'
 import type { WORKSPACE_VIEW_UI_FIELDS } from '../../../src/shared/workspace-view/workspace-view-ui-fields'
 import type { FilterState } from './workspace-list-types'
 import type {
   AgentActivityDisplayMode,
   ProjectOrderBy,
   WorktreeCardProperty
-} from '../../../src/shared/ui-chrome-types'
-import { DEFAULT_WORKTREE_CARD_PROPERTIES } from '../../../src/shared/worktree/card-properties'
+} from '../../../src/shared/ui-chrome/ui-chrome-types.ts'
+import { DEFAULT_WORKTREE_CARD_PROPERTIES } from '../../../src/shared/worktree/row-display/card-properties.ts'
 import {
   WORKSPACE_GROUP_BY_CHOICES,
   WORKSPACE_SORT_BY_CHOICES

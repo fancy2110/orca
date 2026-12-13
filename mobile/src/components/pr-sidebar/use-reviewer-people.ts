@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type {
   GitHubAssignableUser,
   GitHubOwnerRepo
-} from '../../../../src/shared/github/pull-request-types'
+} from '../../../../src/shared/github/pull-requests/pull-request-types.ts'
 import { useWorkspaceExecutionHost } from '../../navigation/workspace-execution-host'
 import { useHostQuery } from '../../query/host-query'
 import { isHostNotConnectedError } from '../../query/host-query-errors'

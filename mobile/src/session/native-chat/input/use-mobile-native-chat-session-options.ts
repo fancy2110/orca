@@ -1,4 +1,4 @@
-import type { AgentSessionConversationCommand } from '../../../../../src/shared/agent-session/agent-session-conversation-command'
+import type { AgentSessionConversationCommand } from '../../../../../src/shared/agent-session/conversation-context/agent-session-conversation-command.ts'
 import {
   useCallback,
   useEffect,
@@ -12,7 +12,7 @@ import { getAgentSessionOptionCatalog } from '../../../../../src/shared/agent-se
 import type {
   CatalogCommandDelivery,
   CatalogModel
-} from '../../../../../src/shared/agent-session/options/agent-session-option-catalog-types'
+} from '../../../../../src/shared/agent-session/options/catalog-providers/agent-session-option-catalog-types.ts'
 import type {
   NativeChatSessionOptionSettingsMutation,
   SessionOptionsSurface,
@@ -23,16 +23,16 @@ import type { MobileNativeChatSendOutcome } from '../composer/mobile-native-chat
 import {
   createNativeChatPtySessionOptions,
   type NativeChatPtySessionOptionsSurface
-} from '../../../../../src/shared/native-chat/input/native-chat-pty-session-options'
+} from '../../../../../src/shared/native-chat/input/session-options/native-chat-pty-session-options.ts'
 import {
   readNativeChatSessionOptionCache,
   writeNativeChatSessionOptionCache
-} from '../../../../../src/shared/native-chat/input/native-chat-session-option-cache'
+} from '../../../../../src/shared/native-chat/input/session-options/native-chat-session-option-cache.ts'
 import {
   createNativeChatSessionOptionRecord,
   matchNativeChatCatalogModelId
-} from '../../../../../src/shared/native-chat/input/native-chat-session-option-state'
-import { setBoundedScopeCacheEntry } from '../../../../../src/shared/native-chat/native-chat-scope-cache'
+} from '../../../../../src/shared/native-chat/input/session-options/native-chat-session-option-state.ts'
+import { setBoundedScopeCacheEntry } from '../../../../../src/shared/native-chat/input/composer/native-chat-scope-cache.ts'
 import { sayMobileNativeChatSessionOption } from './native-chat-session-option-copy'
 
 export type MobileNativeChatSessionOptionsController = {

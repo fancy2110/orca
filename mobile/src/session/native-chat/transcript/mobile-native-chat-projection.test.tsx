@@ -3,7 +3,7 @@ import type {
   AgentJournalRenderItem,
   AgentJournalSubmission
 } from '../../../../../src/shared/agent-session/journal/agent-session-journal-types'
-import { withStopRowsAfterStoppedSends } from '../../../../../src/shared/native-chat/native-chat-stopped-before-start'
+import { withStopRowsAfterStoppedSends } from '../../../../../src/shared/native-chat/transcript/pending-sends/native-chat-stopped-before-start.ts'
 import { expect, it } from 'vitest'
 import type {
   NativeChatBlock,

@@ -2,7 +2,7 @@ import type * as UseMobileDiffReviewInteractionsModule from '../../../source-con
 import type * as MobileDiffReviewSheetsModule from '../../../source-control/review/mobile-diff-review-sheets'
 import { hookMount, performHookAction } from '../hook-mount'
 import { mountFixture } from '../recorder-fixture-shape'
-import type { DiffComment } from '../../../../../src/shared/diff-comment-types'
+import type { DiffComment } from '../../../../../src/shared/file-review/diff-comment-types.ts'
 import type { MobileDiffReviewQueueItem } from '../../../source-control/review/mobile-diff-review-queue'
 import type {
   ReviewScreenState,

@@ -8,7 +8,7 @@ import { useMobileSourceControlCommitRunners } from './use-mobile-source-control
 import { useMobileSourceControlActionSheetRunners } from './use-mobile-source-control-action-sheet-runners'
 import { useMobileStageAllRunner } from './use-mobile-stage-all-runner'
 import { useMobileConflictRunners } from './use-mobile-conflict-runners'
-import type { RuntimeGitLocalBranches } from '../../../src/shared/runtime-types'
+import type { RuntimeGitLocalBranches } from '../../../src/shared/worktree/catalog/runtime-worktree-contracts'
 import type { MobileGitStatusResult } from './mobile-git-status'
 import type { LoadStatusOptions } from './mobile-source-control-screen-state'
 import type {

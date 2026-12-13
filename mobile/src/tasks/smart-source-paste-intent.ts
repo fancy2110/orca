@@ -1,5 +1,5 @@
-import type { GitHubWorkItem } from '../../../src/shared/github/work-item-types'
-import type { GitLabWorkItem } from '../../../src/shared/gitlab-types'
+import type { GitHubWorkItem } from '../../../src/shared/github/work-items/work-item-types.ts'
+import type { GitLabWorkItem } from '../../../src/shared/gitlab/gitlab-types.ts'
 import {
   normalizeGitHubLinkQuery,
   parseGitHubIssueOrPRLink,
@@ -16,7 +16,7 @@ import {
   readGitHubWorkItemByNumber,
   gitlabWorkItemByPathRead
 } from './mobile-task-source-search-operations'
-import { githubRepoIdentityKey } from '../../../src/shared/github/repository-identity-key'
+import { githubRepoIdentityKey } from '../../../src/shared/github/repositories/repository-identity-key.ts'
 
 export type PasteRepoCandidate = {
   id: string

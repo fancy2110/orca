@@ -1,4 +1,4 @@
-import { parseExecutionHostId, type ExecutionHostId } from '../../../src/shared/execution-host'
+import { parseExecutionHostId, type ExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import {
   routeRpcClientCalls,
   scopeRpcClientToExecutionHost

@@ -23,8 +23,8 @@ import type {
   AgentActivityDisplayMode,
   ProjectOrderBy,
   WorktreeCardProperty
-} from '../../../src/shared/ui-chrome-types'
-import { getWorktreeCardModeUpdates } from '../../../src/shared/worktree/card-properties'
+} from '../../../src/shared/ui-chrome/ui-chrome-types.ts'
+import { getWorktreeCardModeUpdates } from '../../../src/shared/worktree/row-display/card-properties.ts'
 import type { HostScreenState } from './use-host-screen-state'
 import { applyCollapse, withPendingViewChanges } from './host-view-pending-changes'
 import {

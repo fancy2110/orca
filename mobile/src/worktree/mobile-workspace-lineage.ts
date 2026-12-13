@@ -2,21 +2,21 @@ import {
   buildWorktreeOccurrencePlan,
   getExpandedWorktreeOccurrences,
   type WorktreeOccurrencePlan
-} from '../../../src/shared/worktree-occurrence-plan'
+} from '../../../src/shared/sidebar-list/lineage/worktree-occurrence-plan.ts'
 import type { WorkspaceListItem, Worktree } from './workspace-list-types'
 import {
   LOCAL_EXECUTION_HOST_ID,
   parseExecutionHostId,
   type ExecutionHostId
-} from '../../../src/shared/execution-host'
-import { resolveLineageParentsByPolicy } from '../../../src/shared/worktree/workspace-lineage-graph'
+} from '../../../src/shared/execution-host/execution-host.ts'
+import { resolveLineageParentsByPolicy } from '../../../src/shared/worktree/lineage/workspace-lineage-graph.ts'
 import type { WorkspaceLineageEdge } from '../../../src/shared/worktree/lineage-types'
 import type { MobileRelayHost } from '../../../src/shared/remote-runtime/relay/mobile-relay-hosts-contract'
 import {
   buildCrossStoreLineageViewOfRows,
   OWN_LINEAGE_STORE_KEY,
   type CrossStoreLineageView
-} from '../../../src/shared/worktree/cross-store-lineage-resolution'
+} from '../../../src/shared/worktree/lineage/cross-store-lineage-resolution.ts'
 import {
   NO_WORKTREE_HOST_CONTEXT,
   type WorktreeHostContextOf

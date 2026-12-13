@@ -1,10 +1,10 @@
-import type { Repo } from '../../../src/shared/repo-types'
-import { getRepoExecutionHostId, type ExecutionHostId } from '../../../src/shared/execution-host'
+import type { Repo } from '../../../src/shared/repository/repo-types.ts'
+import { getRepoExecutionHostId, type ExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import {
   getProjectIdentityKey,
   getProjectProviderIdentity
-} from '../../../src/shared/project-host-setup-projection'
-import { getHostContextLabel } from '../../../src/shared/worktree/host-context-labels'
+} from '../../../src/shared/project/host-setup/project-host-setup-projection.ts'
+import { getHostContextLabel } from '../../../src/shared/worktree/row-display/host-context-labels.ts'
 
 type WorkspaceRepo = Pick<Repo, 'id' | 'displayName' | 'path'> &
   Partial<

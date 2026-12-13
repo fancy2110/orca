@@ -1,7 +1,7 @@
 import { settingsRead } from '../settings/mobile-settings-read-operations'
 import { useRef, useState, type Dispatch, type SetStateAction } from 'react'
-import type { PersistedTrustedOrcaHooks } from '../../../src/shared/orca-yaml-hook-types'
-import type { RetiredNameRegistry } from '../../../src/shared/worktree/retired-name-registry'
+import type { PersistedTrustedOrcaHooks } from '../../../src/shared/workspace-setup/orca-yaml-hook-types.ts'
+import type { RetiredNameRegistry } from '../../../src/shared/worktree/naming/retired-name-registry.ts'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import { folderCreateBusyMessage, uncertainCreateMessage } from './new-workspace-create-copy'
 import { triggerError, triggerSuccess } from '../platform/haptics'
@@ -32,7 +32,7 @@ import type {
   NewWorktreeFolderSubmit,
   SetupRunPolicy
 } from './new-worktree-modal-types'
-import { getRepoExecutionHostId, type ExecutionHostId } from '../../../src/shared/execution-host'
+import { getRepoExecutionHostId, type ExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import { isRpcDeliveryUnknown } from '../transport/rpc/rpc-delivery-ambiguity'
 import type { OrcaHookTrustPrompt } from './OrcaHookTrustDrawer'
 import type { NewWorktreeDrawerView } from './use-new-worktree-drawer-navigation'

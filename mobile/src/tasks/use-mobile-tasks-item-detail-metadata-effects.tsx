@@ -1,4 +1,4 @@
-import type { GitHubOwnerRepo } from '../../../src/shared/github/pull-request-types'
+import type { GitHubOwnerRepo } from '../../../src/shared/github/pull-requests/pull-request-types.ts'
 import type { SendRequestOptions } from '../transport/rpc/unvalidated-rpc-request-port'
 import {
   SHOW_MOBILE_DETAIL_METADATA_EDITORS,

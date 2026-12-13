@@ -7,7 +7,7 @@ import {
   pullRequestEventCommitUrl,
   pullRequestEventPullRequestUrl,
   pullRequestEventShortSha
-} from '../../../../../src/shared/native-chat/native-chat-pull-request-event'
+} from '../../../../../src/shared/native-chat/transcript/notices/native-chat-pull-request-event.ts'
 import { MarkdownLinkHandlerContext } from '../../../components/markdown-link-handler'
 import { INLINE_TEXT_SELECTION } from '../../../components/inline-text-selection'
 import { colors, radii, spacing, typography } from '../../../theme/mobile-theme'

@@ -9,10 +9,10 @@ import type {
   FolderHostCatalog,
   FolderHostRepo
 } from '../../../src/shared/folder-workspaces/folder-workspace-execution-host'
-import { parseWslUncPath } from '../../../src/shared/wsl-paths'
-import { normalizeExecutionHostId } from '../../../src/shared/execution-host'
+import { parseWslUncPath } from '../../../src/shared/file-access/wsl-paths.ts'
+import { normalizeExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import { getFolderWorkspaceWorktreeHostId } from '../../../src/shared/folder-workspaces/folder-workspace-worktree'
-import { parseWorkspaceKey } from '../../../src/shared/workspace-scope'
+import { parseWorkspaceKey } from '../../../src/shared/workspace/identity/workspace-scope.ts'
 import type { Worktree } from '../worktree/workspace-list-types'
 import { translate } from '../i18n/mobile-i18n'
 import {

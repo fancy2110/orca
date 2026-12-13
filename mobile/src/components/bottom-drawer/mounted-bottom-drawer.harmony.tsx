@@ -1,15 +1,15 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { View, Pressable, ScrollView, Keyboard, Animated, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { spacing } from '../theme/mobile-theme'
+import { spacing } from '../../theme/mobile-theme'
 import { resolveBottomDrawerFillHeight } from './bottom-drawer-fill-height'
 import { resolveBottomDrawerKeyboardInset } from './bottom-drawer-keyboard-inset'
 import { BOTTOM_DRAWER_HIDE_DURATION_MS } from './bottom-drawer-constants'
 import { bottomDrawerStyles as styles } from './bottom-drawer-styles'
-import { useResponsiveLayout } from '../layout/responsive-layout'
-import { useBackClaim } from '../navigation/use-back-claim'
-import { currentSoftKeyboardHeight, subscribeSoftKeyboard } from '../platform/keyboard-occlusion'
-import { hostOs } from '../platform/host-os'
+import { useResponsiveLayout } from '../../layout/responsive-layout'
+import { useBackClaim } from '../../navigation/use-back-claim'
+import { currentSoftKeyboardHeight, subscribeSoftKeyboard } from '../../platform/keyboard-occlusion'
+import { hostOs } from '../../platform/host-os'
 
 // Reanimated/Modal have no Harmony native module yet; this is the JS-driven
 // in-tree interim. Same props and lifecycle as mounted-bottom-drawer.tsx.

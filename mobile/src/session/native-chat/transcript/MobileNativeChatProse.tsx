@@ -10,7 +10,7 @@ import {
   type NativeChatImageRefBlock
 } from '../../../../../src/shared/native-chat/native-chat-types'
 import { isAgentSessionHostStatusPresentation } from '../../../../../src/shared/agent-session/view/agent-session-host-status-rows'
-import { withoutPendingNativeChatVisualDirectiveTail } from '../../../../../src/shared/native-chat/native-chat-visual-directive'
+import { withoutPendingNativeChatVisualDirectiveTail } from '../../../../../src/shared/native-chat/visuals/native-chat-visual-directive.ts'
 import { MobileNativeChatRowOverlaysContext } from './mobile-native-chat-row-overlays'
 import { MobileNativeChatMarkdownRowKeyContext } from './mobile-native-chat-disclosure-store'
 import {

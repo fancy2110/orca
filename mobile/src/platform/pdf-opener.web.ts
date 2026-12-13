@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { parseExecutionHostId } from '../../../src/shared/execution-host'
+import { parseExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import { NativeVerbError, useNativeVerbs } from '../mobile-web-shell/bridge/use-native-verbs'
 import { useWorkspaceExecutionHost } from '../navigation/workspace-execution-host'
 import { PdfOpenRefusedError, type PdfOpener } from './pdf-opener-contract'

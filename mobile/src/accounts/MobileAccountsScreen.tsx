@@ -25,7 +25,7 @@ import {
   hasActiveProviderUsage
 } from './usage/usage-selectors'
 import { MobileAgentIcon } from '../components/MobileAgentIcon'
-import { getProviderDisplayName } from '../../../src/shared/usage-provider-windows'
+import { getProviderDisplayName } from '../../../src/shared/agent-usage/display/usage-provider-windows.ts'
 import { ProviderUsageWindows } from './ProviderUsageWindows'
 import {
   getActiveCodexAccountIdForRateLimitTarget,

@@ -1,5 +1,5 @@
 import * as z from 'zod'
-import { salvagedOptional, salvagingArray } from '../../../../src/shared/zod-salvage'
+import { salvagedOptional, salvagingArray } from '../../../../src/shared/validation/zod-salvage.ts'
 import type { MobileGitBranchCompareResult } from '../mobile-branch-compare'
 import type { MobileGitBranchCompareSummary } from '../git-compare-reply-schema'
 

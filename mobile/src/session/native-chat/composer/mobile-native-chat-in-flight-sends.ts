@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { createUuidV4 } from '../../../../../src/shared/uuid-v4'
+import { createNonSecureContextUuid as createUuidV4 } from '../../../../../src/shared/identifiers/non-secure-context-uuid'
 import {
   readMobileNativeChatDraftInputs,
   updateMobileNativeChatDraftInputs

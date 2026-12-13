@@ -2,7 +2,7 @@ import {
   isWindowsAbsolutePathLike,
   relativePathInsideRoot,
   resolveRuntimePath
-} from '../../../src/shared/cross-platform-path'
+} from '../../../src/shared/file-access/cross-platform-path.ts'
 import { routeMarkdownHref } from '../components/markdown-href-routing'
 import type { MobileFilePreviewRpcSender } from './mobile-file-preview-operations'
 import { loadMobileFilePreview } from './mobile-file-preview-request'

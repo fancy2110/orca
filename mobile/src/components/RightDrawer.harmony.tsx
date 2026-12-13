@@ -19,7 +19,7 @@ import { useBackClaim } from '../navigation/use-back-claim'
 import { spacing } from '../theme/mobile-theme'
 // Why: mount-before-commit logic is anchor-agnostic, so the X-axis drawer reuses
 // the exact same gate as BottomDrawer rather than duplicating it.
-import { resolveBottomDrawerMounted } from './bottom-drawer-mount-state'
+import { resolveBottomDrawerMounted } from './bottom-drawer/bottom-drawer-mount-state'
 import { resolveRightDrawerPanelWidth } from './right-drawer-panel-width'
 import { rightDrawerStyles as styles } from './right-drawer-styles'
 import { useResponsiveLayout } from '../layout/responsive-layout'

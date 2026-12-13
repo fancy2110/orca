@@ -1,4 +1,4 @@
-import { getSecureRandomBytes } from './secure-random'
+import { getSecureRandomBytes } from '../secure-random'
 import type {
   DeviceCredentialInstalled,
   MobileRelayEndpoint,

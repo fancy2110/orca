@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 
-import type { ExecutionHostId } from '../../../src/shared/execution-host'
+import type { ExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import { useReachableServerClients } from '../worktree/use-reachable-server-clients'
 import { withServerHosts } from '../worktree/server-workspaces'
 import { NewWorktreeModal } from './NewWorktreeModal'

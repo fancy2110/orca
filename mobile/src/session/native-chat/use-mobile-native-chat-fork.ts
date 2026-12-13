@@ -11,28 +11,28 @@ import {
   AGENT_SESSION_AGENTS_METHOD,
   decodeAgentSessionAgentsResult,
   type AgentSessionRegisteredAgent
-} from '../../../../src/shared/agent-session/agent-session-registered-agents'
-import type { AgentSessionOptionsResult } from '../../../../src/shared/agent-session/options/agent-session-options-result'
+} from '../../../../src/shared/agent-session/agent-discovery/agent-session-registered-agents.ts'
+import type { AgentSessionOptionsResult } from '../../../../src/shared/agent-session/options/protocol/agent-session-options-result.ts'
 import {
   AGENT_SESSION_CREATE_FORK_RUNTIME_CAPABILITY,
   AGENT_SESSION_CREATE_FORK_ORIGINAL_RUNTIME_CAPABILITY
-} from '../../../../src/shared/agent-session/agent-session-create-capabilities'
-import { latestAgentSessionContextClearSequence } from '../../../../src/shared/agent-session/agent-session-context-clear'
+} from '../../../../src/shared/agent-session/lifecycle/operations/agent-session-create-capabilities.ts'
+import { latestAgentSessionContextClearSequence } from '../../../../src/shared/agent-session/conversation-context/agent-session-context-clear.ts'
 import { isTuiAgent } from '../../../../src/shared/agent-launch/catalog/tui-agent-config'
 import type { TuiAgent } from '../../../../src/shared/agent-launch/catalog/tui-agent'
-import type { StructuredAgentSessionForkSource } from '../../../../src/shared/agent-session/structured-agent-session-create'
-import type { StructuredAgentSessionHostCapabilityState } from '../../../../src/shared/agent-session/structured-agent-session-host-capability'
+import type { StructuredAgentSessionForkSource } from '../../../../src/shared/agent-session/lifecycle/operations/structured-agent-session-create.ts'
+import type { StructuredAgentSessionHostCapabilityState } from '../../../../src/shared/agent-session/capabilities/structured-agent-session-host-capability.ts'
 import {
   nativeChatForkInventory,
   nativeChatForkSupport,
   nativeChatRowOffersFork
-} from '../../../../src/shared/native-chat/native-chat-fork-offer'
+} from '../../../../src/shared/native-chat/transcript/turns/native-chat-fork-offer.ts'
 import type { NativeChatMessage } from '../../../../src/shared/native-chat/native-chat-types'
 import { isRootAgentJournalItem } from '../../../../src/shared/agent-session/journal/agent-session-journal-producer'
 import {
   nativeChatTurnMembership,
   type NativeChatTurnJournal
-} from '../../../../src/shared/native-chat/transcript/native-chat-turn-membership'
+} from '../../../../src/shared/native-chat/transcript/turns/native-chat-turn-membership.ts'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 
 /** The fork a response offers: none, an empty held slot, drawn disabled, or pressable. */

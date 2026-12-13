@@ -2,22 +2,22 @@ import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   AGENT_OWNED_THREAD_GOAL_CLEAR_COMMAND,
   agentSessionThreadGoalReport
-} from '../../../../../src/shared/agent-session/agent-session-thread-goal-report'
+} from '../../../../../src/shared/agent-session/thread-goals/agent-session-thread-goal-report.ts'
 import type {
   AgentSessionThreadGoalChange,
   AgentSessionThreadGoalResult
-} from '../../../../../src/shared/agent-session/agent-session-thread-goal-wire'
+} from '../../../../../src/shared/agent-session/thread-goals/agent-session-thread-goal-wire.ts'
 import { agentSessionWriteNoticeParts } from '../../../../../src/shared/agent-session/failures/agent-session-refusal-notice'
 import type { AgentJournalThreadGoal } from '../../../../../src/shared/agent-session/journal/agent-session-journal-types'
-import type { AgentSessionOptionsResult } from '../../../../../src/shared/agent-session/options/agent-session-options-result'
-import type { StructuredAgentSessionState } from '../../../../../src/shared/agent-session/structured-agent-session-reducer'
+import type { AgentSessionOptionsResult } from '../../../../../src/shared/agent-session/options/protocol/agent-session-options-result.ts'
+import type { StructuredAgentSessionState } from '../../../../../src/shared/agent-session/view/live-read/structured-agent-session-reducer.ts'
 import type { StructuredAgentSessionComposerOptions } from '../../../../../src/shared/agent-session/view/structured-agent-session-composer'
 import { mobileAgentSessionWriteNoticeText } from '../agent-session/agent-session-write-notice-copy'
 import type { MobileStructuredAgentSessionArgs } from '../agent-session/mobile-structured-agent-session-contract'
 import { mobileStructuredHostClockOffsetMs } from '../agent-session/mobile-structured-host-clock-offset'
 import type { MobileNativeChatSendOutcome } from '../composer/mobile-native-chat-send'
 import type { MobileStructuredAgentMutate } from '../agent-session/use-mobile-structured-agent-mutation'
-import { AGENT_SESSION_PHONE_THREAD_GOAL_RUNTIME_CAPABILITY } from '../../../../../src/shared/agent-session/agent-session-runtime-capabilities'
+import { AGENT_SESSION_PHONE_THREAD_GOAL_RUNTIME_CAPABILITY } from '../../../../../src/shared/agent-session/capabilities/agent-session-runtime-capabilities.ts'
 import { useRouteRelaysCapability } from '../../../worktree/workspace-server-context'
 
 export type MobileStructuredThreadGoal = {

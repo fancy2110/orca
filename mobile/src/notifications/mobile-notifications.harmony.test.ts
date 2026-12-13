@@ -4,7 +4,7 @@ import { dismissHostPushNotification, resolveHostPushFingerprint } from './push-
 import { requestNotificationCatchup } from './push-dismissal-reconciliation'
 import { canPresentForegroundPush } from './push-receive'
 import { loadNotificationDeliveryPreferences } from './notification-delivery-preferences'
-import type { RpcClient } from '../transport/rpc-client'
+import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 
 vi.mock('./push-socket-dismissal', () => ({
   dismissHostPushNotification: vi.fn(async () => {}),

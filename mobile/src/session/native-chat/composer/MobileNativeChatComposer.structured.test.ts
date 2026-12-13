@@ -15,7 +15,7 @@ import '../../structured-agent-send-result.test-fixture'
 import { findByHostType } from '../../../test-support/react-test-renderer-host-nodes'
 
 import '../agent-session/mobile-structured-agent-session-host-support'
-import '../../../../../src/shared/agent-session/agent-session-runtime-capabilities'
+import '../../../../../src/shared/agent-session/capabilities/agent-session-runtime-capabilities.ts'
 import '../input/use-mobile-structured-agent-options'
 import '../input/use-mobile-structured-agent-options.test-fixture'
 

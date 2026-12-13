@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { getRepoExecutionHostId } from '../../../src/shared/execution-host'
+import { getRepoExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import { useHostQuery } from '../query/host-query'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import { buildRepoHostIdByRepoId } from '../worktree/worktree-host-context-labels'

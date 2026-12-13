@@ -3,7 +3,7 @@ import { dismissHostPushNotification, resolveHostPushFingerprint } from './push-
 import { canPresentForegroundPush } from './push-receive'
 import { loadNotificationDeliveryPreferences } from './notification-delivery-preferences'
 import type { DismissNotificationEvent } from './desktop-notification-events'
-import type { RpcClient } from '../transport/rpc-client'
+import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import * as Notifications from 'expo-notifications'
 import type { OrcaPushPayload } from './push-payload'
 

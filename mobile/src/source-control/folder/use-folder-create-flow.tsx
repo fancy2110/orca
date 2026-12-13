@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import type { Repo } from '../../../../src/shared/repo-types'
-import { getRepoExecutionHostId } from '../../../../src/shared/execution-host'
+import type { Repo } from '../../../../src/shared/repository/repo-types.ts'
+import { getRepoExecutionHostId } from '../../../../src/shared/execution-host/execution-host.ts'
 import { ConfirmModal } from '../../components/ConfirmModal'
 import { NewWorktreeModalController } from '../../components/NewWorktreeModalController'
 import type { MobileWorkspaceRepo } from '../../components/new-worktree-modal-types'

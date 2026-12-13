@@ -1,9 +1,9 @@
-import { resolveRepoBadgeColor } from '../../../src/shared/repo-badge-color'
-import { getRepoExecutionHostId, parseExecutionHostId } from '../../../src/shared/execution-host'
+import { resolveRepoBadgeColor } from '../../../src/shared/repository/appearance/repo-badge-color.ts'
+import { getRepoExecutionHostId, parseExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import {
   getHostContextLabel,
   type HostContextLabelSources
-} from '../../../src/shared/worktree/host-context-labels'
+} from '../../../src/shared/worktree/row-display/host-context-labels.ts'
 import { colors } from './mobile-tasks-dependencies'
 import { taskTime } from './mobile-tasks-item-mapping'
 import type { TaskItem } from './mobile-tasks-project-workspace-types'

@@ -1,12 +1,12 @@
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import type { SendRequestOptions } from '../transport/rpc/unvalidated-rpc-request-port'
-import type { GitHubOwnerRepo } from '../../../src/shared/github/pull-request-types'
-import { hasReachedAppVersion } from '../../../src/shared/app-version'
+import type { GitHubOwnerRepo } from '../../../src/shared/github/pull-requests/pull-request-types.ts'
+import { hasReachedAppVersion } from '../../../src/shared/app-lifecycle/identity/app-version.ts'
 import {
   GITHUB_EXACT_OPERATION_UNSUPPORTED,
   matchesGitHubWorkItemTarget,
   type GitHubWorkItemTarget
-} from '../../../src/shared/github/work-item-target'
+} from '../../../src/shared/github/work-items/work-item-target.ts'
 import {
   captureGitHubInvocation,
   GITHUB_DESKTOP_UPDATE_REQUIRED,

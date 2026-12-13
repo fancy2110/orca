@@ -9,12 +9,12 @@ import {
   updateMobileNativeChatDraftInputs,
   useMobileNativeChatDraftInputs
 } from '../composer/mobile-native-chat-draft-inputs'
-import { prepareQueuedMessageEditText } from '../../../../../src/shared/queued-message-edit-command'
-import type { AgentMessageSource } from '../../../../../src/shared/agent-session/agent-session-message-source'
+import { prepareQueuedMessageEditText } from '../../../../../src/shared/native-chat/input/queued-messages/queued-message-edit-command.ts'
+import type { AgentMessageSource } from '../../../../../src/shared/agent-session/journal/agent-session-message-source.ts'
 import { MobileAgentMessageSenders } from '../transcript/MobileAgentMessageSenders'
 import { queuedMessageStyles as styles } from './mobile-native-chat-queued-message-styles'
 import { useMobileColorScheme } from '../../../theme/use-mobile-color-scheme'
-import { createNonSecureContextUuid as createUuidV4 } from '../../../../../src/shared/non-secure-context-uuid'
+import { createNonSecureContextUuid as createUuidV4 } from '../../../../../src/shared/identifiers/non-secure-context-uuid.ts'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 
 export function MobileQueuedMessageComposer({

@@ -1,4 +1,4 @@
-import { getSecureRandomBytes } from './secure-random'
+import { getSecureRandomBytes } from '../transport/secure-random'
 import { sha256 } from '@noble/hashes/sha256'
 import { z } from 'zod'
 import type {

@@ -8,7 +8,7 @@ import {
   type SetStateAction
 } from 'react'
 import type { NativeChatMessage } from '../../../../../src/shared/native-chat/native-chat-types'
-import { appendReturnedDraftText } from '../../../../../src/shared/returned-draft-text'
+import { appendReturnedDraftText } from '../../../../../src/shared/native-chat/input/drafts/returned-draft-text.ts'
 import {
   findLandedImagePreviewEchoes,
   mergeSentImagePreviews,
@@ -17,7 +17,7 @@ import {
 import {
   normalizeImageTranscriptMessages,
   normalizeNativeChatUserText as normalizeReconcileText
-} from '../../../../../src/shared/native-chat/transcript/native-chat-image-transcript-markers'
+} from '../../../../../src/shared/native-chat/transcript/images/native-chat-image-transcript-markers.ts'
 import { useMobileNativeChatUnconfirmedSends } from './use-mobile-native-chat-unconfirmed-sends'
 import {
   appendMobileNativeChatPending,

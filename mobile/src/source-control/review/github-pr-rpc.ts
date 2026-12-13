@@ -1,16 +1,16 @@
 import { GITHUB_CONNECTION_CHANGED, githubOperationResponse } from './github-target-invocation'
 import { captureMobilePRCheckContract } from './pr-check-observation-contract'
-import { acceptPRCheckObservation } from '../../../../src/shared/github/complete-pr-check-owner'
+import { acceptPRCheckObservation } from '../../../../src/shared/github/checks/complete-pr-check-owner.ts'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { withGitHubTargetOperation } from '../../tasks/github-work-item-operation'
-import { requireGitHubWorkItemTargetDetails } from '../../../../src/shared/github/work-item-target'
-import type { PRCheckDetail, PRCheckRunDetails } from '../../../../src/shared/github/check-types'
+import { requireGitHubWorkItemTargetDetails } from '../../../../src/shared/github/work-items/work-item-target.ts'
+import type { PRCheckDetail, PRCheckRunDetails } from '../../../../src/shared/github/checks/check-types.ts'
 import type {
   GitHubAssignableUser,
   GitHubOwnerRepo,
   PRInfo
-} from '../../../../src/shared/github/pull-request-types'
-import type { GitHubWorkItemDetails } from '../../../../src/shared/github/work-item-types'
+} from '../../../../src/shared/github/pull-requests/pull-request-types.ts'
+import type { GitHubWorkItemDetails } from '../../../../src/shared/github/work-items/work-item-types.ts'
 import type { HostedReviewInfo } from '../../../../src/shared/source-control/hosted-review/hosted-review-contracts'
 import { refusedRpcMessageOrFallback } from '../../transport/rpc/rpc-refusal-message'
 import type { RpcResponse } from '../../transport/rpc/rpc-wire-types'

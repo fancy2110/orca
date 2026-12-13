@@ -3,11 +3,11 @@
 import {
   getAgentAnsweredNativeChatCommands,
   getNativeChatAgentProfile
-} from '../../../../../src/shared/native-chat/native-chat-agent-profiles'
+} from '../../../../../src/shared/native-chat/input/commands/native-chat-agent-profiles.ts'
 import {
   classifyNativeChatSend,
   type NativeChatSendClassification
-} from '../../../../../src/shared/native-chat/input/native-chat-slash-commands'
+} from '../../../../../src/shared/native-chat/input/commands/native-chat-slash-commands.ts'
 
 // Terminal mobile chat lacks desktop-owned command answers and reply rows.
 

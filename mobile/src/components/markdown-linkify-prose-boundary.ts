@@ -1,5 +1,5 @@
 import type MarkdownIt from 'markdown-it'
-import { findProseUrlEnd, splitAtProseUrlTerminators } from '../../../src/shared/prose-url-boundary'
+import { findProseUrlEnd, splitAtProseUrlTerminators } from '../../../src/shared/text/prose-url-boundary.ts'
 
 type Linkify = MarkdownIt['linkify']
 

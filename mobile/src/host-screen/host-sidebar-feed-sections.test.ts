@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import {
   buildSidebarFeedRows,
   type SidebarFeedView
-} from '../../../src/shared/sidebar-list/sidebar-feed-rows'
+} from '../../../src/shared/sidebar-list/feed/sidebar-feed-rows.ts'
 
-import { buildSidebarFeedCatalog } from '../../../src/shared/sidebar-list/sidebar-feed-catalog'
+import { buildSidebarFeedCatalog } from '../../../src/shared/sidebar-list/catalog/sidebar-feed-catalog.ts'
 import { buildHostFeedView } from './host-sidebar-feed-inputs'
 import { buildHostFeedSections, buildPreFeedSections } from './host-sidebar-feed-sections'
 import {
@@ -17,7 +17,7 @@ import {
   phoneView
 } from './host-sidebar-feed.test-fixture'
 import type { MobileViewState } from '../worktree/workspace-view-settings'
-import type { ProjectGroup } from '../../../src/shared/project-group-types'
+import type { ProjectGroup } from '../../../src/shared/project/groups/project-group-types.ts'
 import { readServedProjectSections } from '../worktree/project-sections-operations'
 import type { LastVisitedWorktreeOnHost } from '../worktree/host-list-highlight'
 import type { WorktreeHostContextView } from '../worktree/workspace-list-types'

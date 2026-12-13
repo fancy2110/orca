@@ -6,9 +6,9 @@ import {
   openMobileStructuredSession,
   mobileStructuredSessionHref
 } from './native-chat/agent-session/open-mobile-structured-session'
-import type { StructuredSessionOpenSource } from '../../../src/shared/open-structured-agent-session'
+import type { StructuredSessionOpenSource } from '../../../src/shared/agent-session/view/open-structured-agent-session.ts'
 import { mobileStructuredSessionOpenMessage } from './native-chat/agent-session/mobile-structured-session-open-message'
-import { isStructuredAgentId } from '../../../src/shared/agent-session/lifecycle/agent-session-provider-handle-encoding'
+import { isStructuredAgentId } from '../../../src/shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding.ts'
 import type { MobileSessionTab } from './tabs/mobile-session-tabs'
 import type { useMobileSessionTabSwitching } from './tabs/use-mobile-session-tab-switching'
 import type { MobileSessionKeyboardStateModel } from '../terminal/session/use-mobile-session-keyboard-state'

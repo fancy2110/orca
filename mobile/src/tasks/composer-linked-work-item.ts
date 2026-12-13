@@ -1,7 +1,7 @@
-import type { GitHubWorkItem } from '../../../src/shared/github/work-item-types'
-import type { GitLabWorkItem } from '../../../src/shared/gitlab-types'
+import type { GitHubWorkItem } from '../../../src/shared/github/work-items/work-item-types.ts'
+import type { GitLabWorkItem } from '../../../src/shared/gitlab/gitlab-types.ts'
 import type { LinearIssue } from '../../../src/shared/linear/issue-types'
-import { getLinearIssueWorkspaceName } from '../../../src/shared/workspace-name'
+import { getLinearIssueWorkspaceName } from '../../../src/shared/workspace/naming/workspace-name.ts'
 import type { JiraIssue } from '../../../src/shared/jira/jira-types'
 import {
   buildGitHubWorkspaceSource,
@@ -14,7 +14,7 @@ import {
 } from '../../../src/shared/new-workspace/workspace-source'
 
 type JiraIssueSource = Pick<JiraIssue, 'key' | 'title' | 'url'>
-import { resolveComposerBranchPick as resolveSharedComposerBranchPick } from '../../../src/shared/composer-branch-selection'
+import { resolveComposerBranchPick as resolveSharedComposerBranchPick } from '../../../src/shared/new-workspace/composer-branch-selection.ts'
 import type {
   MobileComposerCreateSelection,
   MobileLinkedWorkItem,

@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import {
   AGENT_SESSION_CREATE_FORK_RUNTIME_CAPABILITY,
   AGENT_SESSION_CREATE_FORK_ORIGINAL_RUNTIME_CAPABILITY
-} from '../../../../src/shared/agent-session/agent-session-create-capabilities'
+} from '../../../../src/shared/agent-session/lifecycle/operations/agent-session-create-capabilities.ts'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import type { AgentJournalRenderItem } from '../../../../src/shared/agent-session/journal/agent-session-journal-types'
 import type { NativeChatMessage } from '../../../../src/shared/native-chat/native-chat-types'

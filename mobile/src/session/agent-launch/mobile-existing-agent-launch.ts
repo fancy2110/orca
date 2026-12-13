@@ -9,10 +9,10 @@ import type {
   AgentLaunchPrompt,
   AgentLaunchResult
 } from '../../../../src/shared/agent-launch/contracts/agent-launch-intent'
-import { isStructuredAgentId } from '../../../../src/shared/agent-session/lifecycle/agent-session-provider-handle-encoding'
+import { isStructuredAgentId } from '../../../../src/shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding.ts'
 import { AGENT_LAUNCH_TAB_CLOSED_CODE } from '../../../../src/shared/agent-launch/contracts/agent-launch-tab-closed'
 import { makePaneKey } from '../../../../src/shared/workspace-layout/stable-pane-id'
-import { createStructuredAgentSessionId } from '../../../../src/shared/agent-session/structured-agent-session-create'
+import { createStructuredAgentSessionId } from '../../../../src/shared/agent-session/lifecycle/operations/structured-agent-session-create.ts'
 import type { TuiAgent } from '../../../../src/shared/agent-launch/catalog/tui-agent'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { agentLaunchReplayRun } from '../../tasks/mobile-workspace-create-operations'

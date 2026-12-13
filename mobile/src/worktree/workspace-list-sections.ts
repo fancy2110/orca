@@ -1,17 +1,17 @@
-import { orderMainWorktreeFirst } from '../../../src/shared/sidebar-list/section-order'
+import { orderMainWorktreeFirst } from '../../../src/shared/sidebar-list/sections/section-order.ts'
 import { withFolderWorkspacesLast } from './folder-workspace-lane-order'
-import { prGroupOfPsLinkedPR } from '../../../src/shared/sidebar-list/workspace-review-facts'
+import { prGroupOfPsLinkedPR } from '../../../src/shared/sidebar-list/feed-facts/workspace-review-facts.ts'
 import {
   buildWorktreeOccurrencePlan,
   type WorktreeOccurrenceSection
-} from '../../../src/shared/worktree-occurrence-plan'
+} from '../../../src/shared/sidebar-list/lineage/worktree-occurrence-plan.ts'
 import type { WorkspaceStatusDefinition } from '../../../src/shared/worktree/types'
 import {
   DEFAULT_WORKSPACE_STATUSES,
   getWorkspaceStatus,
   getWorkspaceStatusGroupKey,
   withDefaultWorkspaceStatuses
-} from '../../../src/shared/workspace-statuses'
+} from '../../../src/shared/workspace/status/workspace-statuses.ts'
 import {
   getMobileOccurrenceRows,
   getMobileWorkspaceLineageChildren
@@ -29,15 +29,15 @@ import { hostSortsByStamps, sortWorktrees } from './workspace-list-ordering'
 import { getWorktreeRowIdentity } from './worktree-host-row-identity'
 import { NO_WORKTREE_HOST_CONTEXT, resolveWorktreeHostId } from './worktree-host-context-labels'
 import type { WorktreeHostContextOf } from './worktree-host-context-labels'
-import type { ExecutionHostId } from '../../../src/shared/execution-host'
+import type { ExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import {
   buildProjectGroupingIndex,
   buildProjectSections,
   getProjectGroupingForRepo,
   type ProjectSectionModel
-} from '../../../src/shared/project-section-grouping'
-import { withRepoSectionDisplayLabels } from '../../../src/shared/project-section-order'
-import type { ProjectOrderBy } from '../../../src/shared/ui-chrome-types'
+} from '../../../src/shared/sidebar-list/sections/project-section-grouping.ts'
+import { withRepoSectionDisplayLabels } from '../../../src/shared/sidebar-list/sections/project-section-order.ts'
+import type { ProjectOrderBy } from '../../../src/shared/ui-chrome/ui-chrome-types.ts'
 import {
   filterWorkspaceRows,
   type WorkspaceRowFactReader

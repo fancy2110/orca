@@ -6,8 +6,8 @@ import type {
   RuntimeMobileSessionMarkdownTab,
   RuntimeMobileSessionTerminalClientTab,
   RuntimeMobileSessionTerminalTab
-} from '../../../../src/shared/runtime-mobile-session-tab-contracts'
-import type { RuntimeMobileSessionTabsResult } from '../../../../src/shared/runtime-session-contracts'
+} from '../../../../src/shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts.ts'
+import type { RuntimeMobileSessionTabsResult } from '../../../../src/shared/remote-runtime/session-graph/runtime-session-contracts.ts'
 import type { MirroredEvidenceReceipt } from '../../../../src/shared/agent-status/contracts/agent-status-observation'
 import type { MobileNativeChatIdentity } from '../native-chat/mobile-native-chat-eligibility'
 

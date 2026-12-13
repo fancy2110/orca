@@ -3,12 +3,12 @@ import { useMemo, useRef } from 'react'
 import {
   linkGitHubReferences,
   type GitHubRepoReference
-} from '../../../src/shared/github/github-reference-links'
+} from '../../../src/shared/github/markdown/github-reference-links.ts'
 import {
   linkNativeChatFilePaths,
   type FileLinkExists
-} from '../../../src/shared/native-chat/native-chat-file-link-tree'
-import type { NativeChatVisualDirective } from '../../../src/shared/native-chat/native-chat-visual-directive'
+} from '../../../src/shared/native-chat/file-access/native-chat-file-link-tree.ts'
+import type { NativeChatVisualDirective } from '../../../src/shared/native-chat/visuals/native-chat-visual-directive.ts'
 import {
   parseGrowingMobileMarkdownTree,
   type MobileMarkdownTreeCache

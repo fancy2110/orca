@@ -1,11 +1,11 @@
 import { NO_WORKSPACE_ROW_FILTERS } from '../../../src/shared/workspace-view/workspace-row-filters'
 import { describe, expect, it } from 'vitest'
-import { getRepoExecutionHostId } from '../../../src/shared/execution-host'
+import { getRepoExecutionHostId } from '../../../src/shared/execution-host/execution-host.ts'
 import {
   PROJECT_SECTION_PARITY_HEADERS,
   PROJECT_SECTION_PARITY_ROWS,
   PROJECT_SECTION_PARITY_SERVED
-} from '../../../src/shared/project-section-parity.test-fixture'
+} from './project-section-parity.test-fixture'
 import { buildProjectSectionCatalog } from './project-section-catalog'
 import {
   projectSectionsRead,

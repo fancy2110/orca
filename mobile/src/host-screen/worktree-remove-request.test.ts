@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { worktreeRemovalReplyTimeoutMs } from '../../../src/shared/worktree/archive-hook-removal-gate'
-import { RECIPE_REMOVAL_REPLY_TIMEOUT_MS } from '../../../src/shared/recipe-host-removal'
+import { worktreeRemovalReplyTimeoutMs } from '../../../src/shared/worktree/removal/archive-hook-removal-gate.ts'
+import { RECIPE_REMOVAL_REPLY_TIMEOUT_MS } from '../../../src/shared/remote-runtime/ephemeral-vm-recipes/recipe-host-removal.ts'
 import { buildWorktreeRemoveRequest } from './worktree-remove-request'
 
 describe('phone worktree delete request', () => {

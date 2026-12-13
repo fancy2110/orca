@@ -1,4 +1,4 @@
-import type { DiffComment, DiffReviewScope } from '../../../../src/shared/diff-comment-types'
+import type { DiffComment, DiffReviewScope } from '../../../../src/shared/file-review/diff-comment-types.ts'
 import {
   mobileDiffReviewCommentMatchesItem,
   type MobileDiffReviewQueueItem

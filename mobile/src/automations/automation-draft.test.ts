@@ -5,7 +5,7 @@ import {
 } from './automation-target-inventory'
 import { describe, expect, it } from 'vitest'
 
-import { AutomationUpdate } from '../../../src/shared/rpc-contract/automation-params'
+import { AutomationUpdate } from '../../../src/shared/rpc-contract/automations/automation-params.ts'
 import { automationListSchema, runsPageSchema } from './automation-reply-schema'
 import { mobileTuiAgentLabel } from '../tasks/mobile-tui-agents'
 import {
