@@ -57,8 +57,8 @@ describe('expo-keep-awake harmony shim', () => {
     await expect(isAvailableAsync()).resolves.toBe(true)
   })
 
-  it('rejects addListener because Harmony has no expo event surface', () => {
-    expect(async () => {
+  it('rejects addListener because Harmony has no expo event surface', async () => {
+    await expect(async () => {
       const mod = await import('../../../.expo-harmony/shims/expo-keep-awake')
       mod.addListener()
     }).rejects.toThrow(/available/i)
