@@ -15,3 +15,6 @@ dist/
 *.mobileprovision
 *.orig.*
 web-build/
+
+# Generated HarmonyOS native project (expo-harmony init/sync-template); the tracked shims live under .expo-harmony/.
+/harmony/
