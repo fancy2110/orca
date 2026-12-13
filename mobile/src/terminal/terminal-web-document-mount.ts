@@ -10,7 +10,7 @@ import {
   XTERM_ENGINE_CSS
 } from './terminal-webview-engine-css.generated'
 import terminalNerdFontUrl from '../../assets/fonts/SymbolsNerdFontMono-Regular.woff2'
-import { terminalNerdFontCss } from './terminal-font-face-css'
+import { terminalNerdFontCss } from './terminal-font-face-css.mjs'
 import { createTerminalDocument } from './document/create-terminal-document'
 import type { TerminalWebViewCommand } from './terminal-webview-messages'
 

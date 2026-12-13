@@ -4,10 +4,16 @@ import type { NativeChatSendFollowUp } from '../../../../src/shared/native-chat/
 import type { StructuredMobileSendAttachment } from './composer/use-mobile-structured-send-with-outcome'
 import type { MobileSessionView } from '../../storage/session-view-preferences'
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react'
-import type {
-  AskAnswerSelection,
-  NativeChatAnswerSource
-} from '../../../../src/shared/native-chat/input/questions/native-chat-ask-answer'
+import type { AskAnswerSelection } from '../../../../src/shared/native-chat/input/questions/native-chat-ask-answer'
+import type { NativeChatMessage } from '../../../../src/shared/native-chat/native-chat-types'
+import type { AgentJournalSubmission } from '../../../../src/shared/agent-session/journal/agent-session-journal-types'
+
+// Why local: 12-12 shared dropped messages from NativeChatAnswerSource; the
+// mobile's pending-evidence readout still needs the journal rows it was built on.
+export type NativeChatAnswerSource = {
+  messages: readonly NativeChatMessage[]
+  submissions: readonly AgentJournalSubmission[]
+}
 import type { AskPrompt } from '../../../../src/shared/native-chat/input/questions/native-chat-ask-types'
 import type { MobileChatPermission } from './input/mobile-native-chat-permission'
 import type { MobileChatQuestion } from './input/mobile-native-chat-question'

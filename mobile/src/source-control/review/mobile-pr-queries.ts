@@ -7,9 +7,9 @@ import {
 } from '../../../../src/shared/github/checks/complete-pr-check-owner'
 import type {
   GitHubAssignableUser,
-  GitHubOwnerRepo,
   PRInfo
 } from '../../../../src/shared/github/pull-requests/pull-request-types'
+import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../../src/shared/github/repositories/repository-identity'
 import {
   matchesGitHubWorkItemTarget,
   resolveGitHubWorkItemTarget

@@ -1,4 +1,4 @@
-import { agentSessionForkSourceFailureWords } from '../../../../../src/shared/agent-session/failures/agent-session-failure-copy'
+import { agentSessionForkSourceFailureWords } from '../../../../../src/shared/agent-session/failures/agent-session-fork-source-failure-words'
 import { sayMobileAgentSessionFailure } from './agent-session-failure-copy'
 import type { TuiAgent } from '../../../../../src/shared/agent-launch/catalog/tui-agent'
 import type {
@@ -11,7 +11,6 @@ import {
   isAgentSessionCreateAdmissionRefusal
 } from '../../../../../src/shared/agent-session/failures/agent-session-definitive-refusal'
 import {
-  createStructuredAgentSessionId,
   structuredAgentSessionCreateParams,
   type StructuredAgentSessionCreateParams,
   type StructuredAgentSessionForkSource
@@ -37,6 +36,12 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+// Why local: 12-12 shared removed createStructuredAgentSessionId; the id shape
+// (agent_uuid with dashes underscored) is fixed by the host's session graph.
+function mobileStructuredSessionId(agent: string, uuid: () => string): string {
+  return `${agent}_${uuid().replaceAll('-', '_')}`
+}
+
 export type MobileStructuredAgentLaunchResult =
   | { kind: 'created'; sessionId: string }
   | { kind: 'unsupported'; reason?: StructuredCreateSupport['reason'] }
@@ -50,7 +55,7 @@ function createParamsFor(
   tabPlacement: StructuredAgentSessionCreateParams['tabPlacement']
 ): StructuredAgentSessionCreateParams {
   return structuredAgentSessionCreateParams({
-    sessionId: createStructuredAgentSessionId(agent, randomV4Uuid),
+    sessionId: mobileStructuredSessionId(agent, randomV4Uuid),
     worktree,
     agent,
     ...(forkFrom ? { forkFrom } : {}),

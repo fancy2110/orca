@@ -1,11 +1,11 @@
 import type { GitHubWorkItem } from '../../../src/shared/github/work-items/work-item-types'
 import type { GitLabWorkItem } from '../../../src/shared/gitlab/gitlab-types'
 import {
-  normalizeGitHubLinkQuery,
   parseGitHubIssueOrPRLink,
   type GitHubIssueOrPRLink,
   type RepoSlug
-} from '../../../src/shared/new-workspace/github-links'
+} from '../../../src/shared/github/repositories/links'
+import { normalizeGitHubLinkQuery } from '../../../src/shared/new-workspace/github-links'
 import { parseGitLabIssueOrMRLink } from '../../../src/shared/new-workspace/gitlab-links'
 import { isSmartWorkspaceSourceQueryWithinLimit } from '../../../src/shared/new-workspace/smart-workspace-source-results'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'

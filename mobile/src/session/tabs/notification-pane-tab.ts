@@ -1,8 +1,5 @@
 import { makePaneKey, parsePaneKey } from '../../../../src/shared/workspace-layout/stable-pane-id'
-import {
-  structuredAgentSessionPaneKey,
-  structuredAgentSessionTabId
-} from '../../../../src/shared/agent-session/view/structured-agent-session-projection'
+import { chatPaneKey } from '../../../../src/shared/agent-session/view/structured-agent-session-projection'
 import type { MobileSessionTab } from './mobile-session-tabs'
 
 // Keep native/web navigation’s pane lookup separate: importing the native sibling by name on web resolves back to the web file itself.
@@ -16,10 +13,7 @@ export function notificationPaneTab(tabs: readonly MobileSessionTab[], paneKey: 
       ? (tab.parentTabId ?? tab.id) === pane.tabId && tab.leafId === pane.leafId
       : tab.type === 'agent-session' &&
         (tab.id === pane.tabId ||
-          structuredAgentSessionPaneKey(
-            structuredAgentSessionTabId(tab.sessionId),
-            tab.sessionId
-          ) === paneKey)
+          chatPaneKey(tab.sessionId) === paneKey)
   )
 }
 
@@ -28,7 +22,7 @@ export function mobileSessionTabPaneKey(
   tab: MobileSessionTab | null | undefined
 ): string | undefined {
   if (tab?.type === 'agent-session') {
-    return structuredAgentSessionPaneKey(structuredAgentSessionTabId(tab.sessionId), tab.sessionId)
+    return chatPaneKey(tab.sessionId)
   }
   if (tab?.type !== 'terminal' || !tab.leafId) {
     return undefined

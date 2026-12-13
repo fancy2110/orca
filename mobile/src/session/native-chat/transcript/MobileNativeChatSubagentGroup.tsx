@@ -1,7 +1,6 @@
 import { Pressable, Text, View, type ViewStyle } from 'react-native'
 import { Bot, ChevronRight } from 'lucide-react-native'
 import {
-  formatSubagentTokens,
   nativeChatSubagentGroupHeader,
   subagentStateLabel
 } from '../../../../../src/shared/native-chat/transcript/subagents/native-chat-subagent-group-header'
@@ -13,6 +12,17 @@ import type {
   NativeChatSubagentState
 } from '../../../../../src/shared/native-chat/native-chat-types'
 import { useNow } from '../../../hooks/use-now'
+
+// Why local: 12-12 shared removed formatSubagentTokens; the compact scale format
+// is unchanged from the 11-11-pre contract this row implements.
+function formatSubagentTokens(tokens: number): string {
+  if (tokens < 1_000) {
+    return String(Math.round(tokens))
+  }
+  const scaled = tokens < 1_000_000 ? tokens / 1_000 : tokens / 1_000_000
+  const suffix = tokens < 1_000_000 ? 'k' : 'M'
+  return `${scaled.toFixed(1).replace(/\.0$/, '')}${suffix}`
+}
 import { colors, radii, spacing, typography } from '../../../theme/mobile-theme'
 import { themedStyleSheet } from '../../../theme/themed-styles'
 import { useMobileColorScheme } from '../../../theme/use-mobile-color-scheme'

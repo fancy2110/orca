@@ -3,6 +3,7 @@ import {
   describeNativeChatActiveTurnLabel,
   describeNativeChatTurnStatus
 } from '../../../../../src/shared/native-chat/transcript/turns/native-chat-turn-status'
+import { describeNativeChatRetryStatus } from '../../../../../src/shared/native-chat/transcript/turns/native-chat-retry-status'
 
 export function formatMobileNativeChatDuration(seconds: number, t: Translate): string {
   const totalSeconds = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0
@@ -40,6 +41,27 @@ export function formatMobileNativeChatActiveTurnLabel(
   t: Translate
 ): string {
   const label = describeNativeChatActiveTurnLabel(input)
+  if (label.source === 'retry') {
+    const described = describeNativeChatRetryStatus(label.retry, 0)
+    const key = described.key
+    const copy = {
+      rateLimitedRetrying: t('chat.turnStatus.rateLimitedRetrying', 'Rate limited · retrying'),
+      rateLimitedRetryingIn: t('chat.turnStatus.rateLimitedRetryingIn', 'Rate limited · retrying'),
+      rateLimitedRetryingAttempts: t('chat.turnStatus.rateLimitedRetryingAttempts', 'Rate limited · retrying'),
+      rateLimitedRetryingInAttempts: t('chat.turnStatus.rateLimitedRetryingInAttempts', 'Rate limited · retrying'),
+      serverBusyRetrying: t('chat.turnStatus.serverBusyRetrying', 'Server busy · retrying'),
+      serverBusyRetryingIn: t('chat.turnStatus.serverBusyRetryingIn', 'Server busy · retrying'),
+      serverBusyRetryingAttempts: t('chat.turnStatus.serverBusyRetryingAttempts', 'Server busy · retrying'),
+      serverBusyRetryingInAttempts: t('chat.turnStatus.serverBusyRetryingInAttempts', 'Server busy · retrying')
+    }
+    return copy[key] ?? t('chat.turnStatus.rateLimitedRetrying', 'Rate limited · retrying')
+  }
+  if (label.source === 'waiting') {
+    return t('chat.turnStatus.waitingFor', 'Waiting for {{agent}}…', { agent: label.agentName })
+  }
+  if (label.source === 'compacting') {
+    return t('chat.turnStatus.compacting', 'Compacting context…')
+  }
   return label.source === 'activity' ? label.text : nativeChatTurnStatusCopy(t)[label.key]
 }
 

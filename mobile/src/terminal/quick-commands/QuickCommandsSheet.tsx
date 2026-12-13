@@ -8,7 +8,14 @@ import { BottomDrawer } from '../../components/bottom-drawer/BottomDrawer'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import type { TerminalQuickCommand } from '../../../../src/shared/terminal/quick-commands/terminal-quick-command-types'
 import { getQuickCommandPreview } from '../quick-commands'
-import { terminalQuickCommandMatchesRepo as quickCommandMatchesRepo } from '../../../../src/shared/terminal/quick-commands/terminal-quick-commands'
+import { getTerminalQuickCommandScope } from '../../../../src/shared/terminal/quick-commands/terminal-quick-commands'
+
+// Why local: 12-12 shared removed terminalQuickCommandMatchesRepo; the scope
+// match policy is unchanged from the 11-11-pre contract.
+function quickCommandMatchesRepo(command: TerminalQuickCommand, repoId: string | null): boolean {
+  const scope = getTerminalQuickCommandScope(command)
+  return scope.type === 'global' || (repoId !== null && scope.repoId === repoId)
+}
 import { useQuickCommands } from './use-quick-commands'
 import { QuickCommandEditorForm } from './QuickCommandEditorForm'
 import { QuickCommandAgentPicker, QuickCommandsList } from './QuickCommandsList'

@@ -103,6 +103,7 @@ export function cardDisplayChoices(
   )
   return phoneCardPropertyChoices(
     workspaceOptionChoices(viewOptions.WORKSPACE_CARD_DISPLAY_CHOICES, {
+      pr: t('hostScreen.workspaceOptionControls.pullRequests', 'Pull requests'),
       issue: t('hostScreen.workspaceOptionControls.githubIssues', 'GitHub issues'),
       'linear-issue': t('hostScreen.workspaceOptionControls.linearIssues', 'Linear issues'),
       'jira-issue': t('hostScreen.workspaceOptionControls.jiraIssues', 'Jira issues'),

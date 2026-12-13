@@ -1,10 +1,19 @@
 import { memo, useMemo } from 'react'
 import { Text } from 'react-native'
 import {
-  nativeChatTextAttachmentPaths,
   chatTextAttachmentName
 } from '../../../../../src/shared/native-chat/attachments/native-chat-text-attachment-references'
 import { useMobileNativeChatOpenFile } from '../mobile-native-chat-open-file-context'
+import { nativeChatTextAttachmentParts } from '../../../../../src/shared/native-chat/attachments/native-chat-text-attachment-references'
+
+// Why local: 12-12 shared removed the path projection wrapper; parts is unchanged.
+function nativeChatTextAttachmentPaths(text: string): string[] {
+  return [
+    ...new Set(
+      nativeChatTextAttachmentParts(text, true).flatMap((part) => (part.path ? [part.path] : []))
+    )
+  ]
+}
 import { styles } from './mobile-native-chat-message-styles'
 
 export const TextAttachmentActions = memo(function TextAttachmentActions(props: {

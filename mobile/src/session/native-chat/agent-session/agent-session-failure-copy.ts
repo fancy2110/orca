@@ -200,7 +200,218 @@ const COPY: Record<AgentSessionFailureCopyId, (values: AgentSessionFailureCopyVa
       'session.failure.sessionNotRestored',
       "{{agent}} couldn't reopen its earlier session, so this chat continues in a new one. {{agent}} doesn't remember the earlier messages.",
       values
-    )
+    ),
+
+  theAgent: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.theAgent', AGENT_SESSION_FAILURE_COPY.theAgent, values),
+  unconfirmed: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.unconfirmed', AGENT_SESSION_FAILURE_COPY.unconfirmed, values),
+  providerStartFailed: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.providerStartFailed', AGENT_SESSION_FAILURE_COPY.providerStartFailed, values),
+  savedConversationMissing: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.savedConversationMissing', AGENT_SESSION_FAILURE_COPY.savedConversationMissing, values),
+  runCommandAgain: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.runCommandAgain', AGENT_SESSION_FAILURE_COPY.runCommandAgain, values),
+  sendToTryAgain: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.sendToTryAgain', AGENT_SESSION_FAILURE_COPY.sendToTryAgain, values),
+  sendAgainToTryOnceMore: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.sendAgainToTryOnceMore', AGENT_SESSION_FAILURE_COPY.sendAgainToTryOnceMore, values),
+  couldNotStart: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.couldNotStart', AGENT_SESSION_FAILURE_COPY.couldNotStart, values),
+  couldNotRestart: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.couldNotRestart', AGENT_SESSION_FAILURE_COPY.couldNotRestart, values),
+  mcpServerFailed: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.mcpServerFailed', AGENT_SESSION_FAILURE_COPY.mcpServerFailed, values),
+  cliTooOld: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.cliTooOld', AGENT_SESSION_FAILURE_COPY.cliTooOld, values),
+  startTimedOut: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.startTimedOut', AGENT_SESSION_FAILURE_COPY.startTimedOut, values),
+  startTimedOutKeepsHappening: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.startTimedOutKeepsHappening', AGENT_SESSION_FAILURE_COPY.startTimedOutKeepsHappening, values),
+  argumentsUnsupportedOption: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.argumentsUnsupportedOption', AGENT_SESSION_FAILURE_COPY.argumentsUnsupportedOption, values),
+  argumentsMissingValue: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.argumentsMissingValue', AGENT_SESSION_FAILURE_COPY.argumentsMissingValue, values),
+  argumentsMultipleValues: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.argumentsMultipleValues', AGENT_SESSION_FAILURE_COPY.argumentsMultipleValues, values),
+  argumentsPositionalPrompt: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.argumentsPositionalPrompt', AGENT_SESSION_FAILURE_COPY.argumentsPositionalPrompt, values),
+  editSavedArguments: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.editSavedArguments', AGENT_SESSION_FAILURE_COPY.editSavedArguments, values),
+  terminalAgentHoldsChat: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.terminalAgentHoldsChat', AGENT_SESSION_FAILURE_COPY.terminalAgentHoldsChat, values),
+  quitTerminalAgent: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.quitTerminalAgent', AGENT_SESSION_FAILURE_COPY.quitTerminalAgent, values),
+  startNewChat: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.startNewChat', AGENT_SESSION_FAILURE_COPY.startNewChat, values),
+  notSignedIn: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.notSignedIn', AGENT_SESSION_FAILURE_COPY.notSignedIn, values),
+  claudeSystemNotSignedIn: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.claudeSystemNotSignedIn', AGENT_SESSION_FAILURE_COPY.claudeSystemNotSignedIn, values),
+  claudeManagedNotSignedIn: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.claudeManagedNotSignedIn', AGENT_SESSION_FAILURE_COPY.claudeManagedNotSignedIn, values),
+  codexSystemNotSignedIn: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.codexSystemNotSignedIn', AGENT_SESSION_FAILURE_COPY.codexSystemNotSignedIn, values),
+  codexManagedNotSignedIn: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.codexManagedNotSignedIn', AGENT_SESSION_FAILURE_COPY.codexManagedNotSignedIn, values),
+  antigravityNotSignedIn: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.antigravityNotSignedIn', AGENT_SESSION_FAILURE_COPY.antigravityNotSignedIn, values),
+  antigravitySystemNotSignedIn: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.antigravitySystemNotSignedIn', AGENT_SESSION_FAILURE_COPY.antigravitySystemNotSignedIn, values),
+  agentCommandNotSignedIn: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.agentCommandNotSignedIn', AGENT_SESSION_FAILURE_COPY.agentCommandNotSignedIn, values),
+  interactiveAgentNotSignedIn: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.interactiveAgentNotSignedIn', AGENT_SESSION_FAILURE_COPY.interactiveAgentNotSignedIn, values),
+  agentNotSignedIn: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.agentNotSignedIn', AGENT_SESSION_FAILURE_COPY.agentNotSignedIn, values),
+  cliMissing: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.cliMissing', AGENT_SESSION_FAILURE_COPY.cliMissing, values),
+  cliMissingInWslDistro: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.cliMissingInWslDistro', AGENT_SESSION_FAILURE_COPY.cliMissingInWslDistro, values),
+  signInFirst: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.signInFirst', AGENT_SESSION_FAILURE_COPY.signInFirst, values),
+  signInThenRunCommand: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.signInThenRunCommand', AGENT_SESSION_FAILURE_COPY.signInThenRunCommand, values),
+  signInThenSend: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.signInThenSend', AGENT_SESSION_FAILURE_COPY.signInThenSend, values),
+  thenSendAgain: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.thenSendAgain', AGENT_SESSION_FAILURE_COPY.thenSendAgain, values),
+  historyTooLarge: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.historyTooLarge', AGENT_SESSION_FAILURE_COPY.historyTooLarge, values),
+  managedAccountEnvOverride: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.managedAccountEnvOverride', AGENT_SESSION_FAILURE_COPY.managedAccountEnvOverride, values),
+  accountSwitchInProgress: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.accountSwitchInProgress', AGENT_SESSION_FAILURE_COPY.accountSwitchInProgress, values),
+  managedAccountUnsupported: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.managedAccountUnsupported', AGENT_SESSION_FAILURE_COPY.managedAccountUnsupported, values),
+  launchFolderMissing: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.launchFolderMissing', AGENT_SESSION_FAILURE_COPY.launchFolderMissing, values),
+  historyInOtherAccount: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.historyInOtherAccount', AGENT_SESSION_FAILURE_COPY.historyInOtherAccount, values),
+  claudeAccountFolderMissing: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.claudeAccountFolderMissing', AGENT_SESSION_FAILURE_COPY.claudeAccountFolderMissing, values),
+  claudeAccountSetupFailed: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.claudeAccountSetupFailed', AGENT_SESSION_FAILURE_COPY.claudeAccountSetupFailed, values),
+  codexSystemHomeMissing: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.codexSystemHomeMissing', AGENT_SESSION_FAILURE_COPY.codexSystemHomeMissing, values),
+  agentCommandNotRunnable: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.agentCommandNotRunnable', AGENT_SESSION_FAILURE_COPY.agentCommandNotRunnable, values),
+  agentCommandFailed: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.agentCommandFailed', AGENT_SESSION_FAILURE_COPY.agentCommandFailed, values),
+  runtimeNotInstalled: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.runtimeNotInstalled', AGENT_SESSION_FAILURE_COPY.runtimeNotInstalled, values),
+  autoPermissionUnavailable: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.autoPermissionUnavailable', AGENT_SESSION_FAILURE_COPY.autoPermissionUnavailable, values),
+  fullAccessAsRoot: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.fullAccessAsRoot', AGENT_SESSION_FAILURE_COPY.fullAccessAsRoot, values),
+  botToolsNeedStatusHooks: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.botToolsNeedStatusHooks', AGENT_SESSION_FAILURE_COPY.botToolsNeedStatusHooks, values),
+  botToolsGatewayOutdated: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.botToolsGatewayOutdated', AGENT_SESSION_FAILURE_COPY.botToolsGatewayOutdated, values),
+  launchPreparationFailed: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.launchPreparationFailed', AGENT_SESSION_FAILURE_COPY.launchPreparationFailed, values),
+  conversationOpenElsewhere: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.conversationOpenElsewhere', AGENT_SESSION_FAILURE_COPY.conversationOpenElsewhere, values),
+  claudeBackgroundSessionOwned: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.claudeBackgroundSessionOwned', AGENT_SESSION_FAILURE_COPY.claudeBackgroundSessionOwned, values),
+  conversationOpenInTerminal: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.conversationOpenInTerminal', AGENT_SESSION_FAILURE_COPY.conversationOpenInTerminal, values),
+  chooseClaudeAccount: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.chooseClaudeAccount', AGENT_SESSION_FAILURE_COPY.chooseClaudeAccount, values),
+  chooseClaudeAccountThenRunCommand: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.chooseClaudeAccountThenRunCommand', AGENT_SESSION_FAILURE_COPY.chooseClaudeAccountThenRunCommand, values),
+  chooseClaudeAccountThenSend: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.chooseClaudeAccountThenSend', AGENT_SESSION_FAILURE_COPY.chooseClaudeAccountThenSend, values),
+  providerExitedRow: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.providerExitedRow', AGENT_SESSION_FAILURE_COPY.providerExitedRow, values),
+  providerExitedRejection: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.providerExitedRejection', AGENT_SESSION_FAILURE_COPY.providerExitedRejection, values),
+  providerExitedAnswer: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.providerExitedAnswer', AGENT_SESSION_FAILURE_COPY.providerExitedAnswer, values),
+  claudeEffortInvalid: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.claudeEffortInvalid', AGENT_SESSION_FAILURE_COPY.claudeEffortInvalid, values),
+  modelUnavailable: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.modelUnavailable', AGENT_SESSION_FAILURE_COPY.modelUnavailable, values),
+  selectedModel: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.selectedModel', AGENT_SESSION_FAILURE_COPY.selectedModel, values),
+  providerUnavailable: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.providerUnavailable', AGENT_SESSION_FAILURE_COPY.providerUnavailable, values),
+  providerSafetyStopped: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.providerSafetyStopped', AGENT_SESSION_FAILURE_COPY.providerSafetyStopped, values),
+  providerResponseFailed: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.providerResponseFailed', AGENT_SESSION_FAILURE_COPY.providerResponseFailed, values),
+  providerResponseFailedQuoted: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.providerResponseFailedQuoted', AGENT_SESSION_FAILURE_COPY.providerResponseFailedQuoted, values),
+  permissionCheckUnavailable: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.permissionCheckUnavailable', AGENT_SESSION_FAILURE_COPY.permissionCheckUnavailable, values),
+  modelNotSelected: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.modelNotSelected', AGENT_SESSION_FAILURE_COPY.modelNotSelected, values),
+  modelUnavailableUpdate: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.modelUnavailableUpdate', AGENT_SESSION_FAILURE_COPY.modelUnavailableUpdate, values),
+  providerRejected: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.providerRejected', AGENT_SESSION_FAILURE_COPY.providerRejected, values),
+  providerRejectedQuoted: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.providerRejectedQuoted', AGENT_SESSION_FAILURE_COPY.providerRejectedQuoted, values),
+  attachmentEmpty: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentEmpty', AGENT_SESSION_FAILURE_COPY.attachmentEmpty, values),
+  attachmentTooLarge: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentTooLarge', AGENT_SESSION_FAILURE_COPY.attachmentTooLarge, values),
+  attachmentLargerThan: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentLargerThan', AGENT_SESSION_FAILURE_COPY.attachmentLargerThan, values),
+  attachmentTooMany: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentTooMany', AGENT_SESSION_FAILURE_COPY.attachmentTooMany, values),
+  attachmentAtMost: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentAtMost', AGENT_SESSION_FAILURE_COPY.attachmentAtMost, values),
+  attachmentTotalTooLarge: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentTotalTooLarge', AGENT_SESSION_FAILURE_COPY.attachmentTotalTooLarge, values),
+  attachmentTotalMoreThan: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentTotalMoreThan', AGENT_SESSION_FAILURE_COPY.attachmentTotalMoreThan, values),
+  attachmentUnsupportedType: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentUnsupportedType', AGENT_SESSION_FAILURE_COPY.attachmentUnsupportedType, values),
+  attachmentNotAFile: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentNotAFile', AGENT_SESSION_FAILURE_COPY.attachmentNotAFile, values),
+  attachmentNoSource: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentNoSource', AGENT_SESSION_FAILURE_COPY.attachmentNoSource, values),
+  attachmentInvalid: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentInvalid', AGENT_SESSION_FAILURE_COPY.attachmentInvalid, values),
+  attachmentsExpired: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentsExpired', AGENT_SESSION_FAILURE_COPY.attachmentsExpired, values),
+  attachmentUnreadable: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.attachmentUnreadable', AGENT_SESSION_FAILURE_COPY.attachmentUnreadable, values),
+  emptyMessage: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.emptyMessage', AGENT_SESSION_FAILURE_COPY.emptyMessage, values),
+  commandUnavailable: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.commandUnavailable', AGENT_SESSION_FAILURE_COPY.commandUnavailable, values),
+  queueFull: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.queueFull', AGENT_SESSION_FAILURE_COPY.queueFull, values),
+  writeFailed: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.writeFailed', AGENT_SESSION_FAILURE_COPY.writeFailed, values),
+  cancelled: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.cancelled', AGENT_SESSION_FAILURE_COPY.cancelled, values),
+  chatClosed: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.chatClosed', AGENT_SESSION_FAILURE_COPY.chatClosed, values),
+  hostRestarted: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.hostRestarted', AGENT_SESSION_FAILURE_COPY.hostRestarted, values),
+  notDelivered: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.notDelivered', AGENT_SESSION_FAILURE_COPY.notDelivered, values),
+  notDeliveredSendAgain: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.notDeliveredSendAgain', AGENT_SESSION_FAILURE_COPY.notDeliveredSendAgain, values),
+  commandRefused: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.commandRefused', AGENT_SESSION_FAILURE_COPY.commandRefused, values),
+  commandRefusedTryAgain: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.commandRefusedTryAgain', AGENT_SESSION_FAILURE_COPY.commandRefusedTryAgain, values),
+  sessionRestoredWithHistory: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.sessionRestoredWithHistory', AGENT_SESSION_FAILURE_COPY.sessionRestoredWithHistory, values),
+  sessionBackendChanged: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.sessionBackendChanged', AGENT_SESSION_FAILURE_COPY.sessionBackendChanged, values),
+  agentSwitchUnavailable: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.agentSwitchUnavailable', AGENT_SESSION_FAILURE_COPY.agentSwitchUnavailable, values),
+  agentSwitchNoAccount: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.agentSwitchNoAccount', AGENT_SESSION_FAILURE_COPY.agentSwitchNoAccount, values),
+  agentSwitchDropsApprovals: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.agentSwitchDropsApprovals', AGENT_SESSION_FAILURE_COPY.agentSwitchDropsApprovals, values),
+  agentSwitchFailed: (values: AgentSessionFailureCopyValues) =>
+    translate('session.failure.agentSwitchFailed', AGENT_SESSION_FAILURE_COPY.agentSwitchFailed, values),
 }
 
 export const sayMobileAgentSessionFailure: AgentSessionFailureSay = (id, values = {}) =>

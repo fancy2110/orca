@@ -28,6 +28,10 @@ const WORKSPACE_AGENT_ACTIVITY_LAYOUT_ARMS = hostUnionArms<
 
 const repoIconBranches = {
   lucide: z.looseObject({ type: z.literal('lucide'), name: z.string() }),
+  letters: z.looseObject({
+    type: z.literal('letters'),
+    letters: z.string()
+  }),
   emoji: z.looseObject({ type: z.literal('emoji'), emoji: z.string() }),
   image: z.looseObject({
     type: z.literal('image'),
@@ -38,7 +42,8 @@ const repoIconBranches = {
 const mobileRepoIconSchema = z.union([
   repoIconBranches.lucide,
   repoIconBranches.emoji,
-  repoIconBranches.image
+  repoIconBranches.image,
+  repoIconBranches.letters
 ])
 
 export function readMobileRepoIcon(value: unknown): MobileHostRepoIcon | null {

@@ -6,7 +6,7 @@ import {
   type StructuredSessionOpenTarget
 } from '../../../../../src/shared/agent-session/view/open-structured-agent-session'
 import { isStructuredAgentId } from '../../../../../src/shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding'
-import { structuredAgentSessionPaneKey } from '../../../../../src/shared/agent-session/view/structured-agent-session-projection'
+import { chatPaneKey } from '../../../../../src/shared/agent-session/view/structured-agent-session-projection'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import {
   structuredOpenLocation,
@@ -155,6 +155,6 @@ export function mobileStructuredSessionHref(
   target: StructuredSessionOpenTarget,
   tab: StructuredSessionOpenTab
 ): string {
-  const paneKey = structuredAgentSessionPaneKey(tab.id, target.sessionId)
+  const paneKey = chatPaneKey(target.sessionId)
   return `/h/${encodeURIComponent(hostId)}/session/${encodeURIComponent(target.worktreeId)}?paneKey=${encodeURIComponent(paneKey)}`
 }

@@ -135,9 +135,9 @@ export {
 } from './mobile-task-copy-feedback-timer'
 export type { BaseRefSearchResult } from '../../../src/shared/repository/repo-types'
 export type {
-  GitHubOwnerRepo,
   ProviderCheckSummary
 } from '../../../src/shared/github/pull-requests/pull-request-types'
+export type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../src/shared/github/repositories/repository-identity'
 export type { PersistedTrustedOrcaHooks } from '../../../src/shared/workspace-setup/orca-yaml-hook-types'
 export type { SparsePreset } from '../../../src/shared/worktree/create-types'
 

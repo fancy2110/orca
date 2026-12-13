@@ -4,10 +4,27 @@ import type { MobileSessionTab } from '../../tabs/mobile-session-tabs'
 import type { AgentMessageSource } from '../../../../../src/shared/agent-session/journal/agent-session-message-source'
 import {
   agentMessageSavedKind,
-  agentMessageSenderLabel,
   agentMessageSenderView,
   type AgentMessageSenderView
 } from '../../../../../src/shared/agent-session/view/messages/agent-message-presentation'
+
+// Why local: 12-12 shared removed agentMessageSenderLabel (it kept only the view
+// renderer); the label policy is unchanged from the 11-11-pre contract.
+function agentMessageSenderLabel(facts: {
+  localChat: boolean
+  customLabel?: string | null
+  conversationName?: string | null
+  snapshotName?: string | null
+  tabLabel?: string | null
+  fallback: string
+}): string {
+  return (
+    (facts.localChat && (facts.customLabel?.trim() || facts.conversationName)) ||
+    facts.snapshotName ||
+    facts.tabLabel?.trim() ||
+    facts.fallback
+  )
+}
 import { resolveMobileTerminalTabAgentId } from '../../../terminal/session/mobile-terminal-tab-agent'
 import { agentDotState } from '../../../worktree/agent-row-display'
 

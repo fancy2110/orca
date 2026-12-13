@@ -240,7 +240,21 @@ const SENTENCES: Record<AgentSessionWriteNoticeSentence, () => string> = {
   chatNotFound: () => translate('session.writeNotice.chatNotFound', "Orca can't find this chat."),
   startNewChat: () =>
     translate('session.writeNotice.startNewChat', 'Start a new chat to continue.'),
-  tryAgain: () => translate('session.writeNotice.tryAgain', 'Try again.')
+  tryAgain: () => translate('session.writeNotice.tryAgain', 'Try again.'),
+
+  diskFull: () =>
+    translate('session.writeNotice.diskFull', "The disk on the computer running this chat is full."),
+  freeDiskSpace: () =>
+    translate('session.writeNotice.freeDiskSpace', "Free up space on that disk, then try again."),
+  savedInOtherFolder: () =>
+    translate('session.writeNotice.savedInOtherFolder', "This conversation was saved in another folder."),
+
+  goalsDisabled: () =>
+    translate('session.writeNotice.goalsDisabled', "Goals are disabled for this conversation."),
+  pickDropsApprovals: () =>
+    translate('session.writeNotice.pickDropsApprovals', "Picking this option cancels the approval."),
+  pickUnavailable: () =>
+    translate('session.writeNotice.pickUnavailable', "This option is not available right now."),
 }
 
 export function mobileAgentSessionWriteNoticeText(
@@ -262,4 +276,6 @@ export function mobileAgentSessionWriteNoticeText(
               )
     )
     .join(' ')
+
+
 }

@@ -5,7 +5,7 @@ import {
   isCitationBracketMath,
   isDisplayMathOpener,
   markdownMathCloser,
-  endsDollarAmount,
+  isDollarAmount as isSharedDollarAmount,
   rejectsSingleDollarClose,
   rejectsSingleDollarOpen
 } from '../../../src/shared/markdown/markdown-math-rules'
@@ -134,7 +134,7 @@ function isDollarAmount(src: string, bodyStart: number): boolean {
   while (/[0-9.,]/.test(src[end] ?? '')) {
     end += 1
   }
-  return endsDollarAmount(src[end])
+  return isSharedDollarAmount(src.slice(bodyStart, end + 1))
 }
 
 function inlineMath(state: StateInline, silent: boolean): boolean {

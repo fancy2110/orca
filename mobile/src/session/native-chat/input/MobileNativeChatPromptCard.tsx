@@ -17,9 +17,9 @@ import { useMobileColorScheme } from '../../../theme/use-mobile-color-scheme'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 import type {
   AskAnswerSelection,
-  NativeChatAnswerSource
 } from '../../../../../src/shared/native-chat/input/questions/native-chat-ask-answer'
 import type { AskPrompt } from '../../../../../src/shared/native-chat/input/questions/native-chat-ask-types'
+import type { NativeChatAnswerSource } from '../mobile-native-chat-controller-contract'
 import { MobileNativeChatAsk } from './MobileNativeChatAsk'
 import { MobileNativeChatPermission } from './MobileNativeChatPermission'
 import type { MobileChatPermission } from './mobile-native-chat-permission'

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import type { WebSocket } from 'ws'
 import type { AgentStatusEntry } from '../../src/shared/agent-status/contracts/agent-status-types'
 import type { NativeChatMessage } from '../../src/shared/native-chat/native-chat-types'
-import type { RuntimeMobileSessionTabsResult } from '../../src/shared/worktree/catalog/runtime-worktree-contracts'
+import type { RuntimeMobileSessionTabsResult } from '../../src/shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { RuntimeMobileSessionTerminalClientTab } from '../../src/shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts.ts'
 import type { RpcRequest, RpcResponse } from './mock-server-rpc-handlers'
 

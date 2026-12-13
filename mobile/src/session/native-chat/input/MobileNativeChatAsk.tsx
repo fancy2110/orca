@@ -2,12 +2,38 @@ import { useMemo, useRef, useState } from 'react'
 import { Keyboard, Pressable, ScrollView, Text, View } from 'react-native'
 import { Check } from 'lucide-react-native'
 import {
-  nativeChatAnswerOperationEvidence,
+  isDeliveredNativeChatUserMessage,
   type NativeChatAnswerOperation,
-  type NativeChatAnswerSource,
   type AskAnswerSelection
 } from '../../../../../src/shared/native-chat/input/questions/native-chat-ask-answer'
+import { agentJournalSubmissionKey } from '../../../../../src/shared/agent-session/journal/agent-session-journal-item-key'
+import { STRUCTURED_AGENT_SESSION_SUBMISSION_MISSING } from '../../../../../src/shared/agent-session/requests/structured-agent-session-send-evidence'
+import type { NativeChatMessage } from '../../../../../src/shared/native-chat/native-chat-types'
+import type { AgentJournalSubmission } from '../../../../../src/shared/agent-session/journal/agent-session-journal-types'
+
+// Why local: 12-12 shared removed nativeChatAnswerOperationEvidence; the
+// canonical-evidence policy is unchanged from the 11-11-pre contract.
+function nativeChatAnswerOperationEvidence(
+  clientMessageId: string | undefined,
+  messages: readonly NativeChatMessage[],
+  submissions: readonly AgentJournalSubmission[] = []
+): boolean | undefined {
+  if (!clientMessageId) {
+    return undefined
+  }
+  const key = agentJournalSubmissionKey(clientMessageId)
+  const message = messages.find((row) => row.id === key)
+  const submission = submissions.find((row) => row.clientMessageId === clientMessageId)
+  if (submission && submission.reason !== STRUCTURED_AGENT_SESSION_SUBMISSION_MISSING) {
+    return submission.dispatchState === 'pending'
+  }
+  if (message && isDeliveredNativeChatUserMessage(message)) {
+    return false
+  }
+  return message?.deliveryState === 'pending' ? true : undefined
+}
 import type { AskPrompt } from '../../../../../src/shared/native-chat/input/questions/native-chat-ask-types'
+import type { NativeChatAnswerSource } from '../mobile-native-chat-controller-contract'
 import type { AgentJournalFreeTextInput } from '../../../../../src/shared/agent-session/journal/agent-session-journal-types'
 import {
   askAcceptsEmptyAnswer,
@@ -341,7 +367,7 @@ export function MobileNativeChatAsk({
           disabled={submitting}
         >
           <Text style={[styles.nextText, !currentAnswered && styles.nextSkipText]}>
-            {confirmLabels(t)[askConfirmLabel(currentAnswered, isLast)]}
+            {confirmLabels(t)[askConfirmLabel(currentAnswered, isLast, anyAnswered())]}
           </Text>
         </Pressable>
       </View>

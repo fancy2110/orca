@@ -256,7 +256,26 @@ const COPY: Record<TextGenerationFailureCode, (values: CopyValues) => string> = 
       values
     ),
   ...TEXT_GENERATION_PLAN_FAILURE_COPY,
-  ...AGENT_OUTPUT_FAILURE_COPY
+  ...AGENT_OUTPUT_FAILURE_COPY,
+
+  commandTemplateEmptyDictationCleanup: (values) =>
+    translate('sourceControl.textGeneration.commandTemplateEmptyDictationCleanup', "Command template is empty for dictation cleanup.", values),
+  claudeCliCannotRunToolFree: (values) =>
+    translate('sourceControl.textGeneration.claudeCliCannotRunToolFree', "Claude Code needs an update.", values),
+  dictationCleanupAgentUnsupported: (values) =>
+    translate('sourceControl.textGeneration.dictationCleanupAgentUnsupported', "Choose a supported agent for AI cleanup in Settings -> Voice -> Cleanup. Supported agents: {{agents}}, or Custom command.", values),
+  agentCannotGenerateDictationCleanup: (values) =>
+    translate('sourceControl.textGeneration.agentCannotGenerateDictationCleanup', "Agent '{{agent}}' does not support dictation cleanup. Supported agents: {{agents}}, or Custom command.", values),
+  planCustomCommandEmpty: (values) =>
+    translate('sourceControl.textGeneration.planCustomCommandEmpty', "Custom command is empty. Add one in Settings → Git → AI Commit Messages.", values),
+  planAgentUnsupported: (values) =>
+    translate('sourceControl.textGeneration.planAgentUnsupported', "Agent '{{agent}}' does not support AI commit messages.", values),
+  planModelUnavailable: (values) =>
+    translate('sourceControl.textGeneration.planModelUnavailable', "Model '{{model}}' is not available for {{label}}.", values),
+  planModelWithoutThinking: (values) =>
+    translate('sourceControl.textGeneration.planModelWithoutThinking', "Model '{{model}}' does not support a thinking effort level.", values),
+  planThinkingLevelInvalid: (values) =>
+    translate('sourceControl.textGeneration.planThinkingLevelInvalid', "Thinking level '{{level}}' is not valid for {{model}}.", values),
 }
 
 function isTextGenerationFailureCode(code: unknown): code is TextGenerationFailureCode {
@@ -287,4 +306,5 @@ export function textGenerationErrorText(failure: TextGenerationFailure): string 
     values[slot] = value
   }
   return COPY[failure.errorCode](values)
+
 }

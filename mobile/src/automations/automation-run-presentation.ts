@@ -145,7 +145,21 @@ const COPY: Record<
     return typeof distro === 'string'
       ? translate('automations.runFailures.wslDistroStopped', EN.wslDistroStopped, { distro })
       : null
-  }
+  },
+
+  runCancelled: () => translate('automations.runFailures.runCancelled', EN.runCancelled),
+  wslBridgeOffline: () => translate('automations.runFailures.wslBridgeOffline', EN.wslBridgeOffline),
+  botsOff: () => translate('automations.runFailures.botsOff', EN.botsOff),
+  botsOffByTeam: () => translate('automations.runFailures.botsOffByTeam', EN.botsOffByTeam),
+  botMissing: () => translate('automations.runFailures.botMissing', EN.botMissing),
+  botFolderMissing: () => translate('automations.runFailures.botFolderMissing', EN.botFolderMissing),
+  botPaused: () => translate('automations.runFailures.botPaused', EN.botPaused),
+  earlierRunQueued: () => translate('automations.runFailures.earlierRunQueued', EN.earlierRunQueued),
+  sessionBusy: () => translate('automations.runFailures.sessionBusy', EN.sessionBusy),
+  precheckDidNotExit: () => translate('automations.runFailures.precheckDidNotExit', EN.precheckDidNotExit),
+  newWorkspaceDidNotStart: () => translate('automations.runFailures.newWorkspaceDidNotStart', EN.newWorkspaceDidNotStart),
+  chatDidNotTakeRun: () => translate('automations.runFailures.chatDidNotTakeRun', EN.chatDidNotTakeRun),
+  terminalDidNotStart: () => translate('automations.runFailures.terminalDidNotStart', EN.terminalDidNotStart),
 }
 
 function isAutomationRunFailureCode(code: unknown): code is AutomationRunFailureCode {

@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react'
 import { useFocusEffect } from 'expo-router'
 import type { AgentMessageSource } from '../../../src/shared/agent-session/journal/agent-session-message-source'
-import { structuredAgentSessionPaneKey } from '../../../src/shared/agent-session/view/structured-agent-session-projection'
+import { chatPaneKey } from '../../../src/shared/agent-session/view/structured-agent-session-projection'
 import {
   structuredSessionOpenFailure,
   type StructuredSessionOpenFailure
@@ -125,7 +125,7 @@ export function useMobileAgentMessageNavigation(
         if (result.kind === 'opened') {
           navigate(
             result.target.worktreeId,
-            structuredAgentSessionPaneKey(result.tab.id, result.target.sessionId)
+            chatPaneKey(result.target.sessionId)
           )
         } else if (result.kind === 'terminal') {
           const destination = await openMobileAgentMessageTerminal(

@@ -41,6 +41,24 @@ const copy = {
       'chat.rewind.outcomeUnknown',
       "Orca couldn't confirm whether the conversation went back to an earlier message. It checks before your next message is sent."
     ),
+  'checkpoint-unavailable': () =>
+    translate('chat.rewind.checkpointUnavailable', "This chat can't go back to an earlier message right now."),
+  'workspace-busy': () =>
+    translate('chat.rewind.workspaceBusy', 'The workspace is busy. Try again when it is idle.'),
+  'git-index-locked': () =>
+    translate('chat.rewind.gitIndexLocked', 'Git is locked. Try again in a moment.'),
+  'file-restore-failed': () =>
+    translate('chat.rewind.fileRestoreFailed', "Orca couldn't restore the files changed after this message."),
+  'files-restore-failed-after-rewind': () =>
+    translate(
+      'chat.rewind.filesRestoreFailedAfterRewind',
+      "Orca couldn't restore the files changed after this message. Check the workspace before continuing."
+    ),
+  'files-restore-partial-after-rewind': () =>
+    translate(
+      'chat.rewind.filesRestorePartialAfterRewind',
+      'Some files changed after this message could not be restored. Check the workspace before continuing.'
+    ),
   refused: () =>
     translate(
       'chat.rewind.refused',

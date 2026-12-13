@@ -82,6 +82,7 @@ export async function dispatchMobileStructuredCommand(input: {
       const shown = input.holds()
       const waitsInLine = input.waitsInLine(command)
       const hold = structuredConversationCommandHold({
+        command,
         waitsInLine,
         agentWorking: shown.working,
         promptPending: shown.prompt,

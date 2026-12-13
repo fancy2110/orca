@@ -42,7 +42,9 @@ function TaskRow({
   const statusWord = {
     completed: copy.completed,
     in_progress: copy.inProgress,
-    pending: copy.pending
+    pending: copy.pending,
+    skipped: copy.skipped,
+    failed: copy.failed
   }
   const Icon =
     task.status === 'completed' ? CircleCheck : task.status === 'in_progress' ? CircleDot : Circle

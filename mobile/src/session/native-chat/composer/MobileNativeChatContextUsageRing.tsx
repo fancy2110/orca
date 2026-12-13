@@ -115,7 +115,9 @@ const MobileNativeChatContextUsageRing = memo(function MobileNativeChatContextUs
     },
     [layerRef, cardKeepsKeyboard]
   )
-  const { filled, critical, used, window } = contextUsageRingReadout(usage)
+  const { filled, critical, tokens } = contextUsageRingReadout(usage)
+  const used = tokens?.used ?? ''
+  const window = tokens?.window ?? ''
   const tint = critical ? colors.statusRed : colors.textMuted
   const label = t(
     'chat.contextUsage.label',

@@ -12,7 +12,7 @@ import type {
 import { isStructuredAgentId } from '../../../../src/shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding'
 import { AGENT_LAUNCH_TAB_CLOSED_CODE } from '../../../../src/shared/agent-launch/contracts/agent-launch-tab-closed'
 import { makePaneKey } from '../../../../src/shared/workspace-layout/stable-pane-id'
-import { createStructuredAgentSessionId } from '../../../../src/shared/agent-session/lifecycle/operations/structured-agent-session-create'
+import { isAgentSessionId } from '../../../../src/shared/agent-session/identity/agent-session-id'
 import type { TuiAgent } from '../../../../src/shared/agent-launch/catalog/tui-agent'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { agentLaunchReplayRun } from '../../tasks/mobile-workspace-create-operations'
@@ -25,6 +25,12 @@ import { sendReplayingAmbiguousDelivery } from '../../tasks/replay-on-ambiguous-
 import { structuredSessionOperationId } from '../native-chat/agent-session/structured-session-operation-id'
 import { randomV4Uuid } from '../../platform/random-v4-uuid'
 import { rememberMobileCreatedStructuredSession } from '../native-chat/agent-session/mobile-created-structured-sessions'
+
+// Why local: 12-12 shared removed createStructuredAgentSessionId; the id shape
+// (agent_uuid with dashes underscored) is fixed by the host's session graph.
+function existingMobileStructuredSessionId(agent: string, uuid: () => string): string {
+  return `${agent}_${uuid().replaceAll('-', '_')}`
+}
 
 // Why: the host waits up to 60s for a terminal agent to become ready before pasting the prompt,
 // so a prompted launch must outlive that wait or the phone reports a launch that is still running.
@@ -55,7 +61,7 @@ export function reserveMobileAgentLaunch(
 ): MobileAgentLaunchReservation {
   return {
     pane: { tabId: randomUuid(), leafId: randomUuid() },
-    sessionId: isStructuredAgentId(agent) ? createStructuredAgentSessionId(agent, randomUuid) : null
+    sessionId: isStructuredAgentId(agent) ? existingMobileStructuredSessionId(agent, randomUuid) : null
   }
 }
 

@@ -1,7 +1,44 @@
-import {
-  isMobileRelayCloseCode,
-  mobileRelayRecoveryFor
-} from '../../../../src/shared/remote-runtime/relay/mobile-relay-close-codes'
+import { MOBILE_RELAY_CLOSE_CODE } from '../../../../src/shared/remote-runtime/relay/mobile-relay-close-codes'
+
+// Why local: 12-12 shared removed the recovery helpers; the recovery policy is
+// unchanged from the 11-11-pre mobile contract this controller implements.
+type MobileRelayCloseCode = (typeof MOBILE_RELAY_CLOSE_CODE)[keyof typeof MOBILE_RELAY_CLOSE_CODE]
+type MobileRelayLeg = 'host-control' | 'host-data' | 'phone-invite' | 'phone-resume'
+type MobileRelayRecovery =
+  | { kind: 'disable-relay-credential'; directUnaffected: true }
+  | { kind: 'retry-after-host-offline'; fullJitter: true }
+  | { kind: 'reconnect-fresh-e2ee'; fullJitter: true }
+  | { kind: 'resolve-invite-through-director-ws'; requireStrictlyNewerEpoch: true }
+  | { kind: 'resolve-resume-through-director-post' }
+  | { kind: 'request-director-assignment' }
+  | { kind: 'backoff'; fullJitter: true }
+  | { kind: 'resolve-configured-director'; fullJitter: true }
+
+function mobileRelayRecoveryFor(code: MobileRelayCloseCode, leg: MobileRelayLeg): MobileRelayRecovery {
+  switch (code) {
+    case MOBILE_RELAY_CLOSE_CODE.BAD_OUTER_CREDENTIAL:
+      return { kind: 'disable-relay-credential', directUnaffected: true }
+    case MOBILE_RELAY_CLOSE_CODE.HOST_OFFLINE:
+      return { kind: 'retry-after-host-offline', fullJitter: true }
+    case MOBILE_RELAY_CLOSE_CODE.PEER_DROPPED:
+      return { kind: 'reconnect-fresh-e2ee', fullJitter: true }
+    case MOBILE_RELAY_CLOSE_CODE.WRONG_CELL:
+      if (leg === 'phone-invite') {
+        return { kind: 'resolve-invite-through-director-ws', requireStrictlyNewerEpoch: true }
+      }
+      return leg === 'phone-resume'
+        ? { kind: 'resolve-resume-through-director-post' }
+        : { kind: 'request-director-assignment' }
+    case MOBILE_RELAY_CLOSE_CODE.LIMIT_EXCEEDED:
+      return { kind: 'backoff', fullJitter: true }
+    case MOBILE_RELAY_CLOSE_CODE.DRAINING:
+      return { kind: 'resolve-configured-director', fullJitter: true }
+  }
+}
+
+function isMobileRelayCloseCode(value: number): value is MobileRelayCloseCode {
+  return Object.values(MOBILE_RELAY_CLOSE_CODE).some((code) => code === value)
+}
 import type { MobileRelayRpcSession } from './mobile-relay-rpc-session-contract'
 import { MobileE2EEAuthenticationError } from '../encryption/mobile-e2ee-v2-physical-channel'
 import { RelayOuterError } from '../encryption/mobile-relay-e2ee-link'

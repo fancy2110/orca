@@ -55,5 +55,17 @@ export const sayMobileNativeChatSessionOption: NativeChatSessionOptionSay = (id,
       )
     case 'sessionOptions':
       return translate('chat.sessionOptionCopy.sessionOptions', 'Session options')
+    case 'none':
+      return translate('chat.sessionOptionCopy.none', 'None')
+    case 'off':
+      return translate('chat.sessionOptionCopy.off', 'Off')
+    case 'noEffortLevels':
+      return translate('chat.sessionOptionCopy.noEffortLevels', 'No effort levels')
+    case 'notSet':
+      return translate('chat.sessionOptionCopy.notSet', 'Not set')
+    case 'modelsLoading':
+      return translate('chat.sessionOptionCopy.modelsLoading', 'Loading models…')
+    case 'signInForModels':
+      return translate('chat.sessionOptionCopy.signInForModels', 'Sign in to see the models you can use.')
   }
 }

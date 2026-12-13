@@ -166,7 +166,7 @@ export async function loadAutomationAgents(
     const status = hostStatusProbe.interpret(await readHostStatusReply(client))
     requireCurrent()
     const capabilities = status.accepted ? (status.value.capabilities ?? []) : []
-    const worktreeId = workspaceId ?? getRepoMainWorktreeId({ id: setup.repoId, path: setup.path })
+    const worktreeId = workspaceId ?? getRepoMainWorktreeId({ id: setup.repoId, path: setup.path, kind: 'git', folderUpgradeGitRootPath: undefined })
     const params = capabilities.includes(PREFLIGHT_HOST_QUALIFIED_RUNTIME_CAPABILITY)
       ? { worktreeId, worktreeHostId: host.id }
       : capabilities.includes(PREFLIGHT_WORKSPACE_SCOPED_RUNTIME_CAPABILITY)

@@ -7,9 +7,9 @@ import { requireGitHubWorkItemTargetDetails } from '../../../../src/shared/githu
 import type { PRCheckDetail, PRCheckRunDetails } from '../../../../src/shared/github/checks/check-types'
 import type {
   GitHubAssignableUser,
-  GitHubOwnerRepo,
   PRInfo
 } from '../../../../src/shared/github/pull-requests/pull-request-types'
+import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../../src/shared/github/repositories/repository-identity'
 import type { GitHubWorkItemDetails } from '../../../../src/shared/github/work-items/work-item-types'
 import type { HostedReviewInfo } from '../../../../src/shared/source-control/hosted-review/hosted-review-contracts'
 import { refusedRpcMessageOrFallback } from '../../transport/rpc/rpc-refusal-message'

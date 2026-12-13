@@ -6,8 +6,8 @@ import {
   type WorktreeOccurrenceSection
 } from '../../../src/shared/sidebar-list/lineage/worktree-occurrence-plan'
 import type { WorkspaceStatusDefinition } from '../../../src/shared/worktree/types'
+import { DEFAULT_WORKSPACE_STATUSES } from '../../../src/shared/workspace/status/workspace-status-defaults'
 import {
-  DEFAULT_WORKSPACE_STATUSES,
   getWorkspaceStatus,
   getWorkspaceStatusGroupKey,
   withDefaultWorkspaceStatuses
@@ -126,6 +126,8 @@ function phoneRowFacts(
 ): WorkspaceRowFactReader<Worktree> {
   return {
     isArchived: (w) => w.isArchived === true,
+    isInHiddenProject: () => false,
+    isProjectHidden: () => false,
     isFolderWorkspace: (w) => w.workspaceKind === 'folder-workspace',
     repoId: (w) => w.repoId,
     hostId: (w) => resolveWorktreeHostId(w, repoHostIdByRepoId),

@@ -25,7 +25,25 @@ import { useHostRepoMetadata } from './use-host-repo-metadata'
 import { peekStoredHost, useHostScreenIdentity } from './use-host-screen-identity'
 import { useHostScreenState } from './use-host-screen-state'
 import { useHostViewSettings } from './use-host-view-settings'
-import { countActiveWorkspaceFilters } from '../../../src/shared/workspace-view/workspace-row-filters'
+import {
+  activeWorkspaceRowFilterKeys,
+  type WorkspaceRowFilters
+} from '../../../src/shared/workspace-view/workspace-row-filters'
+
+// Why local: 12-12 shared removed countActiveWorkspaceFilters; the badge policy
+// is unchanged from the 11-11-pre contract this screen implements.
+function countActiveWorkspaceFilters(
+  filters: WorkspaceRowFilters,
+  knownRepoIds: readonly string[]
+): number {
+  const counted = activeWorkspaceRowFilterKeys(filters).filter(
+    (key) =>
+      key !== 'filterRepoIds' &&
+      (key !== 'alwaysShowDefaultBranchWorkspace' || filters.hideSleepingWorkspaces)
+  )
+  const selectedRepoCount = knownRepoIds.filter((id) => filters.filterRepoIds.includes(id)).length
+  return counted.length + selectedRepoCount
+}
 import { useHostWorktreeActions } from './use-host-worktree-actions'
 import { useHostWorktreeCatalog } from './use-host-worktree-catalog'
 import { useHostDisplay } from '../host-descriptors/use-host-display'

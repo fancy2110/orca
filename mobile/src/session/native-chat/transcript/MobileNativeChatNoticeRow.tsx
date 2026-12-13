@@ -344,6 +344,11 @@ export function MobileNativeChatNoticeRow({
         </View>
       )
     }
+    default:
+      // Newer host notice kinds (compaction, harness-switched, automatic/account-switch,
+      // permission-next-message, auto-review-denied) are not surfaced by this interim mobile
+      // build; the host still records them, so the row stays quiet.
+      return null
   }
 }
 

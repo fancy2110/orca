@@ -26,6 +26,11 @@ export function nativeChatToolRowVerbCopy(t: Translate): Record<NativeChatToolRo
     triedFetch: t('chat.nativeChatToolLine.triedFetch', 'Tried to fetch'),
     searchingWeb: t('chat.nativeChatToolLine.searchingWeb', 'Searching the web'),
     searchedWeb: t('chat.nativeChatToolLine.searchedWeb', 'Searched the web'),
-    triedSearchWeb: t('chat.nativeChatToolLine.triedSearchWeb', 'Tried to search the web')
+    triedSearchWeb: t('chat.nativeChatToolLine.triedSearchWeb', 'Tried to search the web'),
+    scheduled: t('chat.nativeChatToolLine.scheduled', 'Scheduled'),
+    scheduling: t('chat.nativeChatToolLine.scheduling', 'Scheduling'),
+    task: t('chat.nativeChatToolLine.task', 'Task'),
+    updatedPlan: t('chat.nativeChatToolLine.updatedPlan', 'Updated plan'),
+    updatingPlan: t('chat.nativeChatToolLine.updatingPlan', 'Updating plan')
   }
 }

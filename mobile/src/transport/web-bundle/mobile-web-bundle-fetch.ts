@@ -1,4 +1,4 @@
-import { CryptoDigestAlgorithm, digest } from 'expo-crypto'
+import { sha256 } from '@noble/hashes/sha256'
 import { PrioritySemaphore } from '../../../../src/shared/concurrency/priority-semaphore'
 import { mobileWebBundleManifestRead } from './mobile-web-bundle-operations'
 import {
@@ -314,7 +314,7 @@ async function verifyReassembledAsset(
     )
   }
   // Native: hashing in JS held the JS thread for seconds, and React's progress renders waited on it.
-  const hashed = toHex(new Uint8Array(await digest(CryptoDigestAlgorithm.SHA256, whole)))
+  const hashed = toHex(sha256(whole))
   if (hashed !== asset.entry.sha256) {
     throw new MobileWebBundleFetchError(
       'asset-checksum-mismatch',

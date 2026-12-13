@@ -42,12 +42,12 @@ export function useMobileNativeChatPromptPresentation({
     async (send: string): Promise<boolean> => {
       const accepted = await respondPermission(send)
       // A folder-trust dialog stays up until the host settles it; the card keeps the composer locked meanwhile.
-      if (accepted && !permission?.holdsComposer) {
+      if (accepted && permission?.startupDialog == null) {
         dismissPrompt()
       }
       return accepted
     },
-    [respondPermission, dismissPrompt, permission?.holdsComposer]
+    [respondPermission, dismissPrompt, permission?.startupDialog]
   )
   return {
     occurrenceKey: promptKey === null ? null : JSON.stringify([scopeKey, sessionKey, promptKey]),

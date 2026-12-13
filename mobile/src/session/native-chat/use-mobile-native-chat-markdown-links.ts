@@ -104,7 +104,7 @@ async function loadGitHubReferenceRepo(
   }
   const repoId = getRepoIdFromWorktreeId(worktreeId)
   const repo = repoLinkFieldsSchema.safeParse(repos.value.find((row) => row.id === repoId))
-  return repo.success ? githubReferenceRepo(repo.data, githubRepoIdentityKey(slug.result)) : null
+  return repo.success ? githubReferenceRepo(githubRepoIdentityKey(slug.result)) : null
 }
 
 /** One per chat: file-path existence and the repo bare `#123` refs point to. */

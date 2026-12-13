@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ComponentProps } from 'react'
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Animated, type ScrollView } from 'react-native'
+import { Animated, View, type ScrollView } from 'react-native'
 import { useRouter } from 'expo-router'
 import { Smartphone, Type } from 'lucide-react-native'
 import { colors, spacing } from '../theme/mobile-theme'

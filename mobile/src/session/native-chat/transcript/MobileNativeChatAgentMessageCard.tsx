@@ -53,6 +53,8 @@ export const MobileNativeChatAgentMessageCard = memo(function MobileNativeChatAg
     task: t('chat.agentMessage.taskFromCoordinator', 'Task from coordinator'),
     coordinator: t('chat.agentMessage.messageFromCoordinator', 'Message from coordinator'),
     worker: t('chat.agentMessage.updateFromWorker', 'Update from worker'),
+    'followed-up-worker': t('chat.agentMessage.followedUpWorker', 'Followed up with worker'),
+    'reopened-worker': t('chat.agentMessage.reopenedWorker', 'Reopened worker'),
     generic: t('chat.agentMessage.messageFrom', 'Message from')
   }
   const heading = headings[agentMessageHeading(from, message)]

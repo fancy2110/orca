@@ -7,9 +7,9 @@ import type {
   GitHubPRFile,
   GitHubPRMergeMethodSettings,
   GitHubPRReviewSummary,
-  GitHubRepositoryIdentity,
   ProviderCheckSummary
 } from '../../../../src/shared/github/pull-requests/pull-request-types'
+import type { GitHubRepositoryIdentity } from '../../../../src/shared/github/repositories/repository-identity'
 import type { PRCheckDetail } from '../../../../src/shared/github/checks/check-types'
 
 // Require entity identity, salvage malformed list members, and default other fields for unguarded renderers.
