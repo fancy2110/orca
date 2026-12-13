@@ -46,12 +46,7 @@ import { hostOs } from '../src/platform/host-os'
 import { PermissionStatus, type PermissionResponse } from 'expo-modules-core'
 
 // expo-camera has no Harmony build yet: route users to paste-code entry.
-const harmonyCameraPermission: PermissionResponse = {
-  status: PermissionStatus.DENIED,
-  expires: 'never',
-  granted: false,
-  canAskAgain: false
-}
+const harmonyCameraPermission: PermissionResponse = { status: PermissionStatus.DENIED, expires: 'never', granted: false, canAskAgain: false }
 const useCameraPermissions: typeof upstreamUseCameraPermissions =
   hostOs() === 'harmony'
     ? () => [harmonyCameraPermission, async () => harmonyCameraPermission, async () => harmonyCameraPermission]
@@ -132,10 +127,7 @@ export default function PairScanScreen() {
       if (!offer) {
         setStatus('error')
         setErrorMessage(
-          t(
-            'app.pairScan.invalidPairingCode',
-            'Not a valid pairing code — copy it from your computer and paste again'
-          )
+          t('app.pairScan.invalidPairingCode', 'Not a valid pairing code — copy it from your computer and paste again')
         )
         processingRef.current = false
         return
@@ -280,19 +272,10 @@ export default function PairScanScreen() {
           </Text>
           <Text style={styles.subtitle}>
             {canAskAgain
-              ? t(
-                  'app.pairScan.cameraPermissionDescription',
-                  'Scan the QR code from Orca on your desktop, or paste the pairing code instead.'
-                )
+              ? t('app.pairScan.cameraPermissionDescription', 'Scan the QR code from Orca on your desktop, or paste the pairing code instead.')
               : cameraUnavailable
-                ? t(
-                    'app.pairScan.harmonyNoCamera',
-                    'Camera scanning is not available on this device yet. Paste the pairing code shown under the desktop QR instead.'
-                  )
-                : t(
-                    'app.pairScan.cameraDisabledDescription',
-                    'Enable camera access in Settings, or paste the pairing code instead.'
-                  )}
+                ? t('app.pairScan.harmonyNoCamera', 'Camera scanning is not available on this device yet. Paste the pairing code shown under the desktop QR instead.')
+                : t('app.pairScan.cameraDisabledDescription', 'Enable camera access in Settings, or paste the pairing code instead.')}
           </Text>
           <Pressable
             style={({ pressed }) => [styles.primaryButton, pressed && pressedStyle]}
@@ -327,14 +310,8 @@ export default function PairScanScreen() {
         <TextInputModal
           visible={pasteVisible}
           title={t('app.pairScan.pasteCodeTitle', 'Paste pairing code')}
-          message={t(
-            'app.pairScan.pasteCodeMessage',
-            'Copy the code shown under the QR on your computer.'
-          )}
-          placeholder={t(
-            'app.pairScan.pasteCodePlaceholder',
-            'orca://pair?code=... or paste the code'
-          )}
+          message={t('app.pairScan.pasteCodeMessage', 'Copy the code shown under the QR on your computer.')}
+          placeholder={t('app.pairScan.pasteCodePlaceholder', 'orca://pair?code=... or paste the code')}
           onSubmit={handlePasteSubmit}
           onCancel={() => setPasteVisible(false)}
         />
@@ -441,14 +418,8 @@ export default function PairScanScreen() {
       <TextInputModal
         visible={pasteVisible}
         title={t('app.pairScan.pasteCodeTitle', 'Paste pairing code')}
-        message={t(
-          'app.pairScan.pasteCodeMessage',
-          'Copy the code shown under the QR on your computer.'
-        )}
-        placeholder={t(
-          'app.pairScan.pasteCodePlaceholder',
-          'orca://pair?code=... or paste the code'
-        )}
+        message={t('app.pairScan.pasteCodeMessage', 'Copy the code shown under the QR on your computer.')}
+        placeholder={t('app.pairScan.pasteCodePlaceholder', 'orca://pair?code=... or paste the code')}
         onSubmit={handlePasteSubmit}
         onCancel={() => setPasteVisible(false)}
       />

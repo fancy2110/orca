@@ -9,248 +9,207 @@ import { TEXT_GENERATION_PLAN_FAILURE_COPY } from './text-generation-plan-failur
 type CopyValues = Record<string, string | number>
 
 const COPY: Record<TextGenerationFailureCode, (values: CopyValues) => string> = {
-  promptTooLargeForWindows: (values) =>
-    translate(
+  promptTooLargeForWindows: (values) => translate(
       'sourceControl.textGenerationFailure.promptTooLargeForWindows',
       '{{label}} prompt is too large for the Windows command line. Stage fewer changes and try again.',
       values
     ),
-  promptTooLargeForArgument: (values) =>
-    translate(
+  promptTooLargeForArgument: (values) => translate(
       'sourceControl.textGenerationFailure.promptTooLargeForArgument',
       '{{label}} prompt is too large to pass as a single command-line argument. Stage fewer changes and try again.',
       values
     ),
-  agentCouldNotStart: (values) =>
-    translate(
+  agentCouldNotStart: (values) => translate(
       'sourceControl.textGenerationFailure.agentCouldNotStart',
       '{{label}} could not be started. Check the agent command in Settings and try again.',
       values
     ),
-  agentFailedToStart: (values) =>
-    translate(
+  agentFailedToStart: (values) => translate(
       'sourceControl.textGenerationFailure.agentFailedToStart',
       '{{label}} failed to start. Check the agent command in Settings and try again.',
       values
     ),
-  agentBinaryNotFound: (values) =>
-    translate(
+  agentBinaryNotFound: (values) => translate(
       'sourceControl.textGenerationFailure.agentBinaryNotFound',
       '{{binary}} not found on PATH. Install {{label}} to use AI commit messages.',
       values
     ),
-  timedOut: (values) =>
-    translate(
+  timedOut: (values) => translate(
       'sourceControl.textGenerationFailure.timedOut',
       'Generation timed out after {{seconds}}s.',
       values
     ),
-  outputTooLarge: (values) =>
-    translate(
+  outputTooLarge: (values) => translate(
       'sourceControl.textGenerationFailure.outputTooLarge',
       '{{label}} CLI command produced too much output. Check the agent CLI configuration and try again.',
       values
     ),
-  windowsBatchUnsafeArguments: (values) =>
-    translate(
+  windowsBatchUnsafeArguments: (values) => translate(
       'sourceControl.textGenerationFailure.windowsBatchUnsafeArguments',
       "{{label}} runs through a Windows batch script that cannot take the multi-line prompt as an argument. Point Settings at the agent's executable, or use a custom command without {prompt} so Orca sends the prompt on stdin.",
       values
     ),
-  cliTerminated: (values) =>
-    translate(
+  cliTerminated: (values) => translate(
       'sourceControl.textGenerationFailure.cliTerminated',
       '{{label}} CLI command was terminated before exiting.',
       values
     ),
-  cliTerminatedWithDetail: (values) =>
-    translate(
+  cliTerminatedWithDetail: (values) => translate(
       'sourceControl.textGenerationFailure.cliTerminatedWithDetail',
       '{{label}} CLI command was terminated before exiting: {{detail}}',
       values
     ),
-  cliFailed: (values) =>
-    translate(
+  cliFailed: (values) => translate(
       'sourceControl.textGenerationFailure.cliFailed',
       '{{label}} CLI command failed with code {{exitCode}}.',
       values
     ),
-  cliFailedWithDetail: (values) =>
-    translate(
+  cliFailedWithDetail: (values) => translate(
       'sourceControl.textGenerationFailure.cliFailedWithDetail',
       '{{label}} CLI command failed with code {{exitCode}}: {{detail}}',
       values
     ),
-  agentReportedError: (values) =>
-    translate(
+  agentReportedError: (values) => translate(
       'sourceControl.textGenerationFailure.agentReportedError',
       '{{label}} reported an error.',
       values
     ),
-  emptyCommitMessage: (values) =>
-    translate(
+  emptyCommitMessage: (values) => translate(
       'sourceControl.textGenerationFailure.emptyCommitMessage',
       '{{label}} returned an empty message.',
       values
     ),
-  emptyCommitMessageWithDetail: (values) =>
-    translate(
+  emptyCommitMessageWithDetail: (values) => translate(
       'sourceControl.textGenerationFailure.emptyCommitMessageWithDetail',
       '{{label}} returned an empty message. CLI output: {{detail}}',
       values
     ),
-  emptyPullRequestDetails: (values) =>
-    translate(
+  emptyPullRequestDetails: (values) => translate(
       'sourceControl.textGenerationFailure.emptyPullRequestDetails',
       '{{label}} returned an empty details.',
       values
     ),
-  emptyPullRequestDetailsWithDetail: (values) =>
-    translate(
+  emptyPullRequestDetailsWithDetail: (values) => translate(
       'sourceControl.textGenerationFailure.emptyPullRequestDetailsWithDetail',
       '{{label}} returned an empty details. CLI output: {{detail}}',
       values
     ),
-  emptyJiraSummary: (values) =>
-    translate(
+  emptyJiraSummary: (values) => translate(
       'sourceControl.textGenerationFailure.emptyJiraSummary',
       '{{label}} returned an empty summary.',
       values
     ),
-  emptyJiraSummaryWithDetail: (values) =>
-    translate(
+  emptyJiraSummaryWithDetail: (values) => translate(
       'sourceControl.textGenerationFailure.emptyJiraSummaryWithDetail',
       '{{label}} returned an empty summary. CLI output: {{detail}}',
       values
     ),
-  commitMessageUnparseable: (values) =>
-    translate(
+  commitMessageUnparseable: (values) => translate(
       'sourceControl.textGenerationFailure.commitMessageUnparseable',
       'Generated commit message could not be parsed.',
       values
     ),
-  pullRequestDetailsUnparseable: (values) =>
-    translate(
+  pullRequestDetailsUnparseable: (values) => translate(
       'sourceControl.textGenerationFailure.pullRequestDetailsUnparseable',
       'Generated pull request details could not be parsed.',
       values
     ),
-  jiraSummaryEmptyAfterSanitization: (values) =>
-    translate(
+  jiraSummaryEmptyAfterSanitization: (values) => translate(
       'sourceControl.textGenerationFailure.jiraSummaryEmptyAfterSanitization',
       'Generated summary was empty after sanitization.',
       values
     ),
-  jiraDescriptionRequired: (values) =>
-    translate(
+  jiraDescriptionRequired: (values) => translate(
       'sourceControl.textGenerationFailure.jiraDescriptionRequired',
       'Description is required.',
       values
     ),
-  jiraAccountDisconnected: (values) =>
-    translate(
+  jiraAccountDisconnected: (values) => translate(
       'sourceControl.textGenerationFailure.jiraAccountDisconnected',
       'Reconnect the selected Jira account on this host.',
       values
     ),
-  jiraSummaryBusyInOtherDraft: (values) =>
-    translate(
+  jiraSummaryBusyInOtherDraft: (values) => translate(
       'sourceControl.textGenerationFailure.jiraSummaryBusyInOtherDraft',
       'A Jira title is already being generated in another draft.',
       values
     ),
-  stagedChangesReadFailed: (values) =>
-    translate(
+  stagedChangesReadFailed: (values) => translate(
       'sourceControl.textGenerationFailure.stagedChangesReadFailed',
       'Failed to read staged changes.',
       values
     ),
-  noStagedChanges: (values) =>
-    translate(
+  noStagedChanges: (values) => translate(
       'sourceControl.textGenerationFailure.noStagedChanges',
       'No staged changes to summarize.',
       values
     ),
-  noBranchChanges: (values) =>
-    translate(
+  noBranchChanges: (values) => translate(
       'sourceControl.textGenerationFailure.noBranchChanges',
       'No branch changes to summarize.',
       values
     ),
-  commandTemplateEmptyCommitMessage: (values) =>
-    translate(
+  commandTemplateEmptyCommitMessage: (values) => translate(
       'sourceControl.textGenerationFailure.commandTemplateEmptyCommitMessage',
       'Command template is empty for commit messages.',
       values
     ),
-  commandTemplateEmptyPullRequest: (values) =>
-    translate(
+  commandTemplateEmptyPullRequest: (values) => translate(
       'sourceControl.textGenerationFailure.commandTemplateEmptyPullRequest',
       'Command template is empty for pull request details.',
       values
     ),
-  commandTemplateEmptyBranchName: (values) =>
-    translate(
+  commandTemplateEmptyBranchName: (values) => translate(
       'sourceControl.textGenerationFailure.commandTemplateEmptyBranchName',
       'Command template is empty for branch names.',
       values
     ),
-  commandTemplateEmptyChatName: (values) =>
-    translate(
+  commandTemplateEmptyChatName: (values) => translate(
       'sourceControl.textGenerationFailure.commandTemplateEmptyChatName',
       'Command template is empty for chat names.',
       values
     ),
-  sourceControlAgentUnsupported: (values) =>
-    translate(
+  sourceControlAgentUnsupported: (values) => translate(
       'sourceControl.textGenerationFailure.sourceControlAgentUnsupported',
       'Choose a supported Source Control AI agent for this action in Settings -> Git -> Source Control AI. Supported agents: {{agents}}, or Custom command.',
       values
     ),
-  chatNameAgentUnsupported: (values) =>
-    translate(
+  chatNameAgentUnsupported: (values) => translate(
       'sourceControl.textGenerationFailure.chatNameAgentUnsupported',
       'Choose a supported chat name agent for this action in Settings -> Chat -> Chat names. Supported agents: {{agents}}, or Custom command.',
       values
     ),
-  sourceControlCustomCommandEmpty: (values) =>
-    translate(
+  sourceControlCustomCommandEmpty: (values) => translate(
       'sourceControl.textGenerationFailure.sourceControlCustomCommandEmpty',
       'Custom command is empty. Add one in Settings -> Git -> Source Control AI.',
       values
     ),
-  chatNameCustomCommandEmpty: (values) =>
-    translate(
+  chatNameCustomCommandEmpty: (values) => translate(
       'sourceControl.textGenerationFailure.chatNameCustomCommandEmpty',
       'Custom command is empty. Add one in Settings -> Chat -> Chat names.',
       values
     ),
-  agentCannotGenerateCommitMessage: (values) =>
-    translate(
+  agentCannotGenerateCommitMessage: (values) => translate(
       'sourceControl.textGenerationFailure.agentCannotGenerateCommitMessage',
       'Agent "{{agent}}" does not support Source Control AI commit messages. Supported agents: {{agents}}, or Custom command.',
       values
     ),
-  agentCannotGeneratePullRequest: (values) =>
-    translate(
+  agentCannotGeneratePullRequest: (values) => translate(
       'sourceControl.textGenerationFailure.agentCannotGeneratePullRequest',
       'Agent "{{agent}}" does not support Source Control AI pull request details. Supported agents: {{agents}}, or Custom command.',
       values
     ),
-  agentCannotGenerateBranchName: (values) =>
-    translate(
+  agentCannotGenerateBranchName: (values) => translate(
       'sourceControl.textGenerationFailure.agentCannotGenerateBranchName',
       'Agent "{{agent}}" does not support Source Control AI branch names. Supported agents: {{agents}}, or Custom command.',
       values
     ),
-  agentCannotGenerateChatName: (values) =>
-    translate(
+  agentCannotGenerateChatName: (values) => translate(
       'sourceControl.textGenerationFailure.agentCannotGenerateChatName',
       'Agent "{{agent}}" does not support chat names. Supported agents: {{agents}}, or Custom command.',
       values
     ),
-  noModelForAgent: (values) =>
-    translate(
+  noModelForAgent: (values) => translate(
       'sourceControl.textGenerationFailure.noModelForAgent',
       'No model is available for {{label}}.',
       values
@@ -258,24 +217,15 @@ const COPY: Record<TextGenerationFailureCode, (values: CopyValues) => string> = 
   ...TEXT_GENERATION_PLAN_FAILURE_COPY,
   ...AGENT_OUTPUT_FAILURE_COPY,
 
-  commandTemplateEmptyDictationCleanup: (values) =>
-    translate('sourceControl.textGeneration.commandTemplateEmptyDictationCleanup', "Command template is empty for dictation cleanup.", values),
-  claudeCliCannotRunToolFree: (values) =>
-    translate('sourceControl.textGeneration.claudeCliCannotRunToolFree', "Claude Code needs an update.", values),
-  dictationCleanupAgentUnsupported: (values) =>
-    translate('sourceControl.textGeneration.dictationCleanupAgentUnsupported', "Choose a supported agent for AI cleanup in Settings -> Voice -> Cleanup. Supported agents: {{agents}}, or Custom command.", values),
-  agentCannotGenerateDictationCleanup: (values) =>
-    translate('sourceControl.textGeneration.agentCannotGenerateDictationCleanup', "Agent '{{agent}}' does not support dictation cleanup. Supported agents: {{agents}}, or Custom command.", values),
-  planCustomCommandEmpty: (values) =>
-    translate('sourceControl.textGeneration.planCustomCommandEmpty', "Custom command is empty. Add one in Settings → Git → AI Commit Messages.", values),
-  planAgentUnsupported: (values) =>
-    translate('sourceControl.textGeneration.planAgentUnsupported', "Agent '{{agent}}' does not support AI commit messages.", values),
-  planModelUnavailable: (values) =>
-    translate('sourceControl.textGeneration.planModelUnavailable', "Model '{{model}}' is not available for {{label}}.", values),
-  planModelWithoutThinking: (values) =>
-    translate('sourceControl.textGeneration.planModelWithoutThinking', "Model '{{model}}' does not support a thinking effort level.", values),
-  planThinkingLevelInvalid: (values) =>
-    translate('sourceControl.textGeneration.planThinkingLevelInvalid', "Thinking level '{{level}}' is not valid for {{model}}.", values),
+  commandTemplateEmptyDictationCleanup: (values) => translate('sourceControl.textGeneration.commandTemplateEmptyDictationCleanup', "Command template is empty for dictation cleanup.", values),
+  claudeCliCannotRunToolFree: (values) => translate('sourceControl.textGeneration.claudeCliCannotRunToolFree', "Claude Code needs an update.", values),
+  dictationCleanupAgentUnsupported: (values) => translate('sourceControl.textGeneration.dictationCleanupAgentUnsupported', "Choose a supported agent for AI cleanup in Settings -> Voice -> Cleanup. Supported agents: {{agents}}, or Custom command.", values),
+  agentCannotGenerateDictationCleanup: (values) => translate('sourceControl.textGeneration.agentCannotGenerateDictationCleanup', "Agent '{{agent}}' does not support dictation cleanup. Supported agents: {{agents}}, or Custom command.", values),
+  planCustomCommandEmpty: (values) => translate('sourceControl.textGeneration.planCustomCommandEmpty', "Custom command is empty. Add one in Settings → Git → AI Commit Messages.", values),
+  planAgentUnsupported: (values) => translate('sourceControl.textGeneration.planAgentUnsupported', "Agent '{{agent}}' does not support AI commit messages.", values),
+  planModelUnavailable: (values) => translate('sourceControl.textGeneration.planModelUnavailable', "Model '{{model}}' is not available for {{label}}.", values),
+  planModelWithoutThinking: (values) => translate('sourceControl.textGeneration.planModelWithoutThinking', "Model '{{model}}' does not support a thinking effort level.", values),
+  planThinkingLevelInvalid: (values) => translate('sourceControl.textGeneration.planThinkingLevelInvalid', "Thinking level '{{level}}' is not valid for {{model}}.", values),
 }
 
 function isTextGenerationFailureCode(code: unknown): code is TextGenerationFailureCode {
