@@ -7,8 +7,7 @@ import {
   shouldShowSessionHeaderChecksAction,
   panelRouteDescriptor
 } from './session-panel-host'
-import type { ActionSheetAction } from '../components/sheets/ActionSheetModal'
-import { mobileAgentLoadStatusRow } from './agent-launch/mobile-agent-load-status-row'
+import { MobileAgentIcon } from '../components/MobileAgentIcon'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import {
   useWorkspaceExecutionHost,
@@ -16,11 +15,9 @@ import {
   workspaceRouteParams
 } from '../navigation/workspace-execution-host'
 import type { MobileSessionPresentationModel } from './use-mobile-session-presentation'
-import { useHostUpdateToast } from '../host-update-notice/HostUpdateNotice'
 
 export function useMobileSessionPanelRouteActions(scope: MobileSessionPresentationModel) {
   const t = useMobileTranslation()
-  const hostUpdate = useHostUpdateToast()
   const executionHost = useWorkspaceExecutionHost()
   const {
     hostId,
@@ -52,51 +49,134 @@ export function useMobileSessionPanelRouteActions(scope: MobileSessionPresentati
     quickCommandsSupported,
     showToast
   } = scope
-  const agentStatusRow = (errorHint: string): ActionSheetAction | null =>
-    mobileAgentLoadStatusRow({
-      loadState: createTabAgentLoadState,
-      optionCount: createTabAgentOptions.length,
-      errorHint,
-      t
-    })
-  const createTabAgentStatusRow = agentStatusRow(
-    t('session.usePanelRouteActions.checkHostHint', 'Check the host connection')
-  )
-  const sendDiffNotesStatusRow = agentStatusRow(
-    t('session.usePanelRouteActions.copyNotesHint', 'Copy notes instead')
-  )
-  const sendDiffNotesAgentActions: ActionSheetAction[] =
-    pendingDiffNotesDelivery === null
-      ? []
-      : sendDiffNotesStatusRow
-        ? [sendDiffNotesStatusRow]
-        : createTabAgentOptions.map((option) => ({
+  const otherRuntimeAgentRow = {
+    id: 'otherServerAgents',
+    label: t('session.usePanelRouteActions.otherServerAgents', 'Agents on Another Server'),
+    hint: t('session.usePanelRouteActions.pairServerHint', 'Pair that server directly'),
+    icon: Bot,
+    disabled: true,
+    onPress: () => {}
+  }
+  const createTabAgentActions =
+    createTabAgentLoadState === 'loading'
+      ? [
+          {
+            id: 'detectingAgents',
+            label: t('session.usePanelRouteActions.detectingAgents', 'Detecting Agents'),
+            icon: Bot,
+            disabled: true,
+            loading: true,
+            onPress: () => {}
+          }
+        ]
+      : createTabAgentOptions.length > 0
+        ? createTabAgentOptions.map((option) => ({
             id: `agent:${option.agent}`,
             label: option.label,
-            hint: t('session.usePanelRouteActions.newSessionHint', 'New agent session'),
-            icon: Bot,
+            renderIcon: () => <MobileAgentIcon agentId={option.agent} size={16} />,
             onPress: () => {
-              const delivery = pendingDiffNotesDelivery
-              setPendingDiffNotesDelivery(null)
-              if (!delivery) {
-                return
-              }
-              void sendDiffNotesToNewAgent(delivery, async () => {
-                await handleCreateTerminal(option.agent, {
-                  initialPrompt: delivery.prompt,
-                  onPromptSent: () => void clearDeliveredDiffComments(delivery.comments)
-                })
-              })
+              setShowCreateTabDrawer(false)
+              void handleCreateTerminal(option.agent)
             }
           }))
+        : createTabAgentLoadState === 'loaded'
+          ? [
+              {
+                id: 'noEnabledAgents',
+                label: t('session.usePanelRouteActions.noEnabledAgents', 'No Enabled Agents'),
+                icon: Bot,
+                disabled: true,
+                onPress: () => {}
+              }
+            ]
+          : createTabAgentLoadState === 'other-runtime'
+            ? [otherRuntimeAgentRow]
+            : createTabAgentLoadState === 'error'
+              ? [
+                  {
+                    id: 'presetsUnavailable',
+                    label: t(
+                      'session.usePanelRouteActions.presetsUnavailable',
+                      'Agent Presets Unavailable'
+                    ),
+                    hint: t(
+                      'session.usePanelRouteActions.checkHostHint',
+                      'Check the host connection'
+                    ),
+                    icon: Bot,
+                    disabled: true,
+                    onPress: () => {}
+                  }
+                ]
+              : []
+  const sendDiffNotesAgentActions =
+    pendingDiffNotesDelivery === null
+      ? []
+      : createTabAgentLoadState === 'loading'
+        ? [
+            {
+              id: 'detectingAgents',
+              label: t('session.usePanelRouteActions.detectingAgents', 'Detecting Agents'),
+              icon: Bot,
+              disabled: true,
+              loading: true,
+              onPress: () => {}
+            }
+          ]
+        : createTabAgentOptions.length > 0
+          ? createTabAgentOptions.map((option) => ({
+              id: `agent:${option.agent}`,
+              label: option.label,
+              hint: t('session.usePanelRouteActions.newSessionHint', 'New agent session'),
+              icon: Bot,
+              onPress: () => {
+                const delivery = pendingDiffNotesDelivery
+                setPendingDiffNotesDelivery(null)
+                if (!delivery) {
+                  return
+                }
+                void sendDiffNotesToNewAgent(delivery, async () => {
+                  await handleCreateTerminal(option.agent, {
+                    initialPrompt: delivery.prompt,
+                    onPromptSent: () => void clearDeliveredDiffComments(delivery.comments)
+                  })
+                })
+              }
+            }))
+          : createTabAgentLoadState === 'loaded'
+            ? [
+                {
+                  id: 'noEnabledAgents',
+                  label: t('session.usePanelRouteActions.noEnabledAgents', 'No Enabled Agents'),
+                  icon: Bot,
+                  disabled: true,
+                  onPress: () => {}
+                }
+              ]
+            : createTabAgentLoadState === 'other-runtime'
+              ? [otherRuntimeAgentRow]
+              : createTabAgentLoadState === 'error'
+                ? [
+                    {
+                      id: 'presetsUnavailable',
+                      label: t(
+                        'session.usePanelRouteActions.presetsUnavailable',
+                        'Agent Presets Unavailable'
+                      ),
+                      hint: t('session.usePanelRouteActions.copyNotesHint', 'Copy notes instead'),
+                      icon: Bot,
+                      disabled: true,
+                      onPress: () => {}
+                    }
+                  ]
+                : []
 
   const handleSessionContentRowLayout = useCallback((event: LayoutChangeEvent) => {
     const width = Math.round(event.nativeEvent.layout.width)
     setSessionContentRowWidth((prev) => (prev === width ? prev : width))
   }, [])
 
-  // `params` say where a pushed panel opens; a docked one is told by its own state.
-  const handlePanelTap = (tapped: Exclude<ActivePanel, null>, params?: Record<string, string>) => {
+  const handlePanelTap = (tapped: Exclude<ActivePanel, null>) => {
     const action = resolvePanelAction({ canDock: canDockPanel, tapped, current: activePanel })
     if (action.kind === 'dock') {
       setActivePanel(action.next)
@@ -110,7 +190,6 @@ export function useMobileSessionPanelRouteActions(scope: MobileSessionPresentati
         worktreeId,
         name: worktreeName || '',
         ...descriptor.params,
-        ...params,
         ...workspaceRouteParams(executionHost)
       }
     })
@@ -144,7 +223,10 @@ export function useMobileSessionPanelRouteActions(scope: MobileSessionPresentati
     }
     showToast(
       quickCommandsSupported === false
-        ? hostUpdate
+        ? t(
+            'session.tabStrip.quickCommandsUpdateRequired',
+            'Desktop update required for quick commands'
+          )
         : t(
             'session.tabStrip.checkingCapabilities',
             'Checking desktop capabilities — try again in a moment'
@@ -153,7 +235,7 @@ export function useMobileSessionPanelRouteActions(scope: MobileSessionPresentati
     )
   }
   return {
-    createTabAgentStatusRow,
+    createTabAgentActions,
     sendDiffNotesAgentActions,
     handleSessionContentRowLayout,
     handlePanelTap,

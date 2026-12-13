@@ -1,9 +1,9 @@
 import { ArrowUpFromLine, X } from 'lucide-react-native'
 import { Pressable, Text, View } from 'react-native'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { radii, spacing } from '../theme/mobile-theme'
-import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
-import { useMobileColors } from '../theme/use-mobile-color-scheme'
+import { colors, radii, spacing } from '../theme/mobile-theme'
+import { themedStyleSheet } from '../theme/themed-styles'
+import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
 
 export function AppUpdateCard(props: {
   version: string
@@ -11,8 +11,7 @@ export function AppUpdateCard(props: {
   onDismiss: () => void
 }) {
   const t = useMobileTranslation()
-  const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
+  useMobileColorScheme()
   const title = t('home.appUpdateCard.title', 'Orca {{version}} is available', {
     version: props.version
   })
@@ -53,13 +52,13 @@ export function AppUpdateCard(props: {
   )
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
+const styles = themedStyleSheet(() => ({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: spacing.lg,
+    marginTop: 26,
     borderRadius: radii.surface,
-    backgroundColor: colors.sheetGroup,
+    backgroundColor: colors.bgPanel,
     overflow: 'hidden'
   },
   cardMain: {
@@ -71,14 +70,14 @@ const stylesSheet = themedStyleSheet((colors) => ({
     paddingLeft: spacing.lg,
     paddingVertical: spacing.md
   },
-  cardPressed: { backgroundColor: colors.translucentFill },
+  cardPressed: { backgroundColor: colors.bgRaised },
   title: { flex: 1, minWidth: 0, color: colors.textPrimary, fontSize: 15, fontWeight: '600' },
   updateButton: {
     minHeight: 32,
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
     borderRadius: radii.control,
-    backgroundColor: colors.translucentFill
+    backgroundColor: colors.bgRaised
   },
   updateLabel: { color: colors.accentBlue, fontSize: 15, fontWeight: '600' },
   dismissButton: {
@@ -89,5 +88,5 @@ const stylesSheet = themedStyleSheet((colors) => ({
     alignItems: 'center',
     justifyContent: 'center'
   },
-  dismissPressed: { backgroundColor: colors.translucentFill }
+  dismissPressed: { backgroundColor: colors.bgRaised }
 }))

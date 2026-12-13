@@ -1,11 +1,11 @@
 import * as ExpoCrypto from 'expo-crypto'
 import { sha256 } from '@noble/hashes/sha256'
-import * as z from 'zod'
+import { z } from 'zod'
 import type {
   PairingRelay,
   PairingOffer
 } from '../../../src/shared/remote-runtime/pairing/mobile-relay-pairing-offer'
-import { hashRelayCredential } from '../../../src/shared/remote-runtime/relay/relay-credential-hash'
+import { hashMobileRelayCredential } from '../transport/relay/mobile-relay-credential-hash'
 
 const Base64Url32ByteSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/)
 
@@ -91,7 +91,7 @@ export function createMobileRelayPairingJournal(args: {
       relay: relayMetadata,
       installReqId,
       resumeConfirmReqId,
-      pendingResumeTokenHash: hashRelayCredential(pendingResumeToken)
+      pendingResumeTokenHash: hashMobileRelayCredential(pendingResumeToken)
     }),
     secrets: {
       v: 1,

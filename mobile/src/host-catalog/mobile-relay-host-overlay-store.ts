@@ -56,15 +56,11 @@ async function mutateOverlays(
   return mutation
 }
 
-export async function loadMobileRelayHostOverlays(): Promise<MobileRelayHostOverlay[]> {
-  await overlayMutation
-  return parseOverlays(await AsyncStorage.getItem(OVERLAY_STORAGE_KEY)) ?? []
-}
-
-export function partitionMobileRelayHostRoutingState(
-  overlays: readonly MobileRelayHostOverlay[],
+export async function loadMobileRelayHostRoutingState(
   existingHostIds: ReadonlySet<string>
-): { relays: Map<string, MobileRelayEndpoint>; orphanHostIds: string[] } {
+): Promise<{ relays: Map<string, MobileRelayEndpoint>; orphanHostIds: string[] }> {
+  await overlayMutation
+  const overlays = parseOverlays(await AsyncStorage.getItem(OVERLAY_STORAGE_KEY)) ?? []
   const relays = new Map<string, MobileRelayEndpoint>()
   const orphanHostIds: string[] = []
   for (const overlay of overlays) {
@@ -108,4 +104,8 @@ export async function removeMobileRelayHostRoutings(hostIds: readonly string[]):
     const next = overlays.filter((overlay) => !targets.has(overlay.hostId))
     return next.length === overlays.length ? overlays : next
   })
+}
+
+export function resetMobileRelayHostOverlayStoreForTests(): void {
+  overlayMutation = Promise.resolve()
 }

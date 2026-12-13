@@ -1,36 +1,29 @@
-/** What a new workspace's session says about its creation: the host's words, and whether setup needs a newer host. */
-export type MobileSessionCreateWarning = { text: string; setupUpdate: boolean }
-
 export type MobileSessionCreateWarningState = {
-  source: MobileSessionCreateWarning
-  visible: MobileSessionCreateWarning
+  source: string
+  visible: string
 }
 
-const NO_WARNING: MobileSessionCreateWarning = { text: '', setupUpdate: false }
-
 export function createMobileSessionCreateWarningState(
-  source: MobileSessionCreateWarning
+  source: string
 ): MobileSessionCreateWarningState {
   return { source, visible: source }
 }
 
 export function reconcileMobileSessionCreateWarningState(
   current: MobileSessionCreateWarningState,
-  source: MobileSessionCreateWarning
+  source: string
 ): MobileSessionCreateWarningState {
-  if (current.source.text === source.text && current.source.setupUpdate === source.setupUpdate) {
+  if (current.source === source) {
     return current
   }
   return createMobileSessionCreateWarningState(source)
 }
 
-/** Dismisses the warning's words or its update notice; each has its own ×. */
 export function dismissMobileSessionCreateWarningState(
-  current: MobileSessionCreateWarningState,
-  part: keyof MobileSessionCreateWarning
+  current: MobileSessionCreateWarningState
 ): MobileSessionCreateWarningState {
-  if (!current.visible[part]) {
+  if (!current.visible) {
     return current
   }
-  return { ...current, visible: { ...current.visible, [part]: NO_WARNING[part] } }
+  return { ...current, visible: '' }
 }

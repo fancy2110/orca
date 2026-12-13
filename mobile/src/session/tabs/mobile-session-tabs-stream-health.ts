@@ -1,17 +1,50 @@
-import { trackHostRequest } from '../../query/host-request-stall'
 import { sessionTabsListRead } from './mobile-session-tab-read-operations'
+import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import type { RpcFailure } from '../../transport/rpc/rpc-wire-types'
-import type {
-  MobileSessionTabsStreamHealthOptions,
-  RequestCohort,
-  RequestOwner,
-  SessionTabsApplyOutcome,
-  SessionTabsStreamSource,
-  StreamHealth,
-  StreamSubscription
-} from './mobile-session-tabs-stream-health-types'
 
-export type { SessionTabsApplyOutcome, SessionTabsStreamSource }
+export type SessionTabsApplyOutcome<Tab> =
+  | { accepted: false }
+  | { accepted: true; effectiveTabs: readonly Tab[]; applicationRevision?: number }
+
+export type SessionTabsStreamSource = 'list' | 'stream'
+
+type StreamHealth = 'probing' | 'live' | 'degraded'
+
+type RequestOwner = {
+  generation: number
+  barrier: number
+  requirement: number
+  applicationRevision: number
+}
+
+type RequestCohort = {
+  promise: Promise<void>
+  resolve: () => void
+  retry: boolean
+}
+
+type ControllerOptions<Result, Tab> = {
+  client: RpcClient
+  scope: string
+  apply: (result: Result) => SessionTabsApplyOutcome<Tab>
+  consumeAccepted: (
+    result: Result,
+    effectiveTabs: readonly Tab[],
+    source: SessionTabsStreamSource
+  ) => void
+  hasRecoveryNeed: () => boolean
+  allowRecoveryPoll?: () => boolean
+  getApplicationRevision?: () => number
+  onFetchStarted?: () => void
+  onFetchSucceeded?: (result: Result) => void
+  onFetchFailed?: (failure: RpcFailure) => void
+  onFetchErrored?: (error: unknown) => void
+}
+
+type StreamSubscription = {
+  listener: (payload: unknown) => void
+  cancel: () => void
+}
 
 export class MobileSessionTabsStreamHealth<Result, Tab> {
   private readonly inFlight = new Map<string, RequestCohort>()
@@ -26,7 +59,7 @@ export class MobileSessionTabsStreamHealth<Result, Tab> {
   private reconciliationActive = false
   private disposed = false
 
-  constructor(private readonly options: MobileSessionTabsStreamHealthOptions<Result, Tab>) {
+  constructor(private readonly options: ControllerOptions<Result, Tab>) {
     this.generation = this.readGeneration()
     this.applicationRevision = this.readApplicationRevision()
   }
@@ -79,10 +112,6 @@ export class MobileSessionTabsStreamHealth<Result, Tab> {
       }
       if (recoveryNeeded && this.options.allowRecoveryPoll?.() === false) {
         return null
-      }
-      // A live-stream recovery poll must not leave an unsatisfied requirement after its need clears.
-      if (recoveryNeeded && this.requirementRevision <= this.satisfiedRevision) {
-        return this.startCurrentRequest()
       }
     }
     return this.ensureReconciliation()
@@ -155,11 +184,10 @@ export class MobileSessionTabsStreamHealth<Result, Tab> {
 
   private applyCurrent(
     result: Result,
-    source: SessionTabsStreamSource,
-    listFence?: number
+    source: SessionTabsStreamSource
   ): SessionTabsApplyOutcome<Tab> {
     const generation = this.generation
-    const outcome = this.options.apply(result, source, listFence)
+    const outcome = this.options.apply(result)
     if (!outcome.accepted || !this.isCurrentGeneration(generation)) {
       return { accepted: false }
     }
@@ -202,8 +230,7 @@ export class MobileSessionTabsStreamHealth<Result, Tab> {
       generation: this.generation,
       barrier: this.barrier,
       requirement: this.requirementRevision,
-      applicationRevision: this.readApplicationRevision(),
-      listFence: this.options.captureListFence?.()
+      applicationRevision: this.readApplicationRevision()
     }
     const finish = (canDrain: boolean): void => {
       if (
@@ -227,12 +254,9 @@ export class MobileSessionTabsStreamHealth<Result, Tab> {
   private async runRequest(owner: RequestOwner): Promise<boolean> {
     try {
       this.options.onFetchStarted?.()
-      const response = await trackHostRequest(
-        this.options.client,
-        sessionTabsListRead.request(this.options.client, {
-          worktree: this.options.scope
-        })
-      )
+      const response = await sessionTabsListRead.request(this.options.client, {
+        worktree: this.options.scope
+      })
       if (!this.isCurrentGeneration(owner.generation)) {
         return false
       }
@@ -248,12 +272,10 @@ export class MobileSessionTabsStreamHealth<Result, Tab> {
         return false
       }
       if (owner.applicationRevision !== this.readApplicationRevision()) {
-        // Sender metadata orders by its own revision, so apply it even when a stream tick superseded tab state.
-        this.options.observeListResult?.(result, owner.listFence)
         return false
       }
       this.options.onFetchSucceeded?.(result)
-      const outcome = this.applyCurrent(result, 'list', owner.listFence)
+      const outcome = this.applyCurrent(result, 'list')
       if (!outcome.accepted || !this.isCurrentGeneration(owner.generation)) {
         return false
       }

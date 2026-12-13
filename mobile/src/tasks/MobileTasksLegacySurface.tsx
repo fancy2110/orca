@@ -1,25 +1,22 @@
 import { useState } from 'react'
-import {
-  isTasksGitHubUpdateRefusal,
-  TasksGitHubUpdateNotice
-} from './item-detail/mobile-tasks-error-text'
-import { describeLoadError } from '../components/feedback/load-error-description'
-import {
-  MobileTasksOfflineBanner,
-  mobileTasksListShowsError
-} from './task-list/mobile-tasks-list-state'
-import type { ConnectionPresentationModel } from './screen-state/use-mobile-tasks-connection-presentation'
+import { describeLoadError } from '../components/load-error-description'
+import { MobileTasksOfflineBanner, mobileTasksListShowsError } from './mobile-tasks-list-state'
+import type { ConnectionPresentationModel } from './use-mobile-tasks-connection-presentation'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { View, Text, Pressable } from 'react-native'
-import { AlertTriangle, GitBranch } from 'lucide-react-native'
-import { pressedStyle } from '../theme/mobile-theme'
-import { ActionSheetModal } from '../components/sheets/ActionSheetModal'
-import { ConfirmModal } from '../components/sheets/ConfirmModal'
-import { useThemedStyles } from '../theme/themed-styles'
-import { useMobileColorScheme, useMobileColors } from '../theme/use-mobile-color-scheme'
+import {
+  SafeAreaView,
+  View,
+  Text,
+  Pressable,
+  AlertTriangle,
+  colors,
+  ActionSheetModal,
+  GitBranch,
+  ConfirmModal,
+  useMobileColorScheme
+} from './mobile-tasks-dependencies'
 import { BottomDrawerModalHost } from '../components/bottom-drawer/bottom-drawer-modal-host'
-import { stylesSheet } from './mobile-tasks-legacy-styles'
+import { styles } from './mobile-tasks-legacy-styles'
 import {
   getHostedReviewMergeMethodLabel,
   getHostedMergeConfirmMessage,
@@ -27,49 +24,69 @@ import {
   getHostedStateConfirmTitle,
   getHostedStateConfirmMessage,
   getHostedStateConfirmLabel
-} from './hosted-review/mobile-tasks-hosted-review'
-import { renderMobileTasksChrome } from './screen/mobile-tasks-screen-chrome'
-import { renderMobileTasksListSurface } from './task-list/mobile-tasks-list-surface'
-import { renderMobileTasksJiraConnectDrawer } from './providers/jira/MobileTasksJiraConnectDrawer'
-import { renderMobileTasksSearchControl } from './screen/mobile-tasks-search-control'
-import { MobileTasksFilterSheet } from './screen/mobile-tasks-filter-sheet'
+} from './mobile-tasks-legacy-foundation'
+import { renderMobileTasksChrome } from './mobile-tasks-screen-chrome'
+import { renderMobileTasksListSurface } from './mobile-tasks-list-surface'
+import {
+  mobileTasksSearchVisible,
+  renderMobileTasksSearchControl
+} from './mobile-tasks-search-control'
+import { renderMobileTasksFilterSheet } from './mobile-tasks-filter-sheet'
+import {
+  renderMobileTasksRepoPicker,
+  renderMobileTasksGitHubIssueSourcePicker,
+  renderMobileTasksGitHubViewPicker,
+  renderMobileTasksGitHubPresetPicker,
+  renderMobileTasksPagePicker
+} from './mobile-tasks-provider-pickers'
 import {
   renderMobileTasksGitHubProjectPicker,
   renderMobileTasksGitHubProjectViewPicker
-} from './project-board/mobile-tasks-github-project-pickers'
-import { renderMobileTasksLinearStatusPicker } from './providers/linear/mobile-tasks-linear-status-picker'
+} from './mobile-tasks-github-project-pickers'
+import {
+  renderMobileTasksGitHubProjectFieldsPicker,
+  renderMobileTasksGitLabViewPicker,
+  renderMobileTasksGitLabFilterPicker,
+  renderMobileTasksJiraFilterPicker,
+  renderMobileTasksJiraSitePicker,
+  renderMobileTasksLinearFilterPicker,
+  renderMobileTasksLinearWorkspacePicker,
+  renderMobileTasksLinearTeamPicker,
+  renderMobileTasksLinearStatusPicker
+} from './mobile-tasks-filter-pickers'
+import { renderMobileTasksLinearDisplayPicker } from './mobile-tasks-list-display-pickers'
 import {
   renderMobileTasksCreateDrawer,
   renderMobileTasksCreateTargetPicker,
   renderMobileTasksLinearConnectDrawer,
   renderMobileTasksWorkspaceCreateTargetPicker
-} from './workspace-creation/mobile-tasks-create-drawers'
+} from './mobile-tasks-create-drawers'
 import {
   renderMobileTasksWorkspaceCreateDrawer,
   renderMobileTasksWorkspaceCreateRepoPicker,
   renderMobileTasksWorkspaceAgentPicker
-} from './workspace-creation/mobile-tasks-workspace-create-drawer'
+} from './mobile-tasks-workspace-create-drawer'
 import {
   renderMobileTasksWorkspaceBaseBranchPicker,
   renderMobileTasksWorkspaceSparsePicker
-} from './workspace-creation/mobile-tasks-workspace-option-pickers'
+} from './mobile-tasks-workspace-option-pickers'
 import {
   renderMobileTasksWorkspaceSparseDrawer,
   renderMobileTasksSetupTrustDrawer,
   renderMobileTasksOrcaYamlTrustDrawer
-} from './workspace-creation/mobile-tasks-workspace-trust-drawers'
-import { renderMobileTasksProjectDetailDrawer } from './project-board/mobile-tasks-project-detail-drawer'
-import { renderMobileTasksProjectMissingRepoDrawer } from './project-board/mobile-tasks-missing-repo-drawer'
-import { MobileTasksItemDetailPush } from './item-detail/mobile-tasks-item-detail-push'
-import { useMobileTasksAddProject } from './project-board/use-mobile-tasks-add-project'
+} from './mobile-tasks-workspace-trust-drawers'
+import { pressedStyle } from '../theme/mobile-theme'
+import {
+  renderMobileTasksProjectMissingRepoDrawer,
+  renderMobileTasksProjectDetailDrawer
+} from './mobile-tasks-project-detail-drawer'
+import { MobileTasksItemDetailDrawer } from './mobile-tasks-item-detail-drawer'
 
 export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentationModel }) {
   const colorScheme = useMobileColorScheme()
-  const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
   const t = useMobileTranslation()
-  const [bottomBarHeight, setBottomBarHeight] = useState(0)
-  const addProject = useMobileTasksAddProject(model)
+  const [searchBarHeight, setSearchBarHeight] = useState(0)
+  const bottomBarHeight = mobileTasksSearchVisible(model) ? searchBarHeight : 0
   const {
     error,
     githubMode,
@@ -99,114 +116,134 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
   } = model
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <MobileTasksItemDetailPush model={model}>
-        <View style={styles.container}>
-          {renderMobileTasksChrome(model)}
+      {renderMobileTasksChrome(model)}
 
-          {error && !mobileTasksListShowsError(model) && isTasksGitHubUpdateRefusal(error) ? (
-            <TasksGitHubUpdateNotice message={error} model={model} />
-          ) : error && !mobileTasksListShowsError(model) ? (
-            <View style={styles.errorBanner}>
-              <Text style={styles.errorText}>{describeLoadError(error, t).message}</Text>
-            </View>
-          ) : null}
+      {error && !mobileTasksListShowsError(model) ? (
+        <View style={styles.errorBanner}>
+          <Text style={styles.errorText}>{describeLoadError(error, t).message}</Text>
+        </View>
+      ) : null}
 
-          {!error && provider === 'github' && githubMode === 'items'
-            ? githubSourceFallbacks.map((fallback) => (
-                <View
-                  key={`github-source-fallback:${fallback.repoId}`}
-                  style={styles.sourceNoticeBanner}
-                >
-                  <Text style={styles.sourceNoticeText}>
-                    {t(
-                      'tasks.legacySurface.sourceFallback',
-                      'Preferred issue source upstream is unavailable for {{repo}}. Using origin.',
-                      { repo: fallback.repoLabel }
-                    )}
-                  </Text>
-                </View>
-              ))
-            : null}
-
-          {!error && provider === 'github' && githubMode === 'items'
-            ? githubSourceErrors.map((sourceError) => {
-                const isRetrying = retryingGithubSourceRepoPaths.has(sourceError.repoPath)
-                const sourceErrorParts = t(
-                  'tasks.legacySurface.loadIssuesFailed',
-                  "Couldn't load issues from {{source}}.",
-                  { source: '\uFFFC' }
-                ).split('\uFFFC')
-                return (
-                  <View
-                    key={`github-source-error:${sourceError.repoId}:${sourceError.source.owner}/${sourceError.source.repo}`}
-                    style={styles.sourceErrorBanner}
-                  >
-                    <View style={styles.sourceErrorCopy}>
-                      <Text style={styles.sourceErrorText}>
-                        {sourceErrorParts[0]}
-                        <Text style={styles.sourceErrorSlug}>
-                          {sourceError.source.owner}/{sourceError.source.repo}
-                        </Text>
-                        {sourceErrorParts.slice(1).join('')}
-                      </Text>
-                      <Text style={styles.sourceErrorMessage} numberOfLines={2}>
-                        {sourceError.message}
-                      </Text>
-                    </View>
-                    <Pressable
-                      accessibilityRole="button"
-                      accessibilityLabel={t(
-                        'tasks.legacySurface.retryLoadingIssues',
-                        'Retry loading issues from {{source}}',
-                        { source: `${sourceError.source.owner}/${sourceError.source.repo}` }
-                      )}
-                      style={({ pressed }) => [styles.sourceErrorRetry, pressed && pressedStyle]}
-                      disabled={loading || isRetrying}
-                      onPress={() => void retryGitHubIssueSourceFetch(sourceError.repoPath)}
-                    >
-                      <Text style={styles.sourceErrorRetryText}>
-                        {isRetrying
-                          ? t('tasks.legacySurface.retrying', 'Retrying...')
-                          : t('common.retry', 'Retry')}
-                      </Text>
-                    </Pressable>
-                  </View>
-                )
-              })
-            : null}
-
-          {!error &&
-          provider === 'github' &&
-          githubMode === 'project' &&
-          githubProjectTable?.parentFieldDropped === true ? (
-            <View style={styles.projectDataNotice}>
-              <AlertTriangle size={15} color={colors.statusAmber} />
-              <Text style={styles.projectDataNoticeText}>
+      {!error && provider === 'github' && githubMode === 'items'
+        ? githubSourceFallbacks.map((fallback) => (
+            <View
+              key={`github-source-fallback:${fallback.repoId}`}
+              style={styles.sourceNoticeBanner}
+            >
+              <Text style={styles.sourceNoticeText}>
                 {t(
-                  'tasks.legacySurface.subIssueDataUnavailable',
-                  'Sub-issue data is unavailable for your token.'
+                  'tasks.legacySurface.sourceFallback',
+                  'Preferred issue source upstream is unavailable for {{repo}}. Using origin.',
+                  { repo: fallback.repoLabel }
                 )}
               </Text>
             </View>
-          ) : null}
+          ))
+        : null}
 
-          <MobileTasksOfflineBanner model={model} />
+      {!error && provider === 'github' && githubMode === 'items'
+        ? githubSourceErrors.map((sourceError) => {
+            const isRetrying = retryingGithubSourceRepoPaths.has(sourceError.repoPath)
+            const sourceErrorParts = t(
+              'tasks.legacySurface.loadIssuesFailed',
+              "Couldn't load issues from {{source}}.",
+              { source: '\uFFFC' }
+            ).split('\uFFFC')
+            return (
+              <View
+                key={`github-source-error:${sourceError.repoId}:${sourceError.source.owner}/${sourceError.source.repo}`}
+                style={styles.sourceErrorBanner}
+              >
+                <View style={styles.sourceErrorCopy}>
+                  <Text style={styles.sourceErrorText}>
+                    {sourceErrorParts[0]}
+                    <Text style={styles.sourceErrorSlug}>
+                      {sourceError.source.owner}/{sourceError.source.repo}
+                    </Text>
+                    {sourceErrorParts.slice(1).join('')}
+                  </Text>
+                  <Text style={styles.sourceErrorMessage} numberOfLines={2}>
+                    {sourceError.message}
+                  </Text>
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t(
+                    'tasks.legacySurface.retryLoadingIssues',
+                    'Retry loading issues from {{source}}',
+                    { source: `${sourceError.source.owner}/${sourceError.source.repo}` }
+                  )}
+                  style={({ pressed }) => [styles.sourceErrorRetry, pressed && pressedStyle]}
+                  disabled={loading || isRetrying}
+                  onPress={() => void retryGitHubIssueSourceFetch(sourceError.repoPath)}
+                >
+                  <Text style={styles.sourceErrorRetryText}>
+                    {isRetrying
+                      ? t('tasks.legacySurface.retrying', 'Retrying...')
+                      : t('common.retry', 'Retry')}
+                  </Text>
+                </Pressable>
+              </View>
+            )
+          })
+        : null}
 
-          {renderMobileTasksListSurface(model, colorScheme, bottomBarHeight)}
-
-          {renderMobileTasksSearchControl(model, setBottomBarHeight)}
+      {!error &&
+      provider === 'github' &&
+      githubMode === 'project' &&
+      githubProjectTable?.parentFieldDropped === true ? (
+        <View style={styles.projectDataNotice}>
+          <AlertTriangle size={15} color={colors.statusAmber} />
+          <Text style={styles.projectDataNoticeText}>
+            {t(
+              'tasks.legacySurface.subIssueDataUnavailable',
+              'Sub-issue data is unavailable for your token.'
+            )}
+          </Text>
         </View>
-      </MobileTasksItemDetailPush>
+      ) : null}
+
+      <MobileTasksOfflineBanner model={model} />
+
+      {renderMobileTasksListSurface(model, colorScheme, bottomBarHeight)}
+
+      {renderMobileTasksSearchControl(model, setSearchBarHeight)}
 
       {/* iOS refuses stacked sibling native modals; layer Tasks sheets in one Modal by zIndex. */}
       <BottomDrawerModalHost>
+        {renderMobileTasksRepoPicker(model)}
+
+        {renderMobileTasksGitHubIssueSourcePicker(model)}
+
+        {renderMobileTasksGitHubViewPicker(model)}
+
+        {renderMobileTasksGitHubPresetPicker(model)}
+
+        {renderMobileTasksPagePicker(model)}
+
         {renderMobileTasksGitHubProjectPicker(model)}
 
         {renderMobileTasksGitHubProjectViewPicker(model)}
 
+        {renderMobileTasksGitHubProjectFieldsPicker(model)}
+
+        {renderMobileTasksGitLabViewPicker(model)}
+
+        {renderMobileTasksGitLabFilterPicker(model)}
+
+        {renderMobileTasksLinearFilterPicker(model)}
+        {renderMobileTasksJiraFilterPicker(model)}
+        {renderMobileTasksJiraSitePicker(model)}
+
+        {renderMobileTasksLinearWorkspacePicker(model)}
+
+        {renderMobileTasksLinearTeamPicker(model)}
+
         {renderMobileTasksLinearStatusPicker(model)}
 
-        <MobileTasksFilterSheet model={model} />
+        {renderMobileTasksLinearDisplayPicker(model)}
+
+        {renderMobileTasksFilterSheet(model)}
 
         {renderMobileTasksCreateDrawer(model)}
 
@@ -214,11 +251,9 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
 
         {renderMobileTasksLinearConnectDrawer(model)}
 
-        {renderMobileTasksJiraConnectDrawer(model)}
-
         {renderMobileTasksWorkspaceCreateTargetPicker(model)}
 
-        {renderMobileTasksWorkspaceCreateDrawer(model, colorScheme)}
+        {renderMobileTasksWorkspaceCreateDrawer(model)}
 
         {renderMobileTasksWorkspaceCreateRepoPicker(model)}
 
@@ -234,9 +269,11 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
 
         {renderMobileTasksOrcaYamlTrustDrawer(model)}
 
-        {renderMobileTasksProjectMissingRepoDrawer(model, addProject)}
+        {renderMobileTasksProjectMissingRepoDrawer(model)}
 
         {renderMobileTasksProjectDetailDrawer(model)}
+
+        <MobileTasksItemDetailDrawer model={model} />
 
         <ActionSheetModal
           visible={taskUiReady && mergeMethodProjectRow != null}
@@ -248,7 +285,7 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
           actions={
             mergeMethodProjectRow
               ? (['squash', 'merge', 'rebase'] as const).map((method) => ({
-                  label: getHostedReviewMergeMethodLabel(t, method),
+                  label: getHostedReviewMergeMethodLabel(method),
                   icon: GitBranch,
                   onPress: () => {
                     setPendingProjectGitHubMerge({ row: mergeMethodProjectRow, method })
@@ -281,7 +318,7 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
                   label:
                     mergeMethodTaskItem.provider === 'gitlab' && method === 'merge'
                       ? t('tasks.legacySurface.mergeAction', 'Merge')
-                      : getHostedReviewMergeMethodLabel(t, method),
+                      : getHostedReviewMergeMethodLabel(method),
                   icon: GitBranch,
                   onPress: () => {
                     const item = mergeMethodTaskItem
@@ -300,11 +337,11 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
               : t('tasks.legacySurface.mergePullRequestTitle', 'Merge Pull Request')
           }
           message={
-            pendingHostedMerge ? getHostedMergeConfirmMessage(t, pendingHostedMerge) : undefined
+            pendingHostedMerge ? getHostedMergeConfirmMessage(pendingHostedMerge) : undefined
           }
           confirmLabel={
             pendingHostedMerge
-              ? getHostedReviewMergeMethodLabel(t, pendingHostedMerge.method)
+              ? getHostedReviewMergeMethodLabel(pendingHostedMerge.method)
               : t('tasks.legacySurface.mergeAction', 'Merge')
           }
           onConfirm={() => {
@@ -320,12 +357,12 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
           title={t('tasks.legacySurface.mergePullRequestTitle', 'Merge Pull Request')}
           message={
             pendingProjectGitHubMerge
-              ? getProjectGitHubMergeConfirmMessage(t, pendingProjectGitHubMerge)
+              ? getProjectGitHubMergeConfirmMessage(pendingProjectGitHubMerge)
               : undefined
           }
           confirmLabel={
             pendingProjectGitHubMerge
-              ? getHostedReviewMergeMethodLabel(t, pendingProjectGitHubMerge.method)
+              ? getHostedReviewMergeMethodLabel(pendingProjectGitHubMerge.method)
               : t('tasks.legacySurface.mergeAction', 'Merge')
           }
           onConfirm={() => {
@@ -343,17 +380,17 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
           visible={taskUiReady && pendingHostedStateChange != null}
           title={
             pendingHostedStateChange
-              ? getHostedStateConfirmTitle(pendingHostedStateChange, t)
+              ? getHostedStateConfirmTitle(pendingHostedStateChange)
               : t('tasks.legacySurface.updateItemTitle', 'Update Item')
           }
           message={
             pendingHostedStateChange
-              ? getHostedStateConfirmMessage(pendingHostedStateChange, t)
+              ? getHostedStateConfirmMessage(pendingHostedStateChange)
               : undefined
           }
           confirmLabel={
             pendingHostedStateChange
-              ? getHostedStateConfirmLabel(pendingHostedStateChange, t)
+              ? getHostedStateConfirmLabel(pendingHostedStateChange)
               : t('common.confirm', 'Confirm')
           }
           destructive={pendingHostedStateChange?.nextState === 'closed'}

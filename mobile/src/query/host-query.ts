@@ -11,7 +11,7 @@ import {
   type UseQueryOptions,
   type UseQueryResult
 } from '@tanstack/react-query'
-import type { RuntimeClientEventStreamMessage } from '../../../src/shared/remote-runtime/session-graph/runtime-client-events'
+import type { RuntimeClientEventStreamMessage } from '../../../src/shared/runtime-client-events'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import { useHostConnectionInvalidation } from './host-connection-invalidation'
 import { useHostEventRouter } from './host-event-router'
@@ -23,7 +23,6 @@ import {
 } from './host-query-key'
 import { holdsRestoredHostQueryData, type HostQueryPersist } from './host-query-persistence'
 import { hostReadClient } from './host-read-client'
-import { useKeptByKey } from '../hooks/use-kept-by-key'
 
 export type HostQuery<TInput extends HostQueryParams, TData> = {
   family: string
@@ -63,8 +62,7 @@ type HostQueryFetch<TInput extends HostQueryParams, TData> = (
 
 // `live` marks an action's read (readHostQueryLive), which must not be served from a host-side cache.
 // `previousFromStore` says `previous` is an earlier launch's copy that no read in this document confirmed.
-// `hostId` names the paired host, for a fetch that shares another family's per-host single-flight.
-export type HostQueryRead = { live: boolean; previousFromStore: boolean; hostId: string }
+export type HostQueryRead = { live: boolean; previousFromStore: boolean }
 
 export function defineHostQuery<TInput extends HostQueryParams, TData>(
   query: HostQuery<TInput, TData> & { fetch: HostQueryFetch<TInput, TData> }
@@ -78,7 +76,7 @@ export function defineHostQuery<TInput extends HostQueryParams, TData>(
   return query
 }
 
-export function hostQueryOptions<TInput extends HostQueryParams, TData>(
+function hostQueryOptions<TInput extends HostQueryParams, TData>(
   query: HostQuery<TInput, TData>,
   client: RpcClient,
   hostId: string,
@@ -95,8 +93,7 @@ export function hostQueryOptions<TInput extends HostQueryParams, TData>(
       ? ({ client: queryClient }) =>
           fetch(hostReadClient(client), target, input, queryClient.getQueryData<TData>(queryKey), {
             live: false,
-            previousFromStore: holdsRestoredHostQueryData(queryClient, hashKey(queryKey)),
-            hostId
+            previousFromStore: holdsRestoredHostQueryData(queryClient, hashKey(queryKey))
           })
       : skipToken,
     meta: { streamBacked, signal, persist }
@@ -126,8 +123,7 @@ export async function readHostQueryLive<TInput extends HostQueryParams, TData>(
     (() =>
       fetch(hostReadClient(client), target, input, undefined, {
         live: true,
-        previousFromStore: false,
-        hostId
+        previousFromStore: false
       }))
   if (!read && !live) {
     throw new Error(`${query.family} is read by its screen`)
@@ -227,34 +223,29 @@ export function useHostQuery<TInput extends HostQueryParams, TData>(
   options?: {
     enabled?: boolean
     subscribed?: boolean
-    // A function decides from the data each read leaves, so one read's answer can time the next.
-    refetchInterval?: number | false | ((data: TData | undefined) => number | false)
+    refetchInterval?: number | false
     // Replaces the family's own, e.g. once the host is known to signal every change.
     staleTime?: number
   }
 ): UseQueryResult<TData> {
   const { hostId, client } = host
   const enabled = client !== null && options?.enabled !== false
-  const refetchInterval = options?.refetchInterval
   useHostConnectionInvalidation(hostId, enabled ? client : null)
   // A screen alone on its page has no host list to keep the router; its signalled reads hold one.
   useHostEventRouter(hostId, enabled && query.signal ? client : null)
   // Same options object while nothing changed (target and input count by value), so TanStack's per-render setOptions is a no-op.
-  const keyed = useKeptByKey(hashKey([target, input]), { target, input })
+  const keyHash = hashKey([target, input])
   const queryOptions = useMemo((): UseQueryOptions<TData, Error, TData, HostQueryKey> => {
-    const observer = hostObserverOptions(query, client, hostId, keyed.target, keyed.input)
+    const observer = hostObserverOptions(query, client, hostId, target, input)
     // Disable through the observer, not skipToken: observers share the query's options, so a disabled
     // screen's skipToken would leave an enabled one's key with no fetch for invalidation or intervals.
     return enabled ? observer : { ...observer, enabled: false }
-  }, [query, client, hostId, keyed, enabled])
+  }, [query, client, hostId, keyHash, enabled])
   return useQuery({
     ...queryOptions,
     ...(options?.staleTime === undefined ? {} : { staleTime: options.staleTime }),
     subscribed: options?.subscribed,
-    refetchInterval:
-      typeof refetchInterval === 'function'
-        ? (query) => refetchInterval(query.state.data)
-        : refetchInterval
+    refetchInterval: options?.refetchInterval
   })
 }
 
@@ -269,11 +260,10 @@ export function useHostQueries<TInput extends HostQueryParams, TData, TCombined>
   const { hostId, client } = host
   useHostConnectionInvalidation(hostId, client)
   useHostEventRouter(hostId, query.signal ? client : null)
-  const keyed = useKeptByKey(hashKey([target, inputs]), { target, inputs })
+  const keyHash = hashKey([target, inputs])
   const queries = useMemo(
-    () =>
-      keyed.inputs.map((input) => hostObserverOptions(query, client, hostId, keyed.target, input)),
-    [query, client, hostId, keyed]
+    () => inputs.map((input) => hostObserverOptions(query, client, hostId, target, input)),
+    [query, client, hostId, keyHash]
   )
   return useQueries({ queries, combine })
 }

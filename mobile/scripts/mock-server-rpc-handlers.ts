@@ -1,33 +1,20 @@
 import type { WebSocket } from 'ws'
 import {
-  RUNTIME_PROTOCOL_VERSION,
-  MIN_COMPATIBLE_RUNTIME_CLIENT_VERSION
-} from '../../src/shared/remote-runtime/protocol/protocol-version'
+  DESKTOP_PROTOCOL_VERSION,
+  MIN_COMPATIBLE_MOBILE_VERSION
+} from '../../src/shared/protocol-version'
 import {
   applyTerminalQuickCommandMutation,
   type TerminalQuickCommandMutation
 } from '../../src/shared/terminal/quick-commands/terminal-quick-commands'
 import type { TerminalQuickCommand } from '../../src/shared/terminal/quick-commands/terminal-quick-command-types'
 import { handleMockFilePreviewRequest } from './mock-server-file-preview-data'
-import { handleMockForkedChatsRequest } from './mock-server-forked-chats-scenario'
-import { handleMockGitRequest, resetMockGitState } from './mock-server-git-state'
-import { handleMockHostMetadataRequest } from './mock-server-host-metadata-rpc'
-import { handleMockAccountRequest, resetMockAccountSubscriptions } from './mock-server-account-rpc'
-import { resetMockAccountState } from './mock-server-account-state'
-import {
-  handleMockNativeChatRequest,
-  resetMockNativeChatState,
-  type MockNativeChatOptions
-} from './mock-server-native-chat-scenario'
+import { handleMockGitRequest } from './mock-server-git-state'
+import { handleMockAccountRequest } from './mock-server-account-rpc'
+import { handleMockNativeChatRequest } from './mock-server-native-chat-scenario'
 import { handleMockSessionTabsRequest } from './mock-server-session-tabs-fixture'
-import { handleMockTasksRequest } from './mock-server-tasks-rpc'
 import { handleMockTerminalRequest } from './mock-server-terminal-stream'
 import { createMockRepos, createMockWorktrees, readScenarioNumber } from './mobile-lag-scenario'
-
-export type MockRequestOptions = {
-  nativeChat?: MockNativeChatOptions
-  forkedChats?: boolean
-}
 
 const MOCK_REPO_COUNT = readScenarioNumber('MOCK_REPO_COUNT', 2)
 const MOCK_WORKTREE_COUNT = readScenarioNumber('MOCK_WORKTREE_COUNT', 2)
@@ -36,7 +23,8 @@ const MOCK_RPC_DELAY_MS = readScenarioNumber('MOCK_RPC_DELAY_MS', 0)
 const FAKE_REPOS = createMockRepos(MOCK_REPO_COUNT)
 let fakeWorktrees = createMockWorktrees(FAKE_REPOS, MOCK_WORKTREE_COUNT)
 
-const INITIAL_QUICK_COMMANDS: readonly TerminalQuickCommand[] = [
+// Mutable commands let mock-backed mobile sheet add/edit/delete like a paired desktop.
+let fakeQuickCommands: TerminalQuickCommand[] = [
   {
     id: 'qc-codex-review',
     label: 'codex review',
@@ -54,19 +42,6 @@ const INITIAL_QUICK_COMMANDS: readonly TerminalQuickCommand[] = [
     scope: { type: 'global' }
   }
 ]
-
-// Mutable commands let mock-backed mobile sheet add/edit/delete like a paired desktop.
-let fakeQuickCommands: TerminalQuickCommand[] = INITIAL_QUICK_COMMANDS.map((cmd) => ({ ...cmd }))
-
-export function resetMockHostState(): void {
-  fakeWorktrees = createMockWorktrees(FAKE_REPOS, MOCK_WORKTREE_COUNT)
-  fakeQuickCommands = INITIAL_QUICK_COMMANDS.map((cmd) => ({ ...cmd }))
-  mockScenarioSummary.worktreeCount = fakeWorktrees.length
-  resetMockGitState()
-  resetMockAccountSubscriptions()
-  resetMockAccountState()
-  resetMockNativeChatState()
-}
 
 export type RpcRequest = {
   id: string
@@ -131,8 +106,7 @@ function terminalListWorktreeId(worktreeSelector: unknown): string | undefined {
 export function handleRequest(
   request: RpcRequest,
   send: (response: RpcResponse) => void,
-  ws: WebSocket,
-  options?: MockRequestOptions
+  ws: WebSocket
 ): void {
   const respond: RpcRespond = (response, shouldSend) => {
     const deliver = () => {
@@ -150,13 +124,10 @@ export function handleRequest(
 
   // Each returns false for methods it does not own; first owner wins.
   if (
-    handleMockForkedChatsRequest(request, respond, success, options?.forkedChats) ||
     handleMockGitRequest(request, respond, success) ||
     handleMockFilePreviewRequest(request, respond, success, error) ||
     handleMockAccountRequest(request, respond, success, error) ||
-    handleMockTasksRequest(request, respond, success) ||
-    handleMockHostMetadataRequest(request, respond, success) ||
-    handleMockNativeChatRequest(request, respond, success, error, ws, options?.nativeChat) ||
+    handleMockNativeChatRequest(request, respond, success, error, ws) ||
     handleMockSessionTabsRequest(request, respond, success, terminalListWorktreeId) ||
     handleMockTerminalRequest(request, respond, success, ws, terminalListWorktreeId)
   ) {
@@ -168,9 +139,9 @@ export function handleRequest(
       respond(
         success(request.id, {
           runtimeId: 'mock-runtime',
-          protocolVersion: RUNTIME_PROTOCOL_VERSION,
-          minCompatibleMobileVersion: MIN_COMPATIBLE_RUNTIME_CLIENT_VERSION,
-          capabilities: ['accounts.codex-reset-credit.v1', 'mobile.tasks.v1'],
+          protocolVersion: DESKTOP_PROTOCOL_VERSION,
+          minCompatibleMobileVersion: MIN_COMPATIBLE_MOBILE_VERSION,
+          capabilities: ['accounts.codex-reset-credit.v1'],
           graphStatus: 'ready',
           windowCount: 1,
           tabCount: 2,
@@ -251,8 +222,24 @@ export function handleRequest(
 
     case 'preflight.detectAgents':
     case 'preflight.detectRemoteAgents':
-      respond(success(request.id, ['claude', 'codex', 'gemini', 'antigravity']))
+      respond(success(request.id, ['claude', 'codex', 'gemini']))
       break
+
+    case 'ssh.getState':
+    case 'ssh.connect': {
+      const targetId = String(request.params?.targetId ?? '')
+      respond(
+        success(request.id, {
+          state: {
+            targetId,
+            status: 'connected',
+            error: null,
+            reconnectAttempt: 0
+          }
+        })
+      )
+      break
+    }
 
     case 'worktree.create': {
       const repoId = repoSelectorToId(request.params?.repo) ?? FAKE_REPOS[0]?.id ?? 'repo-1'
@@ -284,14 +271,6 @@ export function handleRequest(
           }
         })
       )
-      break
-    }
-
-    case 'worktree.show': {
-      const worktreeId = terminalListWorktreeId(request.params?.worktree)
-      const matched =
-        fakeWorktrees.find((worktree) => worktree.worktreeId === worktreeId) ?? fakeWorktrees[0]
-      respond(success(request.id, { worktree: matched ?? null }))
       break
     }
 

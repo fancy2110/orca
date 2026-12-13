@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AppState } from 'react-native'
 import { useFocusEffect } from 'expo-router'
-import { NotificationDeliverySection } from '../notifications/delivery-policy/NotificationDeliverySection'
+import { NotificationDeliverySection } from '../notifications/NotificationDeliverySection'
 import {
   DEFAULT_NOTIFICATION_DELIVERY,
   loadNotificationDeliveryPreferences,
   type NotificationDeliveryPreferences
-} from '../notifications/delivery-policy/notification-delivery-preferences'
+} from '../notifications/notification-delivery-preferences'
 import { setNotificationDeliveryPreferences } from '../notifications/push-registration'
-import { useRemotePushCapableHosts } from '../notifications/push-registration/use-remote-push-capable-hosts'
+import { useRemotePushCapableHosts } from '../notifications/use-remote-push-capable-hosts'
+import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { SettingsNote } from './settings-screen-frame'
-import { ListGroup } from '../components/list/ListGroup'
-import { HostUpdateNotice } from '../host-update-notice/HostUpdateNotice'
 
 export function NativeNotificationDeliverySettings({ enabled }: { enabled: boolean }) {
+  useMobileColorScheme()
   const t = useMobileTranslation()
   const [delivery, setDelivery] = useState(DEFAULT_NOTIFICATION_DELIVERY)
   const [loaded, setLoaded] = useState(false)
@@ -86,33 +86,17 @@ export function NativeNotificationDeliverySettings({ enabled }: { enabled: boole
   }
   return (
     <>
-      {enabled ? (
-        <NotificationDeliverySection
-          value={delivery}
-          disabled={!loaded || saving}
-          onChange={(value) => void change(value)}
-        />
-      ) : null}
+      <NotificationDeliverySection
+        value={delivery}
+        disabled={!enabled || !loaded || saving}
+        onChange={(value) => void change(value)}
+      />
       {error ? <SettingsNote error>{error}</SettingsNote> : null}
-      {enabled && support.resolved && !support.supported && support.outdatedHostIds.length > 0 ? (
-        <ListGroup>
-          {support.outdatedHostIds.map((hostId) => (
-            <HostUpdateNotice
-              key={hostId}
-              hostId={hostId}
-              variant="row"
-              feature={t(
-                'settings.nativeNotificationDeliverySettings.needsNewerOrca',
-                'Notifications on this phone need a newer version.'
-              )}
-            />
-          ))}
-        </ListGroup>
-      ) : enabled && support.resolved && !support.supported ? (
+      {support.resolved && !support.supported ? (
         <SettingsNote>
           {t(
             'settings.nativeNotificationDeliverySettings.updateDesktopHint',
-            'Pair an updated host to receive notifications on this phone.'
+            'Pair an updated desktop to receive notifications on this phone.'
           )}
         </SettingsNote>
       ) : null}

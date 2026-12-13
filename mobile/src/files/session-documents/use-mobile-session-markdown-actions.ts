@@ -1,6 +1,6 @@
-import { useCallback, useMemo, useRef } from 'react'
+import { useCallback, useMemo } from 'react'
 import { Keyboard, Platform } from 'react-native'
-import { useClipboardWriter } from '../../platform/clipboard/clipboard'
+import { useClipboardWriter } from '../../platform/clipboard'
 import { translate } from '../../i18n/mobile-i18n'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { useBackClaim } from '../../navigation/use-back-claim'
@@ -8,10 +8,10 @@ import { useWorkspaceExecutionHost } from '../../navigation/workspace-execution-
 import { useSessionLeaveGuard } from '../../session/session-leave-guard'
 import { markdownTabSave } from './mobile-markdown-tab-operations'
 import { dropDocumentEditDraft, markdownTabDraftKey } from '../../drafts/document-edit-draft-rows'
-import { triggerError, triggerSelection } from '../../platform/haptics/haptics'
+import { triggerSuccess, triggerError } from '../../platform/haptics'
 import type { DirtyMarkdownDraft } from './session-document-state'
 import type { MobileSessionTab } from '../../session/tabs/mobile-session-tabs'
-import type { MobileSessionDiffCommentsModel } from '../../source-control/review/review-notes/use-mobile-session-diff-comments'
+import type { MobileSessionDiffCommentsModel } from '../../source-control/review/use-mobile-session-diff-comments'
 
 // Depend on the action’s narrow scope so Back behavior can be tested without constructing the whole session model.
 export type MobileSessionMarkdownActionsScope = Pick<
@@ -19,7 +19,6 @@ export type MobileSessionMarkdownActionsScope = Pick<
   | 'hostId'
   | 'worktreeId'
   | 'router'
-  | 'standalone'
   | 'client'
   | 'sessionTabs'
   | 'setMarkdownDocs'
@@ -34,25 +33,12 @@ export type MobileSessionMarkdownActionsScope = Pick<
   | 'dictationLeaveHold'
 >
 
-function markdownSaveErrorMessage(error: unknown): string {
-  if (!(error instanceof Error)) {
-    return translate('session.useMarkdownActions.saveFailed', 'Save failed')
-  }
-  return error.message === 'not_utf8'
-    ? translate(
-        'files.filePreviewScreen.notUtf8',
-        "This file isn't UTF-8 text, so it can't be saved here"
-      )
-    : error.message
-}
-
 export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActionsScope) {
   const t = useMobileTranslation()
   const {
     hostId,
     worktreeId,
     router,
-    standalone,
     client,
     sessionTabs,
     setMarkdownDocs,
@@ -72,34 +58,26 @@ export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActi
     () => ({ hostId, executionHost, worktreeId }),
     [executionHost, hostId, worktreeId]
   )
-  // Tabs typed in while their save was on the wire: that save must not claim the newer text.
-  const editedDuringSaveRef = useRef(new Set<string>())
-  const updateMarkdownLocalContent = useCallback(
-    (tabId: string, content: string) => {
-      if (markdownSaveInFlightRef.current.has(tabId)) {
-        editedDuringSaveRef.current.add(tabId)
+  const updateMarkdownLocalContent = useCallback((tabId: string, content: string) => {
+    setMarkdownDocs((prev) => {
+      const current = prev.get(tabId)
+      if (current?.status !== 'ready') {
+        return prev
       }
-      setMarkdownDocs((prev) => {
-        const current = prev.get(tabId)
-        if (current?.status !== 'ready') {
-          return prev
-        }
-        const next = new Map(prev)
-        next.set(tabId, {
-          ...current,
-          localRevision: (current.localRevision ?? 0) + 1,
-          localContent: content,
-          isDirty: content !== current.content,
-          saveError: undefined
-        })
-        return next
+      const next = new Map(prev)
+      next.set(tabId, {
+        ...current,
+        localRevision: (current.localRevision ?? 0) + 1,
+        localContent: content,
+        isDirty: content !== current.content,
+        saveError: undefined
       })
-    },
-    [markdownSaveInFlightRef, setMarkdownDocs]
-  )
+      return next
+    })
+  }, [])
 
   const copyMarkdownText = useCallback(
-    async (text: string, copied = translate('common.copied', 'Copied')) => {
+    async (text: string) => {
       // Contain fire-and-forget clipboard refusal so Copied cannot remain as false success feedback.
       try {
         await clipboard.writeText(text)
@@ -108,7 +86,24 @@ export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActi
         showToast(translate('session.useMarkdownActions.copyFailed', "Couldn't copy"), 1500)
         return
       }
-      showToast(copied)
+      triggerSuccess()
+      showToast(translate('common.copied', 'Copied'))
+    },
+    [clipboard, showToast]
+  )
+
+  const copyMarkdownPath = useCallback(
+    async (tab: Extract<MobileSessionTab, { type: 'markdown' }>) => {
+      try {
+        await clipboard.writeText(tab.filePath || tab.relativePath)
+        showToast(translate('session.useMarkdownActions.pathCopied', 'Path copied'))
+      } catch {
+        triggerError()
+        showToast(
+          translate('session.useMarkdownActions.copyPathFailed', "Couldn't copy path"),
+          1500
+        )
+      }
     },
     [clipboard, showToast]
   )
@@ -129,14 +124,13 @@ export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActi
   }, [markdownDocs, sessionTabs, t])
 
   const leaveSession = useCallback(() => {
-    // A standalone session has no list beneath; the page's Back hands the exit to the shell.
-    if (router.canGoBack() || standalone) {
+    if (router.canGoBack()) {
       router.back()
       return
     }
     // Why: Android back can fire at the root route; replace avoids React Navigation's dev-only GO_BACK warning.
     router.replace(`/h/${hostId}`)
-  }, [hostId, router, standalone])
+  }, [hostId, router])
 
   // The sheet's Copy and Discard both settle the phone's drafts, so none is offered back next time.
   const leaveSessionDroppingDrafts = useCallback(
@@ -199,21 +193,19 @@ export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActi
     }
   }, [discardMarkdownTarget, draftScope, readMarkdownTab])
 
-  // Resolves true only when this save landed and nothing newer replaced it, so Leave can trust it.
   const saveMarkdownTab = useCallback(
-    async (tab: Extract<MobileSessionTab, { type: 'markdown' }>): Promise<boolean> => {
+    async (tab: Extract<MobileSessionTab, { type: 'markdown' }>) => {
       if (!client) {
-        return false
+        return
       }
       const current = markdownDocs.get(tab.id)
       if (current?.status !== 'ready' || current.saving || !current.editable) {
-        return false
+        return
       }
       if (markdownSaveInFlightRef.current.has(tab.id)) {
-        return false
+        return
       }
       markdownSaveInFlightRef.current.add(tab.id)
-      editedDuringSaveRef.current.delete(tab.id)
       const saveSeq = (markdownSaveSeqRef.current.get(tab.id) ?? 0) + 1
       markdownSaveSeqRef.current.set(tab.id, saveSeq)
       setMarkdownDocs((prev) => {
@@ -228,7 +220,6 @@ export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActi
           saveError: undefined
         })
       })
-      triggerSelection()
       try {
         const response = await markdownTabSave.request(client, {
           worktree: `id:${worktreeId}`,
@@ -238,39 +229,35 @@ export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActi
         })
         const result = markdownTabSave.interpret(response)
         if (markdownSaveSeqRef.current.get(tab.id) !== saveSeq) {
-          return false
+          return
         }
-        const editedSince = editedDuringSaveRef.current.has(tab.id)
         setMarkdownDocs((prev) => {
           const existing = prev.get(tab.id)
           const revision =
             existing?.status === 'ready' ? existing.localRevision : current.localRevision
-          // Edits typed while this save was sending stay a dirty draft on top of what landed.
-          const localContent =
-            editedSince && existing?.status === 'ready' ? existing.localContent : result.content
           return new Map(prev).set(tab.id, {
             localRevision: (revision ?? 0) + 1,
             status: 'ready',
             content: result.content,
-            localContent,
+            localContent: result.content,
             baseVersion: result.version,
-            isDirty: localContent !== result.content,
+            isDirty: false,
             editable: true
           })
         })
         markdownSaveSeqRef.current.delete(tab.id)
-        if (editedSince) {
-          return false
-        }
         // The reader may be gone by now (another tab is showing), so the saved edits leave the store here.
         dropDocumentEditDraft(markdownTabDraftKey(draftScope, tab.id))
+        triggerSuccess()
         showToast(translate('session.useMarkdownActions.saved', 'Saved'))
-        return true
       } catch (error) {
         triggerError()
-        const message = markdownSaveErrorMessage(error)
+        const message =
+          error instanceof Error
+            ? error.message
+            : translate('session.useMarkdownActions.saveFailed', 'Save failed')
         if (markdownSaveSeqRef.current.get(tab.id) !== saveSeq) {
-          return false
+          return
         }
         setMarkdownDocs((prev) => {
           const existing = prev.get(tab.id)
@@ -284,17 +271,16 @@ export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActi
             saveError: message || translate('session.useMarkdownActions.saveFailed', 'Save failed')
           })
         })
-        return false
       } finally {
         markdownSaveInFlightRef.current.delete(tab.id)
       }
     },
     [client, draftScope, markdownDocs, showToast, worktreeId]
   )
-
   return {
     updateMarkdownLocalContent,
     copyMarkdownText,
+    copyMarkdownPath,
     getDirtyMarkdownDrafts,
     leaveSession,
     leaveSessionDroppingDrafts,

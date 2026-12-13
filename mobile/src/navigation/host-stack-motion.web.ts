@@ -1,12 +1,12 @@
-import { runPageMotion } from '../components/motion/page-motion.web'
-import { EASE_OUT_CSS, REDUCED_MOTION_FADE_MS } from '../components/motion/sheet-motion-values'
+import { REDUCED_MOTION_FADE_MS } from '../components/sheet-motion-values'
 import { PUSH_EASING_CSS, PUSH_SLIDE_MS, PUSH_UNDER_DIM, PUSH_UNDER_SHIFT } from './push-motion'
 
 // Bound suspended-screen waits so a route with no content can still arrive.
 const CONTENT_WAIT_CAP_MS = 1000
 const UNDER_SHIFT = `translateX(${-PUSH_UNDER_SHIFT * 100}%)`
-const PUSH = { duration: PUSH_SLIDE_MS, easing: PUSH_EASING_CSS }
-const FADE = { duration: REDUCED_MOTION_FADE_MS, easing: EASE_OUT_CSS }
+
+/** Where an interrupted move stopped (a transform, or an opacity under Reduce Motion). */
+const stoppedAt = new WeakMap<HTMLElement, string>()
 
 /**
  * Slides a pushed screen in over the one under it (or a popped one off it); under Reduce Motion it
@@ -26,52 +26,65 @@ export function runStackMotion(args: {
     return () => {}
   }
   const push = kind === 'push'
+  const options: KeyframeAnimationOptions = {
+    duration: PUSH_SLIDE_MS,
+    easing: PUSH_EASING_CSS,
+    fill: 'both'
+  }
+  const from = (node: HTMLElement, rest: string) => stoppedAt.get(node) ?? rest
   const slide = reducedMotion
-    ? runPageMotion(moving, {
-        from: { opacity: push ? 0 : 1 },
-        to: { opacity: push ? 1 : 0 },
-        timing: FADE,
-        onSettled
-      })
-    : runPageMotion(moving, {
-        from: { transform: push ? 'translateX(100%)' : 'translateX(0)' },
-        to: { transform: push ? 'translateX(0)' : 'translateX(100%)' },
-        timing: PUSH,
-        onSettled
-      })
+    ? moving.animate(
+        push
+          ? [{ opacity: from(moving, '0') }, { opacity: 1 }]
+          : [{ opacity: from(moving, '1') }, { opacity: 0 }],
+        { duration: REDUCED_MOTION_FADE_MS, easing: 'ease-out', fill: 'both' }
+      )
+    : moving.animate(
+        push
+          ? [{ transform: from(moving, 'translateX(100%)') }, { transform: 'translateX(0)' }]
+          : [{ transform: from(moving, 'translateX(0)') }, { transform: 'translateX(100%)' }],
+        options
+      )
+  slide.onfinish = onSettled
   const dim = under === null ? null : appendDim(under)
   const underSlide =
     under === null
       ? null
-      : runPageMotion(under, {
-          from: { transform: push ? 'translateX(0)' : UNDER_SHIFT },
-          to: { transform: push ? UNDER_SHIFT : 'translateX(0)' },
-          timing: PUSH
-        })
+      : under.animate(
+          push
+            ? [{ transform: from(under, 'translateX(0)') }, { transform: UNDER_SHIFT }]
+            : [{ transform: from(under, UNDER_SHIFT) }, { transform: 'translateX(0)' }],
+          options
+        )
   const underDim =
     dim === null
       ? null
-      : runPageMotion(dim, {
-          from: { opacity: push ? 0 : PUSH_UNDER_DIM },
-          to: { opacity: push ? PUSH_UNDER_DIM : 0 },
-          timing: PUSH
-        })
-  const motions = [slide, underSlide, underDim]
+      : dim.animate(
+          push
+            ? [{ opacity: 0 }, { opacity: PUSH_UNDER_DIM }]
+            : [{ opacity: PUSH_UNDER_DIM }, { opacity: 0 }],
+          options
+        )
+  const animations = [slide, underSlide, underDim]
+  stoppedAt.delete(moving)
+  if (under !== null) {
+    stoppedAt.delete(under)
+  }
 
   let observer: MutationObserver | null = null
   let cap: ReturnType<typeof setTimeout> | null = null
   // Keep a suspended chunk off-screen, with the screen under it still, until its content commits.
   if (push && moving.childElementCount === 0) {
-    for (const motion of motions) {
-      motion?.animation.pause()
+    for (const animation of animations) {
+      animation?.pause()
     }
     const start = () => {
       observer?.disconnect()
       if (cap !== null) {
         clearTimeout(cap)
       }
-      for (const motion of motions) {
-        motion?.animation.play()
+      for (const animation of animations) {
+        animation?.play()
       }
     }
     observer = new MutationObserver(start)
@@ -84,10 +97,17 @@ export function runStackMotion(args: {
     if (cap !== null) {
       clearTimeout(cap)
     }
-    slide.stop()
-    underSlide?.stop()
-    // The dim is thrown away, so it has no position to hand on.
-    underDim?.animation.cancel()
+    // Only an interrupted move hands its position on; a finished one rests where it should.
+    if (slide.playState !== 'finished') {
+      const style = getComputedStyle(moving)
+      stoppedAt.set(moving, reducedMotion ? style.opacity : style.transform)
+      if (under !== null) {
+        stoppedAt.set(under, getComputedStyle(under).transform)
+      }
+    }
+    for (const animation of animations) {
+      animation?.cancel()
+    }
     dim?.remove()
   }
 }

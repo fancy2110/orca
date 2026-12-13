@@ -8,8 +8,10 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent
 } from 'react-native'
-import { layout, spacing, type } from '../../theme/mobile-theme'
-import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
+import { colors, spacing } from '../../theme/mobile-theme'
+import { themedStyleSheet } from '../../theme/themed-styles'
+import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
+
 // Title plus one subtitle line before the first layout reports the real height.
 const FALLBACK_TITLE_HEIGHT = 62
 // Native lists snap the fold themselves; a page only sees scroll events, so this many quiet frames
@@ -26,7 +28,7 @@ type PageTitleProps = {
 
 // A list's title at the top of its content; it scrolls away and the bar's own title fades in.
 export function PageTitle({ title, subtitle, onLayout }: PageTitleProps) {
-  const styles = useThemedStyles(stylesSheet)
+  useMobileColorScheme()
   return (
     <View style={styles.block} onLayout={onLayout}>
       <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
@@ -43,18 +45,7 @@ export type CollapsingTitle = ReturnType<typeof useCollapsingTitle>
  * Scroll state shared by a NavBar and the list that holds its PageTitle: the bar title fades in as the
  * page title slides under it, following the finger, and a scroll left half-folded settles like iOS.
  */
-export function useCollapsingTitle(
-  scrollTo: (offset: number) => void,
-  options: {
-    /** Each scroll's offset, for a caller that needs the fold as state; keep it stable. */
-    onOffset?: (offset: number) => void
-    /** A list with pull to refresh settles the fold after the scroll instead: native snap offsets
-     *  clamp the rest point to 0, which hides the refresh spinner on iOS. */
-    refreshable?: boolean
-  } = {}
-) {
-  const { onOffset } = options
-  const nativeSnap = NATIVE_SNAP && options.refreshable !== true
+export function useCollapsingTitle(scrollTo: (offset: number) => void) {
   const scrollY = useRef(new Animated.Value(0)).current
   const offsetRef = useRef(0)
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -72,7 +63,7 @@ export function useCollapsingTitle(
 
   // Settles only once the finger is up and the scroll has stopped, so it never fights a held drag.
   const scheduleSettle = useCallback(() => {
-    if (nativeSnap) {
+    if (NATIVE_SNAP) {
       return
     }
     if (settleTimer.current) {
@@ -84,24 +75,18 @@ export function useCollapsingTitle(
         scrollTo(offset < titleHeight / 2 ? 0 : titleHeight)
       }
     }, WEB_SETTLE_DELAY_MS)
-  }, [nativeSnap, scrollTo, titleHeight])
+  }, [scrollTo, titleHeight])
 
   const onScroll = useMemo(
     () =>
       Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
         useNativeDriver: Platform.OS !== 'web',
-        // Omit JS listener when native snap handles settling and no onOffset observer is attached.
-        ...(nativeSnap && !onOffset
-          ? {}
-          : {
-              listener: (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-                offsetRef.current = event.nativeEvent.contentOffset.y
-                onOffset?.(offsetRef.current)
-                scheduleSettle()
-              }
-            })
+        listener: (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+          offsetRef.current = event.nativeEvent.contentOffset.y
+          scheduleSettle()
+        }
       }),
-    [nativeSnap, onOffset, scheduleSettle, scrollY]
+    [scheduleSettle, scrollY]
   )
 
   // Touch events reach the list on native and in the page's WebView alike; drag callbacks don't on web.
@@ -109,7 +94,7 @@ export function useCollapsingTitle(
   // anything past the title scrolls freely.
   const touchHandlers = useMemo(
     () => ({
-      ...(nativeSnap ? { snapToOffsets: [0, titleHeight], snapToEnd: false } : null),
+      ...(NATIVE_SNAP ? { snapToOffsets: [0, titleHeight], snapToEnd: false } : null),
       onTouchStart: () => {
         touching.current = true
       },
@@ -122,7 +107,7 @@ export function useCollapsingTitle(
         scheduleSettle()
       }
     }),
-    [nativeSnap, scheduleSettle, titleHeight]
+    [scheduleSettle, titleHeight]
   )
 
   const onTitleLayout = useCallback((event: LayoutChangeEvent) => {
@@ -160,17 +145,20 @@ export function useCollapsingTitle(
   return { onScroll, touchHandlers, onTitleLayout, reset, barTitleOpacity, barDividerOpacity }
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
+const styles = themedStyleSheet(() => ({
   block: {
-    paddingHorizontal: layout.screenInset,
+    paddingHorizontal: spacing.lg,
     paddingTop: spacing.xs,
     paddingBottom: spacing.md,
     gap: 3
   },
   // Home's "Welcome back" size: room for the name, well short of iOS's 34 pt large title.
   title: {
-    ...type.pageTitle,
-    color: colors.textPrimary
+    color: colors.textPrimary,
+    fontSize: 24,
+    lineHeight: 30,
+    fontWeight: '700',
+    letterSpacing: -0.3
   },
   subtitleRow: {
     flexDirection: 'row',

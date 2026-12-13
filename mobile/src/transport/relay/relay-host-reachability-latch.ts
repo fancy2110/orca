@@ -1,18 +1,18 @@
-import { RelayOuterError } from '../../../../src/shared/remote-runtime/relay/client/relay-e2ee-link'
-import { isExplicitCredentialRejection } from './relay-credential-eligibility'
-import { RelayDirectorHttpError } from '../../../../src/shared/remote-runtime/relay/client/relay-director-resolve'
+import { RelayOuterError } from '../encryption/mobile-relay-e2ee-link'
+import { RelayDirectorHttpError } from './mobile-relay-resume-director'
 import {
   relayHostReachabilityForCloseCode,
   type RelayHostReachability
 } from './relay-host-reachability'
 
 // A single failure is a blip; the same verdict twice in a row is a state.
-export const RELAY_HOST_REACHABILITY_STREAK = 2
+const RELAY_HOST_REACHABILITY_STREAK = 2
 
-// A director 401 explicitly refuses the credential before the cell is reached.
+// One failed relay dial, read as what it says about the desktop. A director 401
+// is the same refusal as a cell 4401, delivered before the cell was reached.
 export function relayHostReachabilityForFailure(error: Error | null): RelayHostReachability {
   if (error instanceof RelayOuterError) {
-    return relayHostReachabilityForCloseCode(error.code, isExplicitCredentialRejection(error))
+    return relayHostReachabilityForCloseCode(error.code)
   }
   if (error instanceof RelayDirectorHttpError && error.status === 401) {
     return 'credential-refused'
@@ -49,8 +49,7 @@ export class RelayHostReachabilityLatch {
     }
     this.streak = next === this.candidate ? this.streak + 1 : 1
     this.candidate = next
-    // A relay-hello refusal is the cell's verdict and gates the redial that would repeat it.
-    if (isExplicitCredentialRejection(error) || this.streak >= RELAY_HOST_REACHABILITY_STREAK) {
+    if (this.streak >= RELAY_HOST_REACHABILITY_STREAK) {
       this.publish(next)
     }
   }

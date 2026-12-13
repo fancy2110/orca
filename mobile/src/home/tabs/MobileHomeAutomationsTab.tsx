@@ -1,6 +1,6 @@
 import { CalendarClock } from 'lucide-react-native'
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Alert, Animated as ScrollAnimated, View } from 'react-native'
+import { Fragment, useEffect, useState } from 'react'
+import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
 import Animated, { FadeIn } from 'react-native-reanimated'
 import { toAutomationOwnerPrecondition } from '../../../../src/shared/automations/ownership/automation-owner-precondition'
 import {
@@ -11,32 +11,22 @@ import { automationUpdateWrite } from '../../automations/automation-operations'
 import type { MobileAutomationRow } from '../../automations/automation-reply-schema'
 import { useAutomationCatalog } from '../../automations/use-automation-catalog'
 import { useAutomationRuns } from '../../automations/use-automation-runs'
-import { useAutomationProjectNames } from '../../automations/use-automation-project-names'
-import { automationsEmptyMessage, automationsEmptyTitle } from '../../automations/AutomationList'
-import { describeLoadError } from '../../components/feedback/load-error-description'
-import { MobileStateView } from '../../components/feedback/MobileStateView'
-import { hostPickerOptions } from '../../host-catalog/selection/use-connected-host-picker'
+import { describeLoadError } from '../../components/load-error-description'
 import { useNow } from '../../hooks/use-now'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
-import { useResponsiveLayout } from '../../layout/responsive-layout'
-import { useReduceMotion } from '../../platform/accessibility/use-reduced-motion'
-import { spacing } from '../../theme/mobile-theme'
-import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
+import { useReducedMotionEnabled } from '../../platform/use-reduced-motion'
+import { colors, spacing } from '../../theme/mobile-theme'
+import { themedStyleSheet } from '../../theme/themed-styles'
+import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
 import { useHostClient } from '../../transport/connection/host-client-hooks'
 import type { ConnectionState } from '../../transport/connection/connection-state'
-import type { HostCatalogEntry, HostProfile } from '../../host-catalog/host-profile'
+import type { HostProfile } from '../../host-catalog/host-profile'
 import { useHostDisplay } from '../../host-descriptors/use-host-display'
-import { homeListStylesSheet } from '../home-list-styles'
+import { homeListStyles as list } from '../home-list-styles'
 import { MobileHomeSectionHeading } from '../MobileHomeSectionHeading'
 import { MobileHomeAutomationRow, MobileHomeAutomationRunRow } from './MobileHomeAutomationRows'
-import { useHomeTabComputer } from './MobileHomeTabComputer'
-import { useHomeTabHost } from './home-tab-host'
-import {
-  MobileHomeTabHeader,
-  MobileHomeTabTitle,
-  useMobileHomeTabTitle
-} from './MobileHomeTabHeader'
-import { HostUpdateNotice } from '../../host-update-notice/HostUpdateNotice'
+import { MobileHomeHostPill, useHomeTabHost } from './MobileHomeHostPill'
+import { MobileHomeTabHeader } from './MobileHomeTabHeader'
 
 const RECENT_RUN_LIMIT = 5
 const UPDATE_OPTIONS = { failWhenDisconnected: true }
@@ -44,12 +34,8 @@ type AutomationCatalog = ReturnType<typeof useAutomationCatalog>
 
 /** One desktop's automations and recent runs; managing them happens on the Automations page. */
 export function MobileHomeAutomationsTab(props: {
-  active?: boolean
   hosts: readonly HostProfile[]
   connectedHosts: readonly HostProfile[]
-  hostCatalog: readonly HostCatalogEntry[]
-  hostCatalogLoaded: boolean
-  hostCatalogAuthoritative: boolean
   hostStates: Record<string, ConnectionState>
   bottomInset: number
   onOpenAutomations: (hostId: string) => void
@@ -57,119 +43,87 @@ export function MobileHomeAutomationsTab(props: {
   onHostChange: (hostId: string | null) => void
 }) {
   const t = useMobileTranslation()
-  const styles = useThemedStyles(stylesSheet)
-  const { isWideLayout, contentMaxWidth } = useResponsiveLayout()
-  const { host, loading, pick } = useHomeTabHost('automations', {
-    hosts: props.hosts,
-    preferred: props.connectedHosts,
-    catalog: props.hostCatalog,
-    catalogLoaded: props.hostCatalogLoaded,
-    catalogAuthoritative: props.hostCatalogAuthoritative
-  })
+  useMobileColorScheme()
+  const { host, pick } = useHomeTabHost(props.hosts, props.connectedHosts)
   const hostId = host?.id ?? null
-  const { onHostChange, onOpenAutomations } = props
+  const { onHostChange } = props
   useEffect(() => {
     onHostChange(hostId)
   }, [hostId, onHostChange])
-  const openAutomations = useCallback(
-    () => (hostId ? onOpenAutomations(hostId) : undefined),
-    [hostId, onOpenAutomations]
-  )
-  const tabTitle = useMobileHomeTabTitle()
-  const title = t('home.tabs.automations', 'Automations')
-  const hostTitle = useHostDisplay(host).title
-  const computerOptions = useMemo(() => hostPickerOptions(t, [...props.hosts]), [props.hosts, t])
-  const { computer, picker } = useHomeTabComputer({
-    label: hostTitle,
-    state: host ? (props.hostStates[host.id] ?? 'disconnected') : null,
-    pickerTitle: t('home.automationsTab.showFor', 'Show automations for'),
-    options: computerOptions,
-    selected: hostId ?? '',
-    onPick: pick,
-    chooseLabel: t('home.tabs.chooseComputer', '{{desktop}}, choose another computer', {
-      desktop: hostTitle
-    })
-  })
   return (
     <>
-      <MobileHomeTabHeader title={title} tabTitle={tabTitle} computer={host ? computer : null} />
-      <ScrollAnimated.ScrollView
-        {...tabTitle.scrollProps}
-        contentContainerStyle={[
-          { paddingBottom: props.bottomInset },
-          isWideLayout && { maxWidth: contentMaxWidth, width: '100%', alignSelf: 'center' }
-        ]}
+      <MobileHomeTabHeader title={t('home.tabs.automations', 'Automations')} />
+      <ScrollView
+        contentContainerStyle={[styles.content, { paddingBottom: props.bottomInset }]}
         showsVerticalScrollIndicator={false}
       >
-        <MobileHomeTabTitle title={title} tabTitle={tabTitle} computer={host ? computer : null} />
-        <View style={styles.content}>
-          {loading ? (
-            <MobileStateView
-              loading
-              title={t('home.automationsTab.loading', 'Loading automations…')}
-            />
-          ) : host ? (
-            <HostAutomations
-              key={host.id}
-              active={props.active !== false}
+        {host ? (
+          <>
+            <MobileHomeHostPill
+              hosts={props.hosts}
               host={host}
               state={props.hostStates[host.id]}
-              onOpen={openAutomations}
+              pickerTitle={t('home.automationsTab.showFor', 'Show automations for')}
+              onPick={pick}
             />
-          ) : (
-            <AutomationsEmpty
-              title={t('home.automationsTab.emptyTitle', 'Schedule agent work')}
-              message={t(
-                'home.automationsTab.pairComputer',
-                'Pair a computer to view and run automations.'
-              )}
+            <HostAutomations
+              key={host.id}
+              host={host}
+              state={props.hostStates[host.id]}
+              onOpen={() => props.onOpenAutomations(host.id)}
             />
-          )}
-        </View>
-      </ScrollAnimated.ScrollView>
-      {picker}
+          </>
+        ) : (
+          <AutomationsEmpty
+            title={t('home.automationsTab.emptyTitle', 'Schedule agent work')}
+            message={t(
+              'home.automationsTab.pairDesktop',
+              'Pair a desktop to view and run automations.'
+            )}
+          />
+        )}
+      </ScrollView>
     </>
   )
 }
 
 function HostAutomations(props: {
-  active: boolean
   host: HostProfile
   state: ConnectionState | undefined
   onOpen: () => void
 }) {
-  const list = useThemedStyles(homeListStylesSheet)
   const t = useMobileTranslation()
+  useMobileColorScheme()
   const desktop = useHostDisplay(props.host).title
   const { client } = useHostClient(props.host.id)
   const catalog = useAutomationCatalog(props.host.id, client)
-  const history = useAutomationRuns(
-    client,
-    null,
-    catalog.revision,
-    catalog.connected && props.active
-  )
+  const history = useAutomationRuns(client, null, catalog.revision, catalog.connected)
   const enabled = useOptimisticEnabled(catalog)
-  const reducedMotion = useReduceMotion()
-  const now = useNow(60_000, props.active)
-  const projectName = useAutomationProjectNames(props.host.id, client, true, props.active)
+  const reducedMotion = useReducedMotionEnabled() === true
+  const now = useNow(60_000)
   const emptyTitle = t('home.automationsTab.emptyTitle', 'Schedule agent work')
 
   if (!catalog.loaded) {
     if (catalog.error) {
       // The catalog reports an old desktop's missing automation methods with this sentence.
-      const outdated = catalog.hostOutdated
-      return outdated ? (
-        <HostUpdateNotice
-          hostId={props.host.id}
-          hostName={desktop}
-          variant="screen"
-          feature={t('home.automationsTab.needsNewerOrca', 'Automations need a newer version.')}
-        />
-      ) : (
+      const outdated =
+        catalog.error ===
+        t(
+          'automations.mobile.hostUnavailable',
+          'Automations are unavailable on this host. Update Orca on that host and reconnect.'
+        )
+      return (
         <AutomationsEmpty
           title={emptyTitle}
-          message={describeLoadError(catalog.error, t).message}
+          message={
+            outdated
+              ? t(
+                  'home.automationsTab.updateDesktop',
+                  'Update Orca on {{desktop}} to use automations.',
+                  { desktop }
+                )
+              : describeLoadError(catalog.error, t).message
+          }
         />
       )
     }
@@ -186,12 +140,17 @@ function HostAutomations(props: {
       )
     }
     return (
-      <MobileStateView loading title={t('home.automationsTab.loading', 'Loading automations…')} />
+      <View style={styles.loading}>
+        <ActivityIndicator size="small" color={colors.textSecondary} />
+      </View>
     )
   }
   if (catalog.rows.length === 0) {
     return (
-      <AutomationsEmpty title={automationsEmptyTitle(t)} message={automationsEmptyMessage(t)} />
+      <AutomationsEmpty
+        title={t('home.automationsTab.noAutomations', 'No automations yet')}
+        message={t('home.automationsTab.createHint', 'Tap + to schedule an agent.')}
+      />
     )
   }
   const runs = history.runs.slice(0, RECENT_RUN_LIMIT)
@@ -199,7 +158,7 @@ function HostAutomations(props: {
     <Animated.View entering={reducedMotion ? undefined : FadeIn.duration(180)}>
       <MobileHomeSectionHeading
         title={t('home.automationsTab.scheduled', 'Scheduled')}
-        count={catalog.rows.length}
+        aside={String(catalog.rows.length)}
         first={false}
       />
       <View style={list.group}>
@@ -208,10 +167,9 @@ function HostAutomations(props: {
             {index > 0 ? <View style={[list.separator, list.fullSeparator]} /> : null}
             <MobileHomeAutomationRow
               row={row}
-              project={projectName(row.automation)}
               enabled={enabled.valueOf(row)}
               disabled={!catalog.connected}
-              onToggle={enabled.toggle}
+              onToggle={(value) => void enabled.toggle(row, value)}
               onOpen={props.onOpen}
             />
           </Fragment>
@@ -289,29 +247,46 @@ function useOptimisticEnabled(catalog: AutomationCatalog) {
           name: row.automation.name
         }),
         outcome.failure === null
-          ? automationOutcomeUnknownMessage(t)
-          : automationErrorMessage(outcome.failure, t)
+          ? automationOutcomeUnknownMessage()
+          : automationErrorMessage(outcome.failure)
       )
     }
   }
-  const toggleRef = useRef(toggle)
-  useLayoutEffect(() => {
-    toggleRef.current = toggle
-  })
-  const stableToggle = useCallback((row: MobileAutomationRow, value: boolean) => {
-    void toggleRef.current(row, value)
-  }, [])
   return {
     valueOf: (row: MobileAutomationRow) =>
       requested.get(row.automation.id) ?? row.automation.enabled,
-    toggle: stableToggle
+    toggle
   }
 }
 
 function AutomationsEmpty(props: { title: string; message: string }) {
-  return <MobileStateView icon={CalendarClock} title={props.title} message={props.message} />
+  useMobileColorScheme()
+  return (
+    <View style={styles.empty}>
+      <CalendarClock size={28} color={colors.textMuted} />
+      <Text style={styles.emptyTitle} accessibilityRole="header">
+        {props.title}
+      </Text>
+      <Text style={styles.emptyBody}>{props.message}</Text>
+    </View>
+  )
 }
 
-const stylesSheet = themedStyleSheet(() => ({
-  content: { paddingHorizontal: spacing.lg }
+const styles = themedStyleSheet(() => ({
+  content: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
+  loading: { alignItems: 'center', paddingVertical: spacing.xl, marginTop: 32 },
+  empty: {
+    alignItems: 'center',
+    paddingHorizontal: spacing.xl,
+    paddingVertical: 28,
+    marginTop: 32
+  },
+  emptyTitle: {
+    fontSize: 17,
+    fontWeight: '600',
+    color: colors.textPrimary,
+    marginTop: spacing.sm,
+    marginBottom: spacing.xs
+  },
+  emptyBody: { fontSize: 15, lineHeight: 20, color: colors.textSecondary, textAlign: 'center' }
 }))

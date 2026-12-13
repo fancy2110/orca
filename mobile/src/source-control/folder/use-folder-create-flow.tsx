@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createdSetupNeedsNewerHostLine } from '../../host-new-worktree-session-route'
-import type { Repo } from '../../../../src/shared/repository/repo-types'
-import { getRepoExecutionHostId } from '../../../../src/shared/execution-host/execution-host'
-import { ConfirmModal } from '../../components/sheets/ConfirmModal'
-import { NewWorktreeModalController } from '../../new-workspace/creation/modal/NewWorktreeModalController'
-import type { MobileWorkspaceRepo } from '../../new-workspace/creation/forms/new-worktree-modal-types'
-import { TransientToast, useTransientToast } from '../../components/feedback/TransientToast'
+import type { Repo } from '../../../../src/shared/repo-types'
+import { getRepoExecutionHostId } from '../../../../src/shared/execution-host'
+import { ConfirmModal } from '../../components/ConfirmModal'
+import { NewWorktreeModalController } from '../../components/NewWorktreeModalController'
+import type { MobileWorkspaceRepo } from '../../components/new-worktree-modal-types'
+import { TransientToast, useTransientToast } from '../../components/TransientToast'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
-import { openExternalLink } from '../../platform/external-links/external-link'
-import { triggerError, triggerSuccess } from '../../platform/haptics/haptics'
+import { openExternalLink } from '../../platform/external-link'
+import { triggerError, triggerSuccess } from '../../platform/haptics'
 import { useHostClient } from '../../transport/connection/host-client-hooks'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import type { FolderListRow } from './mobile-folder-attached-worktrees'
@@ -216,14 +215,8 @@ export function useFolderCreateFlow(args: {
       onCreated={(_worktreeId, createdName, warning) => {
         refetch()
         if (presentingLaunch(launch)) {
-          const said = [
-            warning?.text,
-            warning?.setupNeedsNewerHost ? createdSetupNeedsNewerHostLine() : undefined
-          ]
-            .filter(Boolean)
-            .join(' ')
           showToast(
-            said ||
+            warning ??
               t('sourceControl.folder.createdNamed', 'Created worktree {{name}}', {
                 name: createdName
               })

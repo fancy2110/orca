@@ -23,7 +23,7 @@ function workspaceOptionsAccessibilityLabel(t: Translate, count: number): string
       )
 }
 
-// The host list's bar under the thumb: Workspace options, search (bots and workspaces) and New workspace.
+// The workspace list's bar under the thumb: Workspace options, search and New workspace.
 export function HostBottomBar({
   controller,
   onCoveredHeightChange
@@ -32,30 +32,25 @@ export function HostBottomBar({
   onCoveredHeightChange: (height: number) => void
 }) {
   const t = useMobileTranslation()
-  const { actions, activeFilterCount, connState, hidden, insets, state } = controller
+  const { actions, activeFilterCount, connState, insets, state } = controller
   return (
     <BottomSearchBar
       value={state.search}
       onChangeText={state.setSearch}
-      placeholder={t('hostScreen.hostBottomBar.search', 'Search')}
+      placeholder={t('hostScreen.hostBottomBar.searchWorkspaces', 'Search workspaces')}
       bottomInset={insets.bottom}
-      hidden={hidden}
       leading={{
         icon: SlidersHorizontal,
         accessibilityLabel: workspaceOptionsAccessibilityLabel(t, activeFilterCount),
         onPress: () => state.setShowWorkspaceOptions(true),
         badge: activeFilterCount
       }}
-      // Hidden until it can work, rather than shown greyed.
-      primary={
-        connState === 'connected'
-          ? {
-              icon: Plus,
-              accessibilityLabel: t('hostScreen.hostBottomBar.newWorkspace', 'New workspace'),
-              onPress: actions.openNewWorktreeModal
-            }
-          : undefined
-      }
+      primary={{
+        icon: Plus,
+        accessibilityLabel: t('hostScreen.hostBottomBar.newWorkspace', 'New workspace'),
+        onPress: actions.openNewWorktreeModal,
+        disabled: connState !== 'connected'
+      }}
       onCoveredHeightChange={onCoveredHeightChange}
     />
   )

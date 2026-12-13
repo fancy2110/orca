@@ -1,7 +1,6 @@
-import { translate } from '../i18n/mobile-i18n'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { UseMobileDictationResult } from '../hooks/mobile-dictation-session-state'
-import { useAccessibilityAnnouncer } from '../platform/accessibility/accessibility-announcer'
+import { useAccessibilityAnnouncer } from '../platform/accessibility-announcer'
 import { dictationAnnounceCopy } from './mobile-dictation-announce-copy'
 import { dictationKeptFailureCause } from './mobile-dictation-controls-copy'
 
@@ -103,7 +102,7 @@ export function useMobileDictationAnnouncements(
 
   useEffect(() => {
     if (failure) {
-      say(dictationAnnounceCopy.stoppedKept(dictationKeptFailureCause(failure, translate)))
+      say(dictationAnnounceCopy.stoppedKept(dictationKeptFailureCause(failure)))
     }
   }, [failure, say])
 

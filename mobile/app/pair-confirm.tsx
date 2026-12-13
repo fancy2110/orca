@@ -1,10 +1,8 @@
 import { useCallback, useRef, useState } from 'react'
-import { View, BackHandler, ScrollView, Text, type HostInstance } from 'react-native'
+import { View, Text, Pressable, BackHandler } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
-import { ChevronLeft, CircleAlert, Laptop } from 'lucide-react-native'
-import { pairConfirmServerName } from '../src/pairing/pair-confirm-server-name'
-import { resolvePairingPeerIdentity } from '../src/pairing/pairing-peer-identity'
+import { ChevronLeft } from 'lucide-react-native'
 import {
   resolvePairConfirmRouteState,
   type PairConfirmRouteState
@@ -15,15 +13,11 @@ import {
 } from '../src/pairing/pre-profile-pairing-coordinator'
 import type { ConnectionLogEntry } from '../src/diagnostics/connection/connection-log-types'
 import { useRefreshHostClient } from '../src/transport/connection/host-client-hooks'
-import { radii, spacing, typography } from '../src/theme/mobile-theme'
-import { themedStyleSheet, useThemedStyles } from '../src/theme/themed-styles'
+import { colors, spacing, radii, typography, pressedStyle } from '../src/theme/mobile-theme'
+import { themedStyleSheet } from '../src/theme/themed-styles'
+import { useMobileColorScheme } from '../src/theme/use-mobile-color-scheme'
 import { useMobileTranslation } from '../src/i18n/use-mobile-translation'
-import { formatConnectionLogHistory } from '../src/diagnostics/connection-diagnostics-report'
-import { MobileStateView } from '../src/components/feedback/MobileStateView'
-import { NavBar } from '../src/components/nav-bar/NavBar'
-import { NavBarButton } from '../src/components/nav-bar/NavBarButton'
-import { SheetPrimaryButton } from '../src/components/sheets/SheetPrimaryButton'
-import { SheetSecondaryButton } from '../src/components/sheets/SheetSecondaryButton'
+import { ConnectionLog } from '../src/components/ConnectionLog'
 import {
   loadMobileOnboardingSteps,
   mobileOnboardingDestination
@@ -33,7 +27,7 @@ import {
   PairingProgress,
   waitForBeat
 } from '../src/pairing/pairing-visuals'
-import { triggerError, triggerSuccess } from '../src/platform/haptics/haptics'
+import { triggerSuccess } from '../src/platform/haptics'
 import { getPairingFailureMessage } from '../src/pairing/pairing-failure-message'
 
 type Status = 'awaiting-confirm' | 'connecting' | 'error'
@@ -42,27 +36,18 @@ type Status = 'awaiting-confirm' | 'connecting' | 'error'
 const PAIRING_OVERALL_TIMEOUT_MS = 25_000
 
 export default function PairConfirmScreen() {
-  const t = useMobileTranslation()
+  useMobileTranslation()
   const params = useLocalSearchParams<{ code?: string | string[] }>()
-  const code = typeof params.code === 'string' ? params.code : undefined
   return (
     <PairConfirmContent
-      key={code}
-      // Named only when this phone's own page asked that server for the pairing.
-      serverName={pairConfirmServerName(code)}
-      routeState={resolvePairConfirmRouteState(params.code, t)}
+      key={typeof params.code === 'string' ? params.code : undefined}
+      routeState={resolvePairConfirmRouteState(params.code)}
     />
   )
 }
 
-function PairConfirmContent({
-  routeState,
-  serverName
-}: {
-  routeState: PairConfirmRouteState
-  serverName: string | null
-}) {
-  const styles = useThemedStyles(stylesSheet)
+function PairConfirmContent({ routeState }: { routeState: PairConfirmRouteState }) {
+  useMobileColorScheme()
   const t = useMobileTranslation()
   const router = useRouter()
   const refreshHostClient = useRefreshHostClient()
@@ -77,7 +62,6 @@ function PairConfirmContent({
   const activePairingAttemptRef = useRef<PreProfilePairingAttempt | null>(null)
 
   const offer = routeState.offer
-  const peerIdentity = offer ? resolvePairingPeerIdentity(offer) : null
   const resolvedStatus =
     status === 'awaiting-confirm' && routeState.kind === 'error' ? 'error' : status
   const resolvedErrorMessage =
@@ -102,7 +86,7 @@ function PairConfirmContent({
     }, [cancel])
   )
 
-  const setPairConfirmRootRef = useCallback((node: HostInstance | null): void => {
+  const setPairConfirmRootRef = useCallback((node: View | null): void => {
     if (node !== null) {
       mountedRef.current = true
       return
@@ -169,7 +153,6 @@ function PairConfirmContent({
         return
       }
       console.warn('[pair-confirm] connect failed', err)
-      triggerError()
       setStatus('error')
       setErrorMessage(
         getPairingFailureMessage({
@@ -183,150 +166,179 @@ function PairConfirmContent({
     }
   }
 
-  let body
-  if (offer && resolvedStatus === 'awaiting-confirm') {
-    body = (
-      <>
-        <MobileStateView
-          icon={Laptop}
-          title={
-            serverName
-              ? t('app.pairConfirm.pairNamedServer', 'Pair with {{server}}?', {
-                  server: serverName
-                })
-              : t('app.pairConfirm.pairThisComputer', 'Pair with this computer?')
-          }
-          message={t('app.pairConfirm.onlyYourOwn', 'Only pair with a computer you trust.')}
-        >
-          {peerIdentity && (peerIdentity.endpointHost || peerIdentity.fingerprint) ? (
-            <View style={styles.identityCard}>
-              {peerIdentity.endpointHost ? (
-                <View style={styles.identityRow}>
-                  <Text style={styles.identityLabel}>
-                    {t('app.pairConfirm.addressLabel', 'Address')}
-                  </Text>
-                  <Text style={styles.identityValue} numberOfLines={1} ellipsizeMode="middle">
-                    {peerIdentity.endpointHost}
-                  </Text>
-                </View>
-              ) : null}
-              {peerIdentity.fingerprint ? (
-                <View
-                  style={[
-                    styles.identityRow,
-                    peerIdentity.endpointHost ? styles.identityRowSeparated : null
-                  ]}
-                >
-                  <Text style={styles.identityLabel}>
-                    {t('app.pairConfirm.keyFingerprintLabel', 'Key fingerprint')}
-                  </Text>
-                  <Text style={styles.identityValue} selectable>
-                    {peerIdentity.fingerprint}
-                  </Text>
-                </View>
-              ) : null}
-            </View>
-          ) : null}
-        </MobileStateView>
-        <View style={[styles.foot, { paddingBottom: Math.max(insets.bottom, spacing.lg) }]}>
-          <SheetPrimaryButton
-            label={t('app.pairConfirm.pairButton', 'Pair')}
-            onPress={() => void confirm()}
-          />
-          <SheetSecondaryButton label={t('common.cancel', 'Cancel')} onPress={cancel} />
-        </View>
-      </>
-    )
-  } else if (resolvedStatus === 'connecting') {
-    body = (
-      <View style={[styles.centered, { paddingBottom: insets.bottom }]}>
-        <PairingProgress
-          succeeded={paired}
-          connectingLabel={t('app.pairConfirm.connecting', 'Connecting…')}
-          labelStyle={styles.connectingText}
-        />
-      </View>
-    )
-  } else {
-    // Scrolls so an opened log never pushes Back to home off screen.
-    body = (
-      <ScrollView contentContainerStyle={styles.scrollFill}>
-        <MobileStateView
-          icon={CircleAlert}
-          title={t('app.pairScan.couldNotPair', 'Couldn’t pair')}
-          message={resolvedErrorMessage}
-          details={logs.length > 0 ? formatConnectionLogHistory(logs) : null}
-          action={{ label: t('app.pairConfirm.backToHome', 'Back to home'), onPress: cancel }}
-          bottomInset={insets.bottom}
-        />
-      </ScrollView>
-    )
-  }
+  const containerPadding = { paddingTop: insets.top + spacing.sm }
 
   return (
-    <View ref={setPairConfirmRootRef} style={[styles.container, { paddingTop: insets.top }]}>
-      <NavBar
-        leading={
-          <NavBarButton
-            icon={ChevronLeft}
-            accessibilityLabel={t('common.back', 'Back')}
-            onPress={cancel}
-          />
-        }
-      />
-      {body}
+    <View ref={setPairConfirmRootRef} style={[styles.container, containerPadding]}>
+      <Pressable
+        style={({ pressed }) => [styles.backButton, pressed && pressedStyle]}
+        onPress={cancel}
+        hitSlop={8}
+        accessibilityRole="button"
+        accessibilityLabel={t('common.back', 'Back')}
+      >
+        <ChevronLeft size={22} color={colors.textSecondary} />
+      </Pressable>
+
+      <View style={styles.content}>
+        {offer && resolvedStatus === 'awaiting-confirm' && (
+          <>
+            <Text style={styles.title}>
+              {t('app.pairConfirm.title', 'Pair with this desktop?')}
+            </Text>
+            <Text style={styles.subtitle}>
+              {t(
+                'app.pairConfirm.description',
+                'You opened a pairing link from your desktop. Confirm to add it to your hosts.'
+              )}
+            </Text>
+            <View style={styles.actionStack}>
+              <Pressable
+                style={({ pressed }) => [styles.primaryButton, pressed && pressedStyle]}
+                onPress={() => void confirm()}
+              >
+                <Text style={styles.primaryButtonText}>
+                  {t('app.pairConfirm.pairButton', 'Pair')}
+                </Text>
+              </Pressable>
+              <Pressable
+                style={({ pressed }) => [styles.secondaryButton, pressed && pressedStyle]}
+                onPress={cancel}
+              >
+                <Text style={styles.secondaryButtonText}>{t('common.cancel', 'Cancel')}</Text>
+              </Pressable>
+            </View>
+          </>
+        )}
+
+        {resolvedStatus === 'connecting' && (
+          <>
+            <PairingProgress
+              succeeded={paired}
+              connectingLabel={t('app.pairConfirm.connecting', 'Connecting…')}
+              labelStyle={styles.connectingText}
+            />
+            <View style={styles.logSlot}>
+              <ConnectionLog
+                entries={logs}
+                title={t('app.pairConfirm.pairingLog', 'Pairing log')}
+              />
+            </View>
+          </>
+        )}
+
+        {resolvedStatus === 'error' && (
+          <>
+            <Text style={styles.errorText}>{resolvedErrorMessage}</Text>
+            {logs.length > 0 && (
+              <View style={styles.logSlot}>
+                <ConnectionLog
+                  entries={logs}
+                  title={t('app.pairConfirm.pairingLog', 'Pairing log')}
+                />
+              </View>
+            )}
+            <View style={styles.actionStack}>
+              <Pressable
+                style={({ pressed }) => [styles.primaryButton, pressed && pressedStyle]}
+                onPress={cancel}
+              >
+                <Text style={styles.primaryButtonText}>
+                  {t('app.pairConfirm.backToHome', 'Back to home')}
+                </Text>
+              </Pressable>
+            </View>
+          </>
+        )}
+      </View>
     </View>
   )
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
+const styles = themedStyleSheet(() => ({
   container: {
     flex: 1,
-    backgroundColor: colors.bgBase
+    backgroundColor: colors.bgBase,
+    padding: spacing.lg
   },
-  scrollFill: { flexGrow: 1 },
-  foot: {
-    gap: spacing.sm,
-    paddingHorizontal: spacing.lg
-  },
-  centered: {
-    flex: 1,
+  backButton: {
+    width: 36,
+    height: 36,
+    borderRadius: radii.control,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    marginBottom: spacing.sm
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.sm,
+    // Offset above geometric center to balance home-indicator/nav-bar space.
+    paddingBottom: spacing.xl * 2
+  },
+  title: {
+    fontSize: typography.titleSize,
+    fontWeight: '600',
+    color: colors.textPrimary,
+    marginBottom: spacing.sm,
+    textAlign: 'center'
+  },
+  subtitle: {
+    fontSize: typography.bodySize,
+    color: colors.textSecondary,
+    lineHeight: 20,
+    marginBottom: spacing.xl,
+    textAlign: 'center',
+    maxWidth: 520,
+    alignSelf: 'center'
+  },
+  actionStack: {
+    width: '100%',
+    maxWidth: 360,
+    alignSelf: 'center'
+  },
+  primaryButton: {
+    width: '100%',
+    backgroundColor: colors.textPrimary,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.sm + 2,
+    borderRadius: radii.control,
+    alignItems: 'center',
+    marginBottom: spacing.sm
+  },
+  primaryButtonText: {
+    color: colors.bgBase,
+    fontSize: typography.bodySize,
+    fontWeight: '600'
+  },
+  secondaryButton: {
+    width: '100%',
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.sm + 2,
+    borderRadius: radii.control,
+    alignItems: 'center'
+  },
+  secondaryButtonText: {
+    color: colors.textSecondary,
+    fontSize: typography.bodySize,
+    fontWeight: '500'
   },
   connectingText: {
     color: colors.textSecondary,
     fontSize: typography.bodySize,
-    marginTop: spacing.lg
+    marginTop: spacing.lg,
+    textAlign: 'center'
   },
-  identityCard: {
-    backgroundColor: colors.bgPanel,
-    borderColor: colors.borderSubtle,
-    borderRadius: radii.control,
-    borderWidth: 1,
-    overflow: 'hidden'
+  logSlot: {
+    width: '100%',
+    marginTop: spacing.lg,
+    marginBottom: spacing.md
   },
-  identityRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.md,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm
-  },
-  identityRowSeparated: {
-    borderTopColor: colors.separator,
-    borderTopWidth: 1
-  },
-  identityLabel: {
-    color: colors.textSecondary,
-    fontSize: typography.metaSize
-  },
-  identityValue: {
-    color: colors.textPrimary,
-    flexShrink: 1,
-    fontFamily: typography.monoFamily,
-    fontSize: typography.metaSize,
-    textAlign: 'right'
+  errorText: {
+    color: colors.statusRed,
+    fontSize: typography.bodySize,
+    textAlign: 'center',
+    marginBottom: spacing.xl,
+    lineHeight: 20
   }
 }))

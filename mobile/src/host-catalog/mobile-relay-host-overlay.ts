@@ -1,9 +1,9 @@
-import * as z from 'zod'
+import { z } from 'zod'
 import {
   MobileRelayEndpointSchema,
   type MobileRelayEndpoint
 } from '../../../src/shared/remote-runtime/relay/mobile-relay-credential-contract'
-import { relayConnectWebSocketUrl } from '../../../src/shared/remote-runtime/relay/client/relay-connect-url'
+import { relayConnectWebSocketUrl } from '../transport/relay/mobile-relay-connect-url'
 
 const MobileAccessEndpointSchema = z
   .object({

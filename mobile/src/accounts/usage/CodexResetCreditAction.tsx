@@ -1,9 +1,9 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native'
 import { RotateCcw } from 'lucide-react-native'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
-import { feedback, radii, spacing, type } from '../../theme/mobile-theme'
-import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
-import { useMobileColors } from '../../theme/use-mobile-color-scheme'
+import { colors, feedback, radii, spacing, typography } from '../../theme/mobile-theme'
+import { themedStyleSheet } from '../../theme/themed-styles'
+import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
 import type { CodexResetCreditSummary } from './codex-reset-credit'
 import { ListRow } from '../../components/list/ListGroup'
 
@@ -21,8 +21,7 @@ export function CodexResetCreditAction({
   onPress: () => void
 }) {
   const t = useMobileTranslation()
-  const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
+  useMobileColorScheme()
   return (
     <ListRow
       title={summary.availabilityLabel}
@@ -76,7 +75,7 @@ export function CodexResetCreditAction({
   )
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
+const styles = themedStyleSheet(() => ({
   button: {
     minHeight: 44,
     width: 104,
@@ -88,8 +87,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.borderSubtle,
     borderRadius: radii.control,
-    // bgRaised is sheetGroup in dark, so the button would vanish into its group.
-    backgroundColor: colors.translucentFill
+    backgroundColor: colors.bgRaised
   },
   buttonPressed: {
     opacity: feedback.pressedOpacity
@@ -98,7 +96,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
     opacity: feedback.disabledOpacity
   },
   buttonText: {
-    ...type.buttonCompact,
+    fontSize: typography.metaSize,
+    fontWeight: '600',
     color: colors.textPrimary
   }
 }))

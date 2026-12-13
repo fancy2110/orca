@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { Animated, Easing, Text, View } from 'react-native'
-import { OrcaLogo } from '../components/icons/OrcaLogo'
+import { OrcaLogo } from '../components/OrcaLogo'
 import type { Translate } from '../i18n/mobile-i18n'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { radii, spacing, typography } from '../theme/mobile-theme'
-import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
-import { useReduceMotion } from '../platform/accessibility/use-reduced-motion'
+import { colors, radii, spacing, typography } from '../theme/mobile-theme'
+import { themedStyleSheet } from '../theme/themed-styles'
+import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
+import { useReducedMotionEnabled } from '../platform/use-reduced-motion'
 
 function sampleNotifications(t: Translate) {
   return [
@@ -34,14 +35,14 @@ type Props = {
 /** Decorative banners; the surrounding copy is the accessible explanation. */
 export function NotificationOnboardingPreview({ active }: Props) {
   const t = useMobileTranslation()
-  const styles = useThemedStyles(stylesSheet)
+  useMobileColorScheme()
   const notifications = sampleNotifications(t)
-  const reduceMotion = useReduceMotion()
+  const reduceMotion = useReducedMotionEnabled()
   const first = useRef(new Animated.Value(0)).current
   const second = useRef(new Animated.Value(0)).current
 
   useEffect(() => {
-    if (!active) {
+    if (!active || reduceMotion === null) {
       first.setValue(0)
       second.setValue(0)
       return
@@ -105,7 +106,7 @@ function SampleBanner({
   notification: ReturnType<typeof sampleNotifications>[number]
 }) {
   const t = useMobileTranslation()
-  const styles = useThemedStyles(stylesSheet)
+  useMobileColorScheme()
   return (
     <View style={styles.card}>
       <View style={styles.appIcon}>
@@ -141,7 +142,7 @@ function bannerMotion(progress: Animated.Value) {
   }
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
+const styles = themedStyleSheet(() => ({
   stack: {
     width: '100%',
     maxWidth: 320,

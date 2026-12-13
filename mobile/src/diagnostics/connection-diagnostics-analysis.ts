@@ -1,5 +1,4 @@
 import { isTailscaleEndpoint } from '../../../src/shared/remote-runtime/remote-runtime-tailscale-hint'
-import { isUndialableLinkLocal } from '../transport/connection/connection-health'
 import {
   relayHostReachabilityForCloseCode,
   type RelayHostReachabilityFromCloseCode
@@ -57,7 +56,7 @@ function diagnoseFailure(
   if (/relay director resolve failed \(401\)/i.test(evidence)) {
     return {
       likelyCause: 'Relay rejected the saved resume credential.',
-      nextStep: refusedCredentialNextStep(args.endpoint),
+      nextStep: 'Try a direct connection; if Relay keeps returning 401, pair this device again.',
       reportability: 'none'
     }
   }
@@ -72,7 +71,7 @@ function diagnoseFailure(
   }
 
   // After the director branches: a director error also arrives as a relay dial failure.
-  const relayDial = relayDialFailure(failure, args.endpoint)
+  const relayDial = relayDialFailure(failure)
   if (relayDial) {
     return relayDial
   }
@@ -177,23 +176,21 @@ const RELAY_DIAL_ADVICE: Record<
   },
   'credential-refused': {
     likelyCause: (code) => `Relay refused this device’s relay credential (close code ${code}).`,
-    nextStep: "Connect once on the desktop's network to refresh Relay access, or re-pair."
+    nextStep: 'Re-pair this phone with the desktop.'
   },
   unreachable: {
     likelyCause: (code) => `The phone could not reach the Relay cell (transport close ${code}).`,
     nextStep: 'Check this phone’s network connection; Relay recovery retries automatically.'
   },
   connecting: {
-    likelyCause: (code) => `Relay closed the dial with code ${code}; recovery will retry.`,
+    likelyCause: (code) =>
+      `Relay closed the dial with code ${code}; recovery re-resolves and retries.`,
     nextStep: 'Keep Orca open while Relay recovery retries.'
   }
 }
 
 // The relay code names desktop state; a direct timeout may only mean the phone is off LAN. Neither cause is reportable as a relay fault.
-function relayDialFailure(
-  failure: ConnectionLogEntry | undefined,
-  endpoint: string
-): ConnectionDiagnosis | null {
+function relayDialFailure(failure: ConnectionLogEntry | undefined): ConnectionDiagnosis | null {
   if (failure?.code !== 'relay-dial-failed') {
     return null
   }
@@ -205,21 +202,8 @@ function relayDialFailure(
       reportability: 'none'
     }
   }
-  const reachability = relayHostReachabilityForCloseCode(
-    code,
-    failure.relayCredentialRejected === true
-  )
-  const advice = RELAY_DIAL_ADVICE[reachability]
-  const nextStep =
-    reachability === 'credential-refused' ? refusedCredentialNextStep(endpoint) : advice.nextStep
-  return { likelyCause: advice.likelyCause(code), nextStep, reportability: 'none' }
-}
-
-// A link-local host is never dialed directly, so only re-pairing can refresh its Relay access.
-function refusedCredentialNextStep(endpoint: string): string {
-  return isUndialableLinkLocal(endpoint)
-    ? 'Re-pair this phone.'
-    : RELAY_DIAL_ADVICE['credential-refused'].nextStep
+  const advice = RELAY_DIAL_ADVICE[relayHostReachabilityForCloseCode(code)]
+  return { likelyCause: advice.likelyCause(code), nextStep: advice.nextStep, reportability: 'none' }
 }
 
 // Prefer current-window failures, then mark older evidence stale; frequent iOS resumes must not erase the only known cause.

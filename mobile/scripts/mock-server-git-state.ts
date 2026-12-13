@@ -1,4 +1,4 @@
-import type { MobileGitStatusEntry } from '../src/source-control/git/git-status-reply-schema'
+import type { MobileGitStatusEntry } from '../src/source-control/mobile-git-status'
 
 type FakeGitEntry = MobileGitStatusEntry & {
   stagedFromUntracked?: boolean
@@ -21,23 +21,14 @@ type MockGitResponse = {
 type MockGitRespond = (response: MockGitResponse) => void
 type MockGitSuccess = (id: string, result: unknown) => MockGitResponse
 
-const INITIAL_GIT_ENTRIES: readonly FakeGitEntry[] = [
+let fakeGitEntries: FakeGitEntry[] = [
   { path: 'src/auth/middleware.ts', status: 'modified', area: 'unstaged' },
   { path: 'src/auth/jwt.ts', status: 'untracked', area: 'untracked' },
   { path: 'README.md', status: 'modified', area: 'staged' }
 ]
-
-let fakeGitEntries: FakeGitEntry[] = INITIAL_GIT_ENTRIES.map((entry) => ({ ...entry }))
 let fakeAhead = 1
 let fakeBehind = 0
 let fakeHasUpstream = true
-
-export function resetMockGitState(): void {
-  fakeGitEntries = INITIAL_GIT_ENTRIES.map((entry) => ({ ...entry }))
-  fakeAhead = 1
-  fakeBehind = 0
-  fakeHasUpstream = true
-}
 
 function toGitStatusEntry(entry: FakeGitEntry): MobileGitStatusEntry {
   const { stagedFromUntracked: _stagedFromUntracked, ...statusEntry } = entry
@@ -157,29 +148,6 @@ export function handleMockGitRequest(
           modifiedContent: 'const status = "new"\\n',
           originalIsBinary: false,
           modifiedIsBinary: false
-        })
-      )
-      return true
-
-    case 'git.checkIgnored':
-      respond(success(request.id, []))
-      return true
-
-    case 'git.discoverCommitMessageModels':
-      respond(success(request.id, { models: [], providers: [] }))
-      return true
-
-    case 'git.branchCompare':
-      respond(
-        success(request.id, {
-          summary: {
-            baseRef: 'origin/main',
-            headRef: 'feature/auth-refactor',
-            changedFiles: 0,
-            status: 'ready',
-            commitsAhead: fakeAhead
-          },
-          entries: []
         })
       )
       return true

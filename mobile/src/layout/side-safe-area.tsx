@@ -11,7 +11,7 @@ import {
 
 const WindowSafeAreaInsetsContext = createContext<EdgeInsets | null>(null)
 
-// Inset side cutouts/navigation bars once, then expose the inset frame and insets so descendants neither inset twice nor size past it.
+// Pad side cutouts/navigation bars once, then expose the padded frame and insets so descendants neither pad twice nor size past it.
 export function SideSafeArea({ children }: { children: ReactNode }) {
   const insets = useSafeAreaInsets()
   const frame = useSafeAreaFrame()
@@ -33,10 +33,9 @@ export function SideSafeArea({ children }: { children: ReactNode }) {
       </SafeAreaFrameContext.Provider>
     </WindowSafeAreaInsetsContext.Provider>
   )
-  // Margins, not padding: overflow clips to the padding box, and the clip keeps sliding screens out of the inset strips.
-  // Native SafeAreaView measures its nearest native provider, so nest one inside this View; web reads the adjusted context.
+  // Native SafeAreaView measures its nearest native provider, so nest one inside the padding; web reads the adjusted context.
   return (
-    <View style={[styles.area, { marginLeft: insets.left, marginRight: insets.right }]}>
+    <View style={[styles.area, { paddingLeft: insets.left, paddingRight: insets.right }]}>
       {Platform.OS === 'web' ? area : <SafeAreaProvider>{area}</SafeAreaProvider>}
     </View>
   )
@@ -49,5 +48,5 @@ export function useWindowSafeAreaInsets(): EdgeInsets {
 }
 
 const styles = StyleSheet.create({
-  area: { flex: 1, overflow: 'hidden' }
+  area: { flex: 1 }
 })

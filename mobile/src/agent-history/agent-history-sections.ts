@@ -2,14 +2,12 @@ import {
   filterAiVaultSessions,
   groupAiVaultSessions
 } from '../../../src/shared/ai-vault/session-display/ai-vault-session-filters'
-import type {
-  AiVaultAgent,
-  AiVaultScope,
-  AiVaultSession,
-  AiVaultSort
+import {
+  AI_VAULT_AGENTS,
+  type AiVaultScope,
+  type AiVaultSession
 } from '../../../src/shared/ai-vault/contracts/ai-vault-types'
 
-import type { Translate } from '../i18n/mobile-i18n'
 import {
   buildMobileAgentHistoryCard,
   type MobileAgentHistoryCard
@@ -23,26 +21,24 @@ export type MobileAgentHistorySection = {
 }
 
 // Host scopePaths only widen discovery, so narrow Workspace/Project by cwd prefix client-side (desktop's scope paths); All stays unfiltered.
+// Mobile lacks project-key metadata; hideEmptySessions matches desktop default.
 export function buildMobileAgentHistorySections(
   sessions: readonly AiVaultSession[],
   options: {
     query: string
-    agents: readonly AiVaultAgent[]
-    sort: AiVaultSort
     scope: AiVaultScope
     scopeFilterPaths: readonly string[]
     activeWorktreePath: string | null
     now: number
-  },
-  t: Translate
+  }
 ): MobileAgentHistorySection[] {
   // Until worktree.ps supplies prefixes, leave scoped tabs unfiltered rather than flash empty; memo reruns when paths arrive.
   const narrowByPath = options.scope !== 'all' && options.scopeFilterPaths.length > 0
   const filtered = filterAiVaultSessions(sessions, {
     query: options.query,
-    agents: options.agents,
+    agents: AI_VAULT_AGENTS,
     scope: narrowByPath ? 'workspace' : 'all',
-    sort: options.sort,
+    sort: 'updated',
     activeWorktreePaths: narrowByPath ? options.scopeFilterPaths : [],
     hideEmptySessions: true
   })
@@ -52,7 +48,7 @@ export function buildMobileAgentHistorySections(
     key: group.key,
     label: group.label,
     data: group.sessions.map((session) =>
-      buildMobileAgentHistoryCard(session, options.activeWorktreePath, options.now, t)
+      buildMobileAgentHistoryCard(session, options.activeWorktreePath, options.now)
     )
   }))
 }

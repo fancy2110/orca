@@ -1,15 +1,11 @@
 import type { RpcClient } from './rpc-client-contract'
 
 // Wait for recovery before replaying idempotent work; a dead relay rejects immediately and would consume replay budget.
-// Intermediate disconnect/reconnect states are expected; only revoked pairing, timeout or the caller's abort fails this wait.
+// Intermediate disconnect/reconnect states are expected; only revoked pairing or timeout fails this wait.
 export function waitForRpcClientReconnected(
   client: RpcClient,
-  timeoutMs: number,
-  signal?: AbortSignal
+  timeoutMs: number
 ): Promise<boolean> {
-  if (signal?.aborted) {
-    return Promise.resolve(false)
-  }
   const state = client.getState()
   if (state === 'connected') {
     return Promise.resolve(true)
@@ -23,8 +19,6 @@ export function waitForRpcClientReconnected(
     // Armed before subscribing so a synchronous notification during registration
     // still finds a timer to clear.
     const timer = setTimeout(() => finish(false), timeoutMs)
-    const abandon = () => finish(false)
-    signal?.addEventListener('abort', abandon, { once: true })
     unsubscribe = client.onStateChange((state) => {
       if (state === 'connected') {
         finish(true)
@@ -46,7 +40,6 @@ export function waitForRpcClientReconnected(
       }
       settled = true
       clearTimeout(timer)
-      signal?.removeEventListener('abort', abandon)
       unsubscribe?.()
       unsubscribe = null
       resolve(reconnected)

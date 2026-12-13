@@ -1,16 +1,16 @@
 import { StyleSheet } from 'react-native'
-import { feedback, radii, spacing, typography } from '../../theme/mobile-theme'
+import { colors, radii, spacing, typography } from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
 
 const FLOATING_CONTROLS_BOTTOM = spacing.md
 const LOAD_EARLIER_HEIGHT = 44
 const RETRY_PILL_HEIGHT = 28
 
-export const stylesSheet = themedStyleSheet((colors) => ({
+export const styles = themedStyleSheet(() => ({
   hidden: { display: 'none' },
   root: {
     flex: 1,
-    backgroundColor: colors.chatCanvas
+    backgroundColor: colors.bgBase
   },
   inputLockStatusRow: {
     flexDirection: 'row',
@@ -52,10 +52,27 @@ export const stylesSheet = themedStyleSheet((colors) => ({
     flex: 1,
     position: 'relative'
   },
-  // Clear of the edge fades at either end.
   listContent: {
-    paddingVertical: spacing.lg,
+    paddingVertical: spacing.sm,
     flexGrow: 1
+  },
+  center: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.xl
+  },
+  emptyTitle: {
+    color: colors.textSecondary,
+    fontSize: typography.bodySize,
+    fontWeight: '600',
+    textAlign: 'center',
+    marginBottom: spacing.xs
+  },
+  emptySubtitle: {
+    color: colors.textMuted,
+    fontSize: typography.metaSize,
+    textAlign: 'center'
   },
   fab: {
     width: 38,
@@ -88,7 +105,7 @@ export const stylesSheet = themedStyleSheet((colors) => ({
     borderColor: colors.borderSubtle
   },
   retryPillPressed: {
-    opacity: feedback.pressedOpacity
+    opacity: 0.6
   },
   retryPillLabel: {
     color: colors.textSecondary,

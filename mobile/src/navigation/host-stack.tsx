@@ -1,12 +1,12 @@
-import { memo } from 'react'
 import { Stack } from 'expo-router'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { useMobileColors } from '../theme/use-mobile-color-scheme'
+import { colors } from '../theme/mobile-theme'
+import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
 import { HOST_STACK_SCREENS, type HostStackAnimation } from './host-stack-screens'
 
-export const HostStack = memo(function HostStack({ animation }: { animation: HostStackAnimation }) {
-  const t = useMobileTranslation()
-  const colors = useMobileColors()
+export function HostStack({ animation }: { animation: HostStackAnimation }) {
+  useMobileTranslation()
+  useMobileColorScheme()
   return (
     <Stack
       screenOptions={{
@@ -17,8 +17,8 @@ export const HostStack = memo(function HostStack({ animation }: { animation: Hos
       }}
     >
       {HOST_STACK_SCREENS.map(({ name, title }) => (
-        <Stack.Screen key={name} name={name} options={{ title: title(t) }} />
+        <Stack.Screen key={name} name={name} options={{ title }} />
       ))}
     </Stack>
   )
-})
+}

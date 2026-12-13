@@ -1,10 +1,8 @@
-import { CopyX, X } from 'lucide-react-native'
 import type { MarkdownDocState } from '../../files/session-documents/session-document-state'
 import type { MobileSessionTab } from './mobile-session-tabs'
-import type { ActionSheetAction } from '../../components/sheets/ActionSheetModal'
+import type { ActionSheetAction } from '../../components/ActionSheetModal'
 import { selectBulkCloseTabs } from './mobile-tab-close-selection'
-import { countMobileSessionDesktopTabs } from './mobile-session-tab-rows'
-import { closeTabsAfterConfirmation } from '../../../../src/shared/workspace-layout/tab-groups/bulk-tab-close-confirmation'
+import { closeTabsAfterConfirmation } from '../../../../src/shared/bulk-tab-close-confirmation'
 import { translate } from '../../i18n/mobile-i18n'
 
 type BulkCloseSheetDeps = {
@@ -12,8 +10,8 @@ type BulkCloseSheetDeps = {
   markdownDocs: ReadonlyMap<string, MarkdownDocState>
   activeSessionTabIdRef: { readonly current: string | null }
   switchSessionTab: (tab: MobileSessionTab) => void
-  closeSessionTab: (tab: MobileSessionTab) => Promise<unknown>
-  confirmBulkClose: (count: number) => Promise<boolean>
+  closeSessionTab: (tab: MobileSessionTab) => Promise<void>
+  confirmBulkClose: () => Promise<boolean>
 }
 
 // Pass tab ids so long-press sheets share bulk-close orchestration without retaining full tabs.
@@ -55,19 +53,14 @@ export function createBulkCloseSheetActions(deps: BulkCloseSheetDeps) {
     return [
       {
         id: 'closeOtherTabs',
-        label: translate('session.bulkCloseSheetActions.closeOtherTabs', 'Close other tabs'),
-        icon: CopyX,
+        label: translate('session.bulkCloseSheetActions.closeOtherTabs', 'Close Other Tabs'),
         destructive: true,
         // Why: the confirm is its own native Modal; wait for this sheet to unmount (#10331).
         closeBeforePress: true,
         onPress: () => {
           void closeTabsAfterConfirmation(
             () => selectClosable(anchor.id).map((candidate) => candidate.id),
-            // A split counts once, as the bar and the sheet count it.
-            () =>
-              deps.confirmBulkClose(
-                countMobileSessionDesktopTabs(selectClosable(anchor.id).map((tab) => ({ tab })))
-              ),
+            deps.confirmBulkClose,
             (tabIds) => void bulkClose(anchor, tabIds)
           )
         }
@@ -77,17 +70,21 @@ export function createBulkCloseSheetActions(deps: BulkCloseSheetDeps) {
 }
 
 export function createCloseWithBulkActions(
-  closeSessionTab: (tab: MobileSessionTab) => Promise<unknown>,
+  closeSessionTab: (tab: MobileSessionTab) => Promise<void>,
   bulkActions: ReturnType<typeof createBulkCloseSheetActions>
 ) {
-  return (target: MobileSessionTab): ActionSheetAction[] => [
+  return (target: MobileSessionTab | null, dismiss: () => void): ActionSheetAction[] => [
     {
       id: 'close',
-      label: translate('session.tabMenu.closeTab', 'Close tab'),
-      icon: X,
+      label: translate('common.close', 'Close'),
       destructive: true,
-      onPress: () => void closeSessionTab(target)
+      onPress: () => {
+        dismiss()
+        if (target) {
+          void closeSessionTab(target)
+        }
+      }
     },
-    ...bulkActions(target.id)
+    ...bulkActions(target?.id)
   ]
 }

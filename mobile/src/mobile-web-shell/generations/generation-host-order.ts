@@ -1,4 +1,4 @@
-import * as z from 'zod'
+import { z } from 'zod'
 import { joinUri } from './generation-cache-uri'
 import type { GenerationFileSystem } from './generation-store-file-system'
 

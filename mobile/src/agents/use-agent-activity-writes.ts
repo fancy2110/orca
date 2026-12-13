@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import * as z from 'zod'
+import { z } from 'zod'
 import { bindDeferredRpcOperation, defineRpcOperation } from '../transport/rpc/rpc-operation'
 import { rpcResultVariant } from '../transport/rpc/rpc-operation-result-reader'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
-import type { SendRequestOptions } from '../transport/rpc/unvalidated-rpc-request-port'
 import type { AgentActivityChange, AgentListRow } from './agent-list-rows'
 
 // The host's bound on one request's pane keys.
@@ -31,30 +30,20 @@ const agentActivityClearWrite = bindDeferredRpcOperation(
 
 export type AgentActivityFailure = Readonly<{ hostId: string; needsDesktopWindow: boolean }>
 
-export async function sendAgentActivity(
+async function sendAgentActivity(
   client: RpcClient,
   paneKeys: string[],
-  change: AgentActivityChange,
-  options?: SendRequestOptions & { upToTimestamp?: number }
+  change: AgentActivityChange
 ): Promise<void> {
-  const { upToTimestamp, ...requestOptions } = options ?? {}
   for (let start = 0; start < paneKeys.length; start += PANE_KEYS_PER_REQUEST) {
     const chunk = paneKeys.slice(start, start + PANE_KEYS_PER_REQUEST)
     if ('cleared' in change) {
       agentActivityClearWrite.interpret(
-        await agentActivityClearWrite.request(client, { paneKeys: chunk }, requestOptions)
+        await agentActivityClearWrite.request(client, { paneKeys: chunk })
       )
     } else {
       agentActivitySetReadWrite.interpret(
-        await agentActivitySetReadWrite.request(
-          client,
-          {
-            paneKeys: chunk,
-            read: !change.unread,
-            ...(!change.unread && upToTimestamp !== undefined ? { upToTimestamp } : {})
-          },
-          requestOptions
-        )
+        await agentActivitySetReadWrite.request(client, { paneKeys: chunk, read: !change.unread })
       )
     }
   }

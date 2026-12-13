@@ -9,34 +9,40 @@ import {
   AGENT_SESSION_HISTORY_MAX_LIMIT
 } from '../../../../../src/shared/agent-session/agent-session-wire'
 import { structuredAgentSessionHolderId } from '../../../../../src/shared/agent-session/view/structured-agent-session-holder'
-import { startStructuredAgentSessionLiveRead } from '../../../../../src/shared/agent-session/view/live-read/structured-agent-session-live-read'
+import { startStructuredAgentSessionLiveRead } from '../../../../../src/shared/agent-session/structured-agent-session-live-read'
+import {
+  type AgentSessionTextAppendCapabilities,
+  agentSessionTextAppendRequest
+} from '../../../../../src/shared/agent-session/agent-session-text-append'
 import { isFinalAgentSessionReadRefusal } from '../../../../../src/shared/agent-session/failures/structured-agent-session-read-refusal'
 import {
   EMPTY_STRUCTURED_AGENT_SESSION,
   oldestStructuredAgentSessionCursor,
   type StructuredAgentSessionAction,
   type StructuredAgentSessionState
-} from '../../../../../src/shared/agent-session/view/live-read/structured-agent-session-reducer'
+} from '../../../../../src/shared/agent-session/structured-agent-session-reducer'
 import { subscribeConnectionRevival } from '../../../diagnostics/connection/connection-revival-signal'
-import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import {
-  createPromptSuggestionGate,
-  liveStructuredPromptSuggestion,
-  type PromptSuggestionNegotiation
-} from './mobile-structured-subscribe-capabilities'
+  readRuntimeStatusProbe,
+  recordRuntimeStatusProbe
+} from '../../../transport/connection/runtime-status-probe'
+import { decodeHostStatusReply, readHostStatusReply } from '../../../query/host-status-query'
+import { hostStatusSchema } from '../../../transport/hosts/host-status-reply-schema'
+import {
+  AGENT_SESSION_TEXT_APPEND_RUNTIME_CAPABILITY,
+  AGENT_SESSION_TOOL_OUTPUT_APPEND_RUNTIME_CAPABILITY
+} from '../../../../../src/shared/agent-session/agent-session-runtime-capabilities'
+import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import {
   agentSessionReadFailureRefusal,
   agentSessionReadRefusalText,
   callAgentSession
 } from './mobile-structured-agent-session-rpc'
-import {
-  startMobileTranscriptHold,
-  subscribeTranscriptAfterHold
-} from './mobile-structured-transcript-subscription'
+import { subscribeTranscriptAfterHold } from './mobile-structured-transcript-subscription'
 import {
   useMobileOlderPageLoader,
   type OlderPagePhase
-} from '../transcript/ingestion/use-mobile-older-page-loader'
+} from '../transcript/use-mobile-older-page-loader'
 import { mobileStructuredAgentSessionWorking } from './mobile-structured-agent-session-working'
 import {
   reduceStructuredChatState,
@@ -44,26 +50,51 @@ import {
   storedStructuredSessionState,
   storedStructuredCopy,
   unconfirmedStructuredStateSavedAt
-} from '../transcript/persistence/mobile-native-chat-transcript-writer'
-import { useStoredChatTranscript } from '../transcript/persistence/use-stored-chat-transcript'
+} from '../transcript/mobile-native-chat-transcript-writer'
+import { useStoredChatTranscript } from '../transcript/use-stored-chat-transcript'
 
 const MAX_RETAINED_SESSION_STATES = 32
 
-/** Match desktop's 48ms coalesce window; mobile text reveal already interpolates smoothly at 30fps over 180ms. */
-const STREAMED_TEXT_COALESCE_MS = 48
+/** The host already batches streamed text, so phones merge only within about a frame; desktop keeps the shared window. */
+const STREAMED_TEXT_COALESCE_MS = 16
 
-export function useMobileStructuredAgentState(
-  args: {
-    onCommandsChanged?: () => void
-    client: RpcClient | null
-    sessionId: string | null
-    sessionKey: string | null
-    enabled: boolean
-    // Reacquire holds after transport loss while keeping the transcript visible through the outage.
-    connected: boolean
-  },
-  showsPromptSuggestions = false
-): {
+// Read alongside the hold, so the stream's first open knows whether to ask for appends: this
+// connection's probe, else the status the shell proved (direct hosts only), else the connection's status read.
+async function hostTextAppends(
+  client: RpcClient
+): Promise<AgentSessionTextAppendCapabilities | null> {
+  let status = readRuntimeStatusProbe(client)
+  const shell =
+    status === undefined ? hostStatusSchema.safeParse(client.getShellHostStatus?.()) : null
+  if (shell?.success) {
+    status = shell.data
+  } else if (status === undefined) {
+    const reply = await readHostStatusReply(client, {
+      timeoutMs: 15_000,
+      failWhenDisconnected: true
+    }).catch(() => null)
+    const landed = reply ? decodeHostStatusReply(reply) : null
+    if (landed) {
+      recordRuntimeStatusProbe(client, landed.status)
+    }
+    status = landed?.status
+  }
+  const advertised = status?.capabilities ?? []
+  return agentSessionTextAppendRequest({
+    textAppend: advertised.includes(AGENT_SESSION_TEXT_APPEND_RUNTIME_CAPABILITY),
+    toolOutputAppend: advertised.includes(AGENT_SESSION_TOOL_OUTPUT_APPEND_RUNTIME_CAPABILITY)
+  })
+}
+
+export function useMobileStructuredAgentState(args: {
+  onCommandsChanged?: () => void
+  client: RpcClient | null
+  sessionId: string | null
+  sessionKey: string | null
+  enabled: boolean
+  // Reacquire holds after transport loss while keeping the transcript visible through the outage.
+  connected: boolean
+}): {
   state: StructuredAgentSessionState
   stateRef: { readonly current: StructuredAgentSessionState }
   /** Null until the host publishes a queue (older hosts never do). */
@@ -73,11 +104,8 @@ export function useMobileStructuredAgentState(
   loadEarlier: () => void
   /** When the transcript on screen was saved, while it is an earlier launch's copy no read has confirmed. */
   savedAt: number | null
-  promptSuggestion: string | null
 } {
   const { client, connected, enabled, sessionId, sessionKey } = args
-  const [promptSuggestionsFor, setPromptSuggestionsFor] =
-    useState<PromptSuggestionNegotiation>(null)
   const commandsChanged = useRef(args.onCommandsChanged)
   useLayoutEffect(() => {
     commandsChanged.current = args.onCommandsChanged
@@ -140,7 +168,6 @@ export function useMobileStructuredAgentState(
   )
   useEffect(() => {
     supersede()
-    setPromptSuggestionsFor(null)
     if (!client || !sessionId || !enabled) {
       return
     }
@@ -149,18 +176,15 @@ export function useMobileStructuredAgentState(
     }
     apply({ type: 'loading' })
     const holderId = structuredAgentSessionHolderId('mobile-chat')
+    const held = callAgentSession(client, 'agentSession.hold', {
+      sessionId,
+      holderId
+    })
     let ended = false
-    const hold = startMobileTranscriptHold(client, sessionId, holderId, () => ended)
-    const promptSuggestionGate = createPromptSuggestionGate(
-      { sessionKey, client },
-      () => ended,
-      setPromptSuggestionsFor
-    )
     const read = startStructuredAgentSessionLiveRead({
       applyRequests: apply,
       applyEvent: (event, options) => {
         apply({ type: 'event', event, ...options })
-        promptSuggestionGate.onEvent(event)
         if (event.type !== 'end' && event.commandsChanged) {
           commandsChanged.current?.()
         }
@@ -176,46 +200,35 @@ export function useMobileStructuredAgentState(
         )
       },
       getCursor: () => stateRef.current.cursor,
-      onContactLost: promptSuggestionGate.onContactLost,
+      onContactLost: () => {},
       onHistoryReadInvalidated: supersede,
       readCurrentRequests: (request) =>
         callAgentSession(client, 'agentSession.currentRequests', request),
       sessionId,
-      subscribe: subscribeTranscriptAfterHold(
-        client,
-        hold.held,
-        () => ended,
-        promptSuggestionGate.onOpen
-      ),
-      coalesce: { ms: STREAMED_TEXT_COALESCE_MS },
-      textAppend: hold.cached
-        ? (hold.cached.textAppend ?? undefined)
-        : hold.capabilities!.then((caps) => caps.textAppend),
-      ...(showsPromptSuggestions
-        ? {
-            promptSuggestions: hold.cached
-              ? hold.cached.promptSuggestions
-              : hold.capabilities!.then((caps) => caps.promptSuggestions)
-          }
-        : {}),
+      subscribe: subscribeTranscriptAfterHold(client, held, () => ended),
+      coalesceMs: STREAMED_TEXT_COALESCE_MS,
+      textAppend: hostTextAppends(client),
       subscribeRetryNow: subscribeConnectionRevival
     })
     return () => {
       ended = true
       read.dispose()
-      hold.release()
+      void held
+        .then(() =>
+          callAgentSession(
+            client,
+            'agentSession.release',
+            {
+              sessionId,
+              holderId
+            },
+            undefined,
+            { failWhenDisconnected: true }
+          ).catch(() => undefined)
+        )
+        .catch(() => undefined)
     }
-  }, [
-    apply,
-    client,
-    connected,
-    enabled,
-    readingStore,
-    sessionId,
-    sessionKey,
-    showsPromptSuggestions,
-    supersede
-  ])
+  }, [apply, client, connected, enabled, readingStore, sessionId, sessionKey, supersede])
 
   const loadEarlier = useCallback(() => {
     const start = oldestStructuredAgentSessionCursor(stateRef.current)
@@ -292,23 +305,14 @@ export function useMobileStructuredAgentState(
     loadEarlier()
   }, [drawsNothingFrom, loadEarlier, loadingEarlier])
 
-  // A published null is an empty queue; only an absent list is no claim.
-  const queuedMessages = state.queuedMessages === undefined ? null : (state.queuedMessages ?? [])
-  const savedAt = unconfirmedStructuredStateSavedAt(state)
   return {
     state,
     stateRef,
-    queuedMessages,
+    // A published null is an empty queue; only an absent list is no claim.
+    queuedMessages: state.queuedMessages === undefined ? null : (state.queuedMessages ?? []),
     queuePause: state.queuePause ?? null,
     olderPages,
     loadEarlier,
-    savedAt,
-    promptSuggestion: liveStructuredPromptSuggestion(
-      state,
-      savedAt,
-      queuedMessages?.length ?? 0,
-      promptSuggestionsFor,
-      { enabled, connected, showsPromptSuggestions, sessionKey, client }
-    )
+    savedAt: unconfirmedStructuredStateSavedAt(state)
   }
 }

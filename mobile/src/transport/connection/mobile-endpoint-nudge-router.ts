@@ -8,8 +8,6 @@ export class MobileEndpointNudgeRouter {
   // Reads can settle out of order; a result older than the last applied one is stale.
   private readsStarted = 0
   private lastAppliedRead = 0
-  // Avoids duplicating the network check when setForeground(true) and app-resume fire in the same tick.
-  private foregroundCheckThisTick = false
 
   constructor(
     private readonly args: {
@@ -17,11 +15,9 @@ export class MobileEndpointNudgeRouter {
       controller: RelayReconnectController
       isStopped: () => boolean
       isForeground: () => boolean
-      setForeground: (foreground: boolean, fromBackground?: boolean) => void
+      setForeground: (foreground: boolean) => void
       scheduleDirectProbe: () => void
       readLocalNetwork: () => Promise<string | null>
-      onNetworkChange: () => void
-      onNetworkMoved?: () => void
       onLocalNetworkArrival: () => void
     }
   ) {
@@ -46,28 +42,16 @@ export class MobileEndpointNudgeRouter {
       if (reason === 'network-change') {
         return
       }
-      args.setForeground(true, reason === 'app-resume')
+      args.setForeground(true)
     }
     args.controller.handleActiveNudge(args.logical, reason)
     if (reason !== 'network-change') {
       args.scheduleDirectProbe()
     }
     // The phone usually joins home Wi-Fi in a pocket, so a resume can be the first sight of the new network.
-    if (reason === 'network-change' || (reason === 'app-resume' && !this.foregroundCheckThisTick)) {
+    if (reason !== 'focus') {
       void this.routeNetworkChange()
     }
-  }
-
-  // Returning from background or iOS Control Center (inactive) can follow dropped network-change events.
-  onForegroundReturn(): void {
-    if (this.args.isStopped()) {
-      return
-    }
-    this.foregroundCheckThisTick = true
-    queueMicrotask(() => {
-      this.foregroundCheckThisTick = false
-    })
-    void this.routeNetworkChange()
   }
 
   // iOS repeats callbacks for an unchanged network; only a move onto a new Wi-Fi network is an arrival.
@@ -88,15 +72,9 @@ export class MobileEndpointNudgeRouter {
     }
     this.lastAppliedRead = read
     if (network === this.lastLocalNetwork) {
-      // Non-LAN networks (cellular, Android VPN without IPv4) all map to null, so still re-check path memory.
-      if (network === null) {
-        this.args.onNetworkChange()
-      }
       return
     }
     this.lastLocalNetwork = network
-    this.args.onNetworkChange()
-    this.args.onNetworkMoved?.()
     if (network === null) {
       this.args.scheduleDirectProbe()
     } else {

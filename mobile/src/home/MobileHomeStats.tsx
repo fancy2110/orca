@@ -1,18 +1,18 @@
 import { StyleSheet, Text, View } from 'react-native'
-import { intlLocaleFor } from '../i18n/ui-intl-locale'
-import { useMobileTranslation, useMobileUiLocale } from '../i18n/use-mobile-translation'
+import { getUiIntlLocale } from '../i18n/ui-intl-locale'
+import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { formatHomeAgentTime, type HomeStatsSummary } from '../stats/home-stats-total'
-import { spacing } from '../theme/mobile-theme'
-import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
-import { homeListStylesSheet } from './home-list-styles'
+import { colors, spacing } from '../theme/mobile-theme'
+import { themedStyleSheet } from '../theme/themed-styles'
+import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
+import { homeListStyles } from './home-list-styles'
 import { MobileHomeSectionHeading } from './MobileHomeSectionHeading'
 
 /** "Your stats": totals across every paired desktop that has answered, in one row of three. */
 export function MobileHomeStats(props: { stats: HomeStatsSummary; first: boolean }) {
   const t = useMobileTranslation()
-  const homeListStyles = useThemedStyles(homeListStylesSheet)
-  const styles = useThemedStyles(stylesSheet)
-  const locale = intlLocaleFor(useMobileUiLocale())
+  useMobileColorScheme()
+  const locale = getUiIntlLocale()
   const cells = [
     {
       key: 'agents',
@@ -54,7 +54,7 @@ export function MobileHomeStats(props: { stats: HomeStatsSummary; first: boolean
   )
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
+const styles = themedStyleSheet(() => ({
   row: { flexDirection: 'row' },
   cell: {
     flex: 1,
@@ -65,7 +65,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     paddingBottom: 12,
     paddingHorizontal: spacing.sm
   },
-  divided: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: colors.separator },
+  divided: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: colors.borderSubtle },
   value: {
     fontSize: 20,
     lineHeight: 25,

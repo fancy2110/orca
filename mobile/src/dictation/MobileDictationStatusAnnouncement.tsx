@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native'
 import type { UseMobileDictationResult } from '../hooks/mobile-dictation-session-state'
-import type { Translate } from '../i18n/mobile-i18n'
+import { translate } from '../i18n/mobile-i18n'
 import type { MobileDictationLiveText } from './use-mobile-dictation-announcements'
 
 export type MobileDictationStatusFlags = Pick<
@@ -8,16 +8,13 @@ export type MobileDictationStatusFlags = Pick<
   'isStarting' | 'isRecording' | 'isProcessing'
 >
 
-export function mobileDictationStatusTitle(
-  dictation: MobileDictationStatusFlags,
-  t: Translate
-): string | null {
+export function mobileDictationStatusTitle(dictation: MobileDictationStatusFlags): string | null {
   return dictation.isRecording
-    ? t('session.terminalLiveInputStatus.listening', 'Listening')
+    ? translate('session.terminalLiveInputStatus.listening', 'Listening')
     : dictation.isProcessing
-      ? t('session.terminalLiveInputStatus.processing', 'Processing')
+      ? translate('session.terminalLiveInputStatus.processing', 'Processing')
       : dictation.isStarting
-        ? t('session.terminalLiveInputStatus.startingMic', 'Starting mic')
+        ? translate('session.terminalLiveInputStatus.startingMic', 'Starting mic')
         : null
 }
 

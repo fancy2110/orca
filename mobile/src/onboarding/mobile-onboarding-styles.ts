@@ -1,7 +1,7 @@
-import { radii, spacing, type, typography } from '../theme/mobile-theme'
+import { colors, radii, spacing, typography } from '../theme/mobile-theme'
 import { themedStyleSheet } from '../theme/themed-styles'
 
-export const mobileOnboardingStylesSheet = themedStyleSheet((colors) => ({
+export const mobileOnboardingStyles = themedStyleSheet(() => ({
   container: {
     flex: 1,
     backgroundColor: colors.bgBase
@@ -11,7 +11,7 @@ export const mobileOnboardingStylesSheet = themedStyleSheet((colors) => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    paddingHorizontal: spacing.lg
+    paddingHorizontal: spacing.xl
   },
   brandName: {
     color: colors.textPrimary,
@@ -50,7 +50,7 @@ export const mobileOnboardingStylesSheet = themedStyleSheet((colors) => ({
   // Allow landscape/accessibility scrolling because Back and swipe-to-skip are disabled.
   pageContent: {
     flexGrow: 1,
-    paddingHorizontal: spacing.lg
+    paddingHorizontal: spacing.xl
   },
   content: {
     flexGrow: 1,
@@ -73,9 +73,11 @@ export const mobileOnboardingStylesSheet = themedStyleSheet((colors) => ({
     marginBottom: spacing.xl
   },
   title: {
-    ...type.pageTitle,
     maxWidth: 420,
     color: colors.textPrimary,
+    fontSize: 26,
+    fontWeight: '700',
+    letterSpacing: -0.3,
     textAlign: 'center'
   },
   body: {
@@ -90,13 +92,52 @@ export const mobileOnboardingStylesSheet = themedStyleSheet((colors) => ({
     width: '100%',
     maxWidth: 420,
     alignSelf: 'center',
-    gap: spacing.sm,
     paddingBottom: spacing.lg
+  },
+  disclosure: {
+    color: colors.textSecondary,
+    fontSize: typography.metaSize,
+    lineHeight: 18,
+    textAlign: 'center',
+    marginBottom: spacing.lg
+  },
+  primaryButton: {
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.control,
+    backgroundColor: colors.surfaceBright,
+    paddingVertical: spacing.sm
+  },
+  primaryButtonText: {
+    color: colors.bgBase,
+    fontSize: typography.bodySize,
+    fontWeight: '600'
+  },
+  secondaryButton: {
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.control,
+    marginTop: spacing.xs,
+    paddingVertical: spacing.sm
+  },
+  secondaryButtonText: {
+    color: colors.textSecondary,
+    fontSize: typography.bodySize,
+    fontWeight: '500'
+  },
+  buttonPressed: {
+    opacity: 0.72
+  },
+  buttonDisabled: {
+    opacity: 0.58
   },
   error: {
     color: colors.statusRed,
     fontSize: typography.metaSize,
     lineHeight: 18,
-    textAlign: 'center'
+    textAlign: 'center',
+    marginBottom: spacing.sm
   }
 }))

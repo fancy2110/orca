@@ -1,4 +1,3 @@
-import { translate } from '../i18n/mobile-i18n'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import type { AutomationOwnerPrecondition } from '../../../src/shared/automations/ownership/automation-owner-precondition'
@@ -133,7 +132,7 @@ export function useAutomationRuns(
         setError(null)
       } catch (failure) {
         if (current()) {
-          setError(automationErrorMessage(failure, translate))
+          setError(automationErrorMessage(failure))
         }
       } finally {
         if (at === epoch.current) {

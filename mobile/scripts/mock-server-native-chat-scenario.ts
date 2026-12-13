@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import type { WebSocket } from 'ws'
 import type { AgentStatusEntry } from '../../src/shared/agent-status/contracts/agent-status-types'
 import type { NativeChatMessage } from '../../src/shared/native-chat/native-chat-types'
-import type { RuntimeMobileSessionTabsResult } from '../../src/shared/remote-runtime/session-graph/runtime-session-contracts'
-import type { RuntimeMobileSessionTerminalClientTab } from '../../src/shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts'
+import type { RuntimeMobileSessionTabsResult } from '../../src/shared/runtime-types'
+import type { RuntimeMobileSessionTerminalClientTab } from '../../src/shared/runtime-mobile-session-tab-contracts'
 import type { RpcRequest, RpcResponse } from './mock-server-rpc-handlers'
 
 // Read send behavior from control file per request: restarting mock rekeys E2EE and forces re-pair, preventing mid-session native chat repros.
@@ -20,16 +20,10 @@ const TAB_ID = 'chat-tab-1'
 const SESSION_ID = 'mock-chat-session'
 const TRANSCRIPT_PATH = join(tmpdir(), 'mock-transcript.jsonl')
 const MOCK_IMAGE_PATH = join(tmpdir(), 'mock-image.png')
-const DEFAULT_CHAT_AGENT = process.env.MOCK_CHAT_AGENT === 'omp' ? 'omp' : 'claude'
-const AGENT_STATUS_AT = Date.now()
-const TRANSCRIPT_START = AGENT_STATUS_AT - 1000 * 60 * 5
-
-type NativeChatAgent = 'claude' | 'omp'
-
-export type MockNativeChatOptions = {
-  enabled?: boolean
-  chatAgent?: NativeChatAgent
-}
+// Exercise legacy OMP hooks without a transcript path; current hooks may include one.
+const CHAT_AGENT = process.env.MOCK_CHAT_AGENT === 'omp' ? 'omp' : 'claude'
+const CHAT_TITLE = CHAT_AGENT === 'omp' ? 'OMP' : 'Claude Code'
+const TRANSCRIPT_START = Date.now() - 1000 * 60 * 5
 
 function readControl(file: string): string {
   try {
@@ -40,42 +34,32 @@ function readControl(file: string): string {
 }
 
 const tabsSnapshots = new Map<string, { version: number; signature: string }>()
-
-export function resetMockNativeChatState(): void {
-  tabsSnapshots.clear()
-  for (const loops of tabsPushLoops.values()) {
-    loops.forEach((timer) => clearInterval(timer))
-  }
-  tabsPushLoops.clear()
+const agentStatus: AgentStatusEntry = {
+  state: 'done',
+  prompt: '',
+  updatedAt: Date.now(),
+  stateStartedAt: Date.now(),
+  agentType: CHAT_AGENT,
+  paneKey: `${TAB_ID}:leaf-1`,
+  terminalHandle: TERMINAL_HANDLE,
+  stateHistory: [],
+  providerSession:
+    CHAT_AGENT === 'omp'
+      ? { key: 'session_id', id: SESSION_ID }
+      : { key: 'session_id', id: SESSION_ID, transcriptPath: TRANSCRIPT_PATH }
 }
 
-const chatTitleFor = (agent: NativeChatAgent): string => (agent === 'omp' ? 'OMP' : 'Claude Code')
-
-function buildTab(agent: NativeChatAgent): RuntimeMobileSessionTerminalClientTab {
-  const agentStatus: AgentStatusEntry = {
-    state: 'done',
-    prompt: '',
-    updatedAt: AGENT_STATUS_AT,
-    stateStartedAt: AGENT_STATUS_AT,
-    agentType: agent,
-    paneKey: `${TAB_ID}:leaf-1`,
-    terminalHandle: TERMINAL_HANDLE,
-    stateHistory: [],
-    providerSession:
-      agent === 'omp'
-        ? { key: 'session_id', id: SESSION_ID }
-        : { key: 'session_id', id: SESSION_ID, transcriptPath: TRANSCRIPT_PATH }
-  }
+function buildTab(): RuntimeMobileSessionTerminalClientTab {
   return {
     type: 'terminal',
     id: TAB_ID,
-    title: chatTitleFor(agent),
+    title: CHAT_TITLE,
     parentTabId: TAB_ID,
     leafId: 'leaf-1',
     ptyId: 'pty-1',
     status: 'ready',
     terminal: TERMINAL_HANDLE,
-    launchAgent: agent,
+    launchAgent: CHAT_AGENT,
     agentStatus,
     viewMode: 'chat',
     isActive: true
@@ -83,7 +67,7 @@ function buildTab(agent: NativeChatAgent): RuntimeMobileSessionTerminalClientTab
 }
 
 // Advance per-worktree versions only on content changes; runtime has no fake rerender heartbeat.
-function buildTabsResult(worktree: string, agent: NativeChatAgent): RuntimeMobileSessionTabsResult {
+function buildTabsResult(worktree: string): RuntimeMobileSessionTabsResult {
   const result: RuntimeMobileSessionTabsResult = {
     worktree,
     publicationEpoch: 'mock-epoch-1',
@@ -92,7 +76,7 @@ function buildTabsResult(worktree: string, agent: NativeChatAgent): RuntimeMobil
     activeTabId: TAB_ID,
     activeTabType: 'terminal',
     tabGroups: [{ id: 'group-1', activeTabId: TAB_ID, tabOrder: [TAB_ID] }],
-    tabs: [buildTab(agent)]
+    tabs: [buildTab()]
   }
   const signature = JSON.stringify(result)
   const previous = tabsSnapshots.get(worktree)
@@ -105,12 +89,9 @@ function buildTabsResult(worktree: string, agent: NativeChatAgent): RuntimeMobil
   return result
 }
 
-function tabsResultIfChanged(
-  worktree: string,
-  agent: NativeChatAgent
-): RuntimeMobileSessionTabsResult | null {
+function tabsResultIfChanged(worktree: string): RuntimeMobileSessionTabsResult | null {
   const before = tabsSnapshots.get(worktree)?.version
-  const result = buildTabsResult(worktree, agent)
+  const result = buildTabsResult(worktree)
   return result.snapshotVersion === before ? null : result
 }
 
@@ -120,8 +101,8 @@ function worktreeOf(request: RpcRequest): string {
 }
 
 // Mirror OMP decoder’s thinking/text/toolCall/toolResult shapes so phone exercises production render path.
-function mockTranscript(agent: NativeChatAgent): NativeChatMessage[] {
-  if (agent !== 'omp') {
+function mockTranscript(): NativeChatMessage[] {
+  if (CHAT_AGENT !== 'omp') {
     return []
   }
   const t = TRANSCRIPT_START
@@ -207,28 +188,23 @@ export function handleMockNativeChatRequest(
   respond: Respond,
   success: Success,
   error: Failure,
-  ws: WebSocket,
-  options?: MockNativeChatOptions
+  ws: WebSocket
 ): boolean {
-  const enabled = options?.enabled ?? process.env.MOCK_NATIVE_CHAT === '1'
-  if (!enabled) {
+  if (process.env.MOCK_NATIVE_CHAT !== '1') {
     return false
   }
-  const agent: NativeChatAgent = options?.chatAgent ?? DEFAULT_CHAT_AGENT
   switch (request.method) {
     case 'session.tabs.list':
-      respond(success(request.id, buildTabsResult(worktreeOf(request), agent)))
+      respond(success(request.id, buildTabsResult(worktreeOf(request))))
       return true
 
     case 'session.tabs.subscribe': {
       const worktree = worktreeOf(request)
-      const snapshot = buildTabsResult(worktree, agent)
-      respond(success(request.id, { type: 'snapshot', ...snapshot }, true))
-      respond(success(request.id, { type: 'updated', ...snapshot }, true))
+      respond(success(request.id, buildTabsResult(worktree), true))
       startTabsPushLoop(ws, worktree, () => {
-        const changed = tabsResultIfChanged(worktree, agent)
+        const changed = tabsResultIfChanged(worktree)
         if (changed) {
-          respond(success(request.id, { type: 'updated', ...changed }, true))
+          respond(success(request.id, changed, true))
         }
       })
       return true
@@ -251,7 +227,7 @@ export function handleMockNativeChatRequest(
       const entry = (handle: string) => ({
         handle,
         worktreeId,
-        title: chatTitleFor(agent),
+        title: CHAT_TITLE,
         isActive: true,
         hasRunningProcess: true
       })
@@ -267,16 +243,12 @@ export function handleMockNativeChatRequest(
 
     case 'nativeChat.subscribe':
       respond(
-        success(
-          request.id,
-          { type: 'snapshot', messages: mockTranscript(agent), hasMore: false },
-          true
-        )
+        success(request.id, { type: 'snapshot', messages: mockTranscript(), hasMore: false }, true)
       )
       return true
 
     case 'nativeChat.readSession':
-      respond(success(request.id, { messages: mockTranscript(agent), hasMore: false }))
+      respond(success(request.id, { messages: mockTranscript(), hasMore: false }))
       return true
 
     case 'terminal.subscribe': {
@@ -318,14 +290,20 @@ export function handleMockNativeChatRequest(
     case 'clipboard.startImageUpload':
       respond(success(request.id, { uploadId: 'mock-upload-1' }))
       return true
+
     case 'clipboard.appendImageUploadChunk':
-    case 'clipboard.abortImageUpload':
       respond(success(request.id, { ok: true }))
       return true
+
     case 'clipboard.commitImageUpload':
     case 'clipboard.saveImageAsTempFile':
       respond(success(request.id, MOCK_IMAGE_PATH))
       return true
+
+    case 'clipboard.abortImageUpload':
+      respond(success(request.id, { ok: true }))
+      return true
+
     default:
       return false
   }

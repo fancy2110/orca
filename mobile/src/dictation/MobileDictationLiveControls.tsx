@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type Ref } from 'react'
-import { ActivityIndicator, Pressable, Text, View, type HostInstance } from 'react-native'
+import { ActivityIndicator, Pressable, Text, View } from 'react-native'
 import { CircleAlert, Laptop, Mic, RotateCcw, Smartphone, Square, X } from 'lucide-react-native'
 import type { MobileDictationMeter } from '../hooks/mobile-dictation-meter'
 import type { MobileDictationEngineShown } from '../hooks/mobile-dictation-session-state'
@@ -7,11 +7,11 @@ import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import {
   COMPOSER_CONTROL_HIT_SLOP,
   COMPOSER_CONTROL_SIZE,
-  composerInputStylesSheet
+  composerInputStyles
 } from '../components/composer-input/composer-input-styles'
-import { radii, spacing, typography } from '../theme/mobile-theme'
-import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
-import { useMobileColors } from '../theme/use-mobile-color-scheme'
+import { colors, radii, spacing, typography } from '../theme/mobile-theme'
+import { themedStyleSheet } from '../theme/themed-styles'
+import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
 import {
   MobileDictationGrapes,
   MobileDictationTimer,
@@ -32,21 +32,19 @@ export function MobileDictationCancelButton({
   discards = false
 }: {
   onCancel: () => void
-  targetRef?: Ref<HostInstance>
+  targetRef?: Ref<View>
   compact?: boolean
   // After a failure, ✕ throws the kept recording away.
   discards?: boolean
 }): React.JSX.Element {
-  const colors = useMobileColors()
-  const composerInputStyles = useThemedStyles(composerInputStylesSheet)
-  const styles = useThemedStyles(stylesSheet)
-  const t = useMobileTranslation()
+  useMobileColorScheme()
+  useMobileTranslation()
   return (
     <Pressable
       ref={targetRef}
       accessibilityRole="button"
       accessibilityLabel={
-        discards ? dictationControlsCopy.discard(t) : dictationControlsCopy.cancel(t)
+        discards ? dictationControlsCopy.discard() : dictationControlsCopy.cancel()
       }
       style={({ pressed }) => [
         composerInputStyles.controlButton,
@@ -78,7 +76,7 @@ export function MobileDictationMicIcon({
   micSize: number
   micStroke: number
 }): React.JSX.Element {
-  const colors = useMobileColors()
+  useMobileColorScheme()
   return processing ? (
     <ActivityIndicator pointerEvents="none" size="small" color={colors.textSecondary} />
   ) : active ? (
@@ -102,10 +100,9 @@ export function MobileDictationFailureNote({
   reason: string
   compact?: boolean
 }): React.JSX.Element {
-  const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
-  const t = useMobileTranslation()
-  const kept = dictationControlsCopy.recordingKept(t)
+  useMobileColorScheme()
+  useMobileTranslation()
+  const kept = dictationControlsCopy.recordingKept()
   return (
     <View style={styles.row} accessible accessibilityLabel={`${reason}. ${kept}.`}>
       <CircleAlert
@@ -140,14 +137,12 @@ export function MobileDictationRetryButton({
   onRetry: () => void
   labelled: boolean
 }): React.JSX.Element {
-  const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
-  const composerInputStyles = useThemedStyles(composerInputStylesSheet)
-  const t = useMobileTranslation()
+  useMobileColorScheme()
+  useMobileTranslation()
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={dictationControlsCopy.retry(t)}
+      accessibilityLabel={dictationControlsCopy.retry()}
       style={({ pressed }) => [
         labelled ? styles.retryPill : composerInputStyles.controlButton,
         pressed && composerInputStyles.pressed
@@ -162,7 +157,7 @@ export function MobileDictationRetryButton({
         strokeWidth={2.4}
       />
       {labelled ? (
-        <Text style={styles.retryLabel}>{dictationControlsCopy.retryShort(t)}</Text>
+        <Text style={styles.retryLabel}>{dictationControlsCopy.retryShort()}</Text>
       ) : null}
     </Pressable>
   )
@@ -188,22 +183,21 @@ export function MobileDictationRecordingMeter({
   computerName: string | null
   dotSize: number
 }): React.JSX.Element {
-  const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
-  const t = useMobileTranslation()
+  useMobileColorScheme()
+  useMobileTranslation()
   const { now, elapsedSeconds } = useMobileDictationElapsed(meter)
   const kind = engine?.kind ?? null
   // The clock ticks four times a second; the spoken label changes once.
   const label = useMemo(
-    () => dictationMeterLabel(elapsedSeconds, kind, computerName, t),
-    [elapsedSeconds, kind, computerName, t]
+    () => dictationMeterLabel(elapsedSeconds, kind, computerName),
+    [elapsedSeconds, kind, computerName]
   )
   if (engine?.movedAt != null && now - engine.movedAt < MOVED_NOTE_MS) {
     return (
       <View style={styles.row}>
         <EngineIcon kind="computer" color={colors.textPrimary} />
         <Text style={styles.moved} numberOfLines={1}>
-          {dictationControlsCopy.movedTo(computerName, t)}
+          {dictationControlsCopy.movedTo(computerName)}
         </Text>
       </View>
     )
@@ -227,9 +221,8 @@ export function MobileDictationFinishingNote({
   engine: MobileDictationEngineShown | null
   computerName: string | null
 }): React.JSX.Element | null {
-  const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
-  const t = useMobileTranslation()
+  useMobileColorScheme()
+  useMobileTranslation()
   const onComputer = engine?.kind === 'computer'
   const [slow, setSlow] = useState(false)
   useEffect(() => {
@@ -246,13 +239,13 @@ export function MobileDictationFinishingNote({
     <View style={styles.row}>
       <EngineIcon kind="computer" color={colors.textSecondary} />
       <Text style={styles.finishing} numberOfLines={1}>
-        {dictationControlsCopy.finishingOn(computerName, t)}
+        {dictationControlsCopy.finishingOn(computerName)}
       </Text>
     </View>
   )
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
+const styles = themedStyleSheet(() => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',

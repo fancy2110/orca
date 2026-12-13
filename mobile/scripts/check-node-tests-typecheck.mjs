@@ -1,6 +1,5 @@
 import { runProcessSync } from '@orca/process-host'
 import fs from 'node:fs'
-import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -26,8 +25,6 @@ const LEAKED_NATIVE_GLOBALS = [
   /\/expo\/types\/metro-require\.d\.ts$/
 ]
 const toPosix = (filePath) => filePath.replaceAll('\\', '/')
-// More checkers than cores buy no time, and each holds its own copy of the types it resolves.
-const CHECKERS = String(Math.min(8, os.availableParallelism()))
 
 // The test bodies are the roots of the node test config, so no second list names them.
 export function readNodeTestRoots(root = repoRoot) {
@@ -84,7 +81,7 @@ function compile(project, args, root, run) {
       'false',
       '--listFiles',
       '--checkers',
-      CHECKERS,
+      '8',
       ...args
     ],
     cwd: root,
@@ -137,10 +134,6 @@ function mirrorDeclarationInputs(passes, root, output) {
 // Sequential: two declaration producers, then the strict check of the test bodies.
 export function runNodeTestsTypecheck({ root = repoRoot, run = runProcessSync } = {}) {
   const expected = readNodeTestRoots(root)
-  // No test bodies, nothing to check: the declaration producers alone take gigabytes.
-  if (expected.length === 0) {
-    return { ok: true, expected, programTestFiles: [], failures: [], problems: [] }
-  }
   const output = ownOutputDirectory(root)
   try {
     const producers = []

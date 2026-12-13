@@ -1,24 +1,13 @@
-import { translate } from '../i18n/mobile-i18n'
-import { recordTerminalInputHistory } from '../terminal/history/terminal-input-history'
-import { useHostUpdateToast } from '../host-update-notice/HostUpdateNotice'
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode
-} from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useMobileDictation } from '../hooks/use-mobile-dictation'
 import type { UseMobileDictationResult } from '../hooks/mobile-dictation-session-state'
 import { useRouteHandoff } from '../navigation/route-handoff'
-import { triggerEdgeBump, triggerError } from '../platform/haptics/haptics'
-import { useClipboardWriter } from '../platform/clipboard/clipboard'
+import { triggerError } from '../platform/haptics'
+import { useClipboardWriter } from '../platform/clipboard'
 import { dictationFailureMessage, isDictationSetupRequiredError } from './mobile-dictation-setup'
 import { useMobileDictationHaptics } from './use-mobile-dictation-haptics'
 import { useMobileDictationSilenceStop } from './use-mobile-dictation-silence-stop'
-import { DEFAULT_STOP_AFTER_SILENCE_SECONDS } from '../../../src/shared/speech/dictation/dictation-silence-stop'
+import { DEFAULT_STOP_AFTER_SILENCE_SECONDS } from '../../../src/shared/dictation-silence-stop'
 import { insertMobileDictationAway } from './mobile-dictation-away-insert'
 import { nativeChatDictationCopy } from './mobile-session-native-chat-dictation-copy'
 import { dictationAwayCopy } from './mobile-dictation-away-copy'
@@ -76,16 +65,6 @@ export function MobileDictationHostProvider({ children }: { children: ReactNode 
   const clipboard = useClipboardWriter()
   const speech = useMobileDictationSpeech()
   const { say: speak } = speech
-  // The dictation's computer, not the route's: a route can move to another computer while it runs.
-  // A server's refusal keeps its own sentence, since this host can't name the server.
-  const hostUpdate = useHostUpdateToast(owner?.hostId)
-  const hostUpdateRef = useRef(hostUpdate)
-  useEffect(() => {
-    hostUpdateRef.current = hostUpdate
-  })
-  // Only "already in use" is the computer's to fix; a server's own refusal keeps its sentence here.
-  const computerUpdateLine = (message: string) =>
-    message === 'dictation_already_active' ? hostUpdateRef.current.message : undefined
 
   // Bring a dictation's target back: its screen if one is still mounted, otherwise open the session again.
   const openOwner = useCallback(
@@ -122,17 +101,12 @@ export function MobileDictationHostProvider({ children }: { children: ReactNode 
       screen.reportFailure(err)
       // A setup refusal opens the setup sheet, which is read on its own.
       if (!isDictationSetupRequiredError(err.message)) {
-        speak(dictationFailureMessage(err.message, translate, computerUpdateLine(err.message)))
+        speak(dictationFailureMessage(err.message))
       }
       return
     }
     triggerError()
-    const line = computerUpdateLine(err.message)
-    const action = line === undefined ? null : hostUpdateRef.current.action
-    setToast({
-      message: dictationFailureMessage(err.message, translate, line),
-      ...(action ? { action } : {})
-    })
+    setToast({ message: dictationFailureMessage(err.message) })
   })
 
   const dictation = useMobileDictation({
@@ -146,15 +120,13 @@ export function MobileDictationHostProvider({ children }: { children: ReactNode 
       if (!current) {
         return
       }
-      // Kept wherever the words land, even if they end up only on the clipboard.
-      recordTerminalInputHistory(text, 'dictation')
       const starting = screenFor(screensRef.current, current, true)
       if (starting?.shown() && starting.insert(text)) {
         return
       }
       void insertMobileDictationAway(current, text).then((inserted) => {
         if (inserted) {
-          say(dictationAwayCopy.insertedIn(current, translate), current)
+          say(dictationAwayCopy.insertedIn(current), current)
           return
         }
         triggerError()
@@ -246,8 +218,6 @@ export function MobileDictationHostProvider({ children }: { children: ReactNode 
 
   const start = useCallback(
     async (next: MobileDictationOwner) => {
-      // On the press, the same frame as the mic: recording begins (a refusal buzzes again as an error).
-      triggerEdgeBump()
       ownerRef.current = next
       setOwner(next)
       try {

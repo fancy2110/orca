@@ -1,5 +1,4 @@
-/** A bot's home has Items in Source control's place. */
-export type ActivePanel = 'sourceControl' | 'files' | 'pr' | 'items' | null
+export type ActivePanel = 'sourceControl' | 'files' | 'pr' | null
 
 export function nextActivePanel(
   current: ActivePanel,
@@ -58,7 +57,5 @@ export function panelRouteDescriptor(panel: Exclude<ActivePanel, null>): {
       return { pathname: '/h/[hostId]/files/[worktreeId]' }
     case 'pr':
       return { pathname: '/h/[hostId]/source-control/[worktreeId]', params: { tab: 'pr' } }
-    case 'items':
-      return { pathname: '/h/[hostId]/items/[worktreeId]' }
   }
 }

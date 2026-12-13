@@ -19,8 +19,18 @@ internal fun acceptsMobileWebShellBridgeFrame(
   hasCommittedDocument: Boolean
 ): Boolean = isMainFrame && isStringMessage && hasCommittedDocument
 
+/** Silently count refusals for tests without revealing the cap to the page. */
 internal class MobileWebShellBridgeGate {
-  fun accepts(byteCount: Int): Boolean = acceptsMobileWebShellBridgeByteCount(byteCount)
+  var refusedCount = 0
+    private set
+
+  fun accepts(byteCount: Int): Boolean {
+    if (!acceptsMobileWebShellBridgeByteCount(byteCount)) {
+      refusedCount += 1
+      return false
+    }
+    return true
+  }
 }
 
 /** What a prop update should do about the listener, decided before any WebView call. */

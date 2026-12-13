@@ -1,5 +1,5 @@
-import { mobileFileMediaIdentityKey, type MobileFileMedia } from '../media/mobile-file-media'
-import type { MobileDiffLine } from '../../source-control/review/diff-state/mobile-diff-lines'
+import type { MobileFileMedia } from '../mobile-file-media'
+import type { MobileDiffLine } from '../../source-control/review/mobile-diff-lines'
 import type { FileDocState, MarkdownDocState, ReadyFileDocState } from './session-document-state'
 
 export function claimDocumentRead(sequences: Map<string, number>, tabId: string): number {
@@ -164,7 +164,11 @@ function readyFileDocsMatch(current: ReadyFileDocState, next: FileDocState): boo
 }
 
 function sameMedia(current: MobileFileMedia, next: MobileFileMedia): boolean {
-  return mobileFileMediaIdentityKey(current) === mobileFileMediaIdentityKey(next)
+  return (
+    current.worktreeId === next.worktreeId &&
+    current.relativePath === next.relativePath &&
+    current.mimeType === next.mimeType
+  )
 }
 
 function sameDiffLines(

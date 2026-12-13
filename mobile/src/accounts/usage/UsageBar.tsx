@@ -1,26 +1,17 @@
 import { View, Text, ActivityIndicator, type StyleProp, type ViewStyle } from 'react-native'
-import { spacing, type, type MobilePalette } from '../../theme/mobile-theme'
-import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
-import { useMobileColors } from '../../theme/use-mobile-color-scheme'
+import { colors, spacing, typography } from '../../theme/mobile-theme'
+import { themedStyleSheet } from '../../theme/themed-styles'
+import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
 
-import {
-  clampUsedPercent,
-  getDisplayedUsagePercentage,
-  type UsagePercentageDisplay
-} from '../../../../src/shared/agent-usage/display/usage-percentage-display'
-import { useUsagePercentageDisplay } from './usage-percentage-display-preference'
-import type { Translate } from '../../i18n/mobile-i18n'
-import { useMobileTranslation } from '../../i18n/use-mobile-translation'
+import './usage-selectors'
 
-/** A meter's fill: the shown percent (used or left) and its consumption colour, shared by every usage meter. */
+/** A meter's fill: the rounded, clamped percent and its consumption colour, shared by every usage meter. */
 export function usageBarFill(
   usedPercent: number | null,
-  unavailable: boolean,
-  display: UsagePercentageDisplay,
-  colors: MobilePalette
-): { shown: number | null; color: string } {
+  unavailable: boolean
+): { used: number | null; color: string } {
   // Why: round then clamp so bar width, color, and label share one value (desktop parity).
-  const used = usedPercent == null ? null : clampUsedPercent(usedPercent)
+  const used = usedPercent == null ? null : Math.max(0, Math.min(100, Math.round(usedPercent)))
   // Why: same consumption bands as desktop barColor (green <60, amber <80, red ≥80).
   const color =
     unavailable || used == null
@@ -30,25 +21,7 @@ export function usageBarFill(
         : used >= 60
           ? colors.statusAmber
           : colors.statusGreen
-  // Colour follows consumption either way, so a nearly empty remainder stays red (desktop parity).
-  return {
-    shown: usedPercent == null ? null : getDisplayedUsagePercentage(usedPercent, display),
-    color
-  }
-}
-
-/** "34%" when counting used, "66% left" when counting what remains, so a bare number stays unambiguous. */
-export function formatUsageBarValue(
-  shown: number | null,
-  display: UsagePercentageDisplay,
-  t: Translate
-): string {
-  if (shown == null) {
-    return '—'
-  }
-  return display === 'remaining'
-    ? t('accounts.usage.percentLeft', '{{value}}% left', { value: shown })
-    : `${shown}%`
+  return { used, color }
 }
 
 // Match desktop/harness consumption meters: fresh empty/green, depleted full/red.
@@ -70,11 +43,8 @@ export function UsageBar({
   wideLabel?: boolean
   style?: StyleProp<ViewStyle>
 }) {
-  const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
-  const t = useMobileTranslation()
-  const display = useUsagePercentageDisplay()
-  const { shown, color } = usageBarFill(usedPercent, unavailable, display, colors)
+  useMobileColorScheme()
+  const { used, color } = usageBarFill(usedPercent, unavailable)
   return (
     <View style={[wideLabel ? styles.usageBarStack : styles.usageBarRow, style]}>
       <Text style={styles.usageLabel} numberOfLines={1}>
@@ -87,7 +57,7 @@ export function UsageBar({
               style={[
                 styles.usageFill,
                 {
-                  width: `${shown ?? 0}%`,
+                  width: `${used ?? 0}%`,
                   backgroundColor: color
                 }
               ]}
@@ -100,9 +70,7 @@ export function UsageBar({
               style={styles.usageSpinner}
             />
           ) : (
-            <Text style={styles.usageValue}>
-              {formatUsageBarValue(unavailable ? null : shown, display, t)}
-            </Text>
+            <Text style={styles.usageValue}>{unavailable || used == null ? '—' : `${used}%`}</Text>
           )}
         </View>
         {resetText ? (
@@ -115,7 +83,7 @@ export function UsageBar({
   )
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
+const styles = themedStyleSheet(() => ({
   usageBarRow: {
     flex: 1,
     flexDirection: 'row',
@@ -123,10 +91,10 @@ const stylesSheet = themedStyleSheet((colors) => ({
     gap: spacing.xs
   },
   usageBarStack: {
-    gap: spacing.xxs
+    gap: 2
   },
   usageBarBody: {
-    gap: spacing.xxs
+    gap: 2
   },
   usageBarBodyBeside: {
     flex: 1
@@ -137,7 +105,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     gap: spacing.xs
   },
   usageLabel: {
-    ...type.meta,
+    fontSize: typography.metaSize,
     color: colors.textMuted,
     minWidth: 22
   },
@@ -145,8 +113,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     flex: 1,
     height: 6,
     borderRadius: 3,
-    // Not bgRaised: in dark that is the grouped list's own fill, which would hide the track.
-    backgroundColor: colors.translucentFill,
+    backgroundColor: colors.bgRaised,
     overflow: 'hidden'
   },
   usageFill: {
@@ -154,16 +121,16 @@ const stylesSheet = themedStyleSheet((colors) => ({
     borderRadius: 3
   },
   usageValue: {
-    ...type.meta,
+    fontSize: typography.metaSize,
     color: colors.textSecondary,
-    minWidth: 36,
+    width: 36,
     textAlign: 'right'
   },
   usageSpinner: {
     width: 36
   },
   usageResetText: {
-    ...type.meta,
+    fontSize: typography.metaSize,
     color: colors.textMuted
   }
 }))

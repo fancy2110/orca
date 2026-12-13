@@ -1,13 +1,11 @@
-import type { RuntimeMobileTerminalTheme } from '../../../../src/shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts'
-import { paletteForScheme } from '../../theme/mobile-theme'
-
-const TERMINAL_BG = paletteForScheme('dark').terminalBg
+import type { RuntimeMobileTerminalTheme } from '../../../../src/shared/runtime-mobile-session-tab-contracts'
+import { colors } from '../../theme/mobile-theme'
 
 export const DEFAULT_TERMINAL_THEME: RuntimeMobileTerminalTheme['theme'] = {
-  background: TERMINAL_BG,
+  background: colors.terminalBg,
   foreground: '#c0caf5',
   cursor: '#c0caf5',
-  cursorAccent: TERMINAL_BG,
+  cursorAccent: colors.terminalBg,
   selectionBackground: '#33467c',
   selectionForeground: '#c0caf5',
   black: '#15161e',

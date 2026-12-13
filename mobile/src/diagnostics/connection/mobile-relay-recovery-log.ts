@@ -1,4 +1,3 @@
-import type { RelayOriginKind } from '../../../../src/shared/remote-runtime/relay/client/relay-origin-kind'
 import type {
   ConnectionDiagnosticCode,
   ConnectionLogLevel,
@@ -12,8 +11,6 @@ export type RelayRecoveryLog = (
     level?: ConnectionLogLevel
     code?: ConnectionDiagnosticCode
     relayCloseCode?: number
-    relayOriginKind?: RelayOriginKind
-    relayCredentialRejected?: boolean
   }
 ) => void
 
@@ -35,8 +32,6 @@ export function createRelayRecoveryLog(
       path: 'relay',
       ...(evidence?.code ? { code: evidence.code } : {}),
       ...(evidence?.relayCloseCode ? { relayCloseCode: evidence.relayCloseCode } : {}),
-      ...(evidence?.relayOriginKind ? { relayOriginKind: evidence.relayOriginKind } : {}),
-      ...(evidence?.relayCredentialRejected ? { relayCredentialRejected: true } : {}),
       message: `Relay: ${message}`,
       ...(detail ? { detail } : {})
     })

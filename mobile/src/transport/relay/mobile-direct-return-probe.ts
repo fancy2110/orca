@@ -1,7 +1,9 @@
 import { classifyRemotePairingHostname } from '../../../../src/shared/remote-runtime/pairing/remote-pairing-address'
 import { openAuthenticatedDirectEndpoint } from './mobile-direct-endpoint-probe'
-import type { MobileEndpointHysteresis } from '../connection/mobile-endpoint-hysteresis'
-import { isDirectMeaningfullyFaster, sampleRoundTripMs } from './mobile-direct-path-latency'
+import {
+  ARRIVAL_OBSERVATION_MS,
+  type MobileEndpointHysteresis
+} from '../connection/mobile-endpoint-hysteresis'
 import type { RpcClient } from '../rpc/rpc-client-contract'
 import type { ScheduleTimer } from '../../platform/timer-scheduler'
 import type { MobileConnectionPath } from '../connection/stable-logical-rpc-client'
@@ -40,11 +42,6 @@ export class DirectReturnProbe {
       hysteresis: MobileEndpointHysteresis
       canSchedule: () => boolean
       canAttempt: () => boolean
-      // Nothing live to flap away from, so an authenticated direct session is taken without hysteresis.
-      adoptsAtOnce: () => boolean
-      // One round trip on the live Relay, compared against the same read on the direct candidate.
-      sampleRelayRoundTripMs: (signal: AbortSignal) => Promise<number | null>
-      onProbeResult: (reachable: boolean) => void
       beginOperation: () => void
       migrate: (
         client: RpcClient,
@@ -66,11 +63,6 @@ export class DirectReturnProbe {
     }, delayMs)
   }
 
-  probeNow(): void {
-    this.clear()
-    this.schedule(0)
-  }
-
   // A dial begun on the previous network can only time out, so drop it uncounted and probe now.
   arrive(): void {
     if (this.stopped || !this.hooks.canSchedule()) {
@@ -89,17 +81,6 @@ export class DirectReturnProbe {
     }
   }
 
-  // Backgrounding: no scheduled probe, and samples taken before it no longer count as consecutive.
-  pause(): void {
-    this.clear()
-    this.hooks.hysteresis.resetStreak()
-  }
-
-  // Abort an in-flight probe without stopping future scheduled probes (e.g. when relay recovery needs the mutex).
-  abort(): void {
-    this.activeProbe?.abort()
-  }
-
   stop(): void {
     this.stopped = true
     this.clear()
@@ -110,15 +91,10 @@ export class DirectReturnProbe {
     if (this.stopped) {
       return
     }
-    const againstLiveRelay = !this.hooks.adoptsAtOnce()
-    if (
-      !this.hooks.canAttempt() ||
-      !this.hooks.hysteresis.canProbe(this.deps.now(), againstLiveRelay)
-    ) {
+    if (!this.hooks.canAttempt() || !this.hooks.hysteresis.canProbe(this.deps.now())) {
       this.schedule(this.hooks.hysteresis.isArrival() ? ARRIVAL_BLOCKED_RETRY_MS : undefined)
       return
     }
-    const startedAt = this.deps.now()
     const controller = new AbortController()
     this.activeProbe = controller
     this.hooks.beginOperation()
@@ -132,18 +108,12 @@ export class DirectReturnProbe {
       if (this.stopped || controller.signal.aborted) {
         return
       }
-      this.hooks.onProbeResult(successful !== null)
       if (!successful) {
         this.hooks.hysteresis.recordDirectFailure(this.deps.now())
         return
       }
-      if (
-        !this.hooks.adoptsAtOnce() &&
-        !(await this.confirmsFasterDirect(successful, controller.signal, startedAt))
-      ) {
-        return
-      }
-      if (this.stopped || controller.signal.aborted) {
+      if (!this.hooks.hysteresis.recordDirectSuccess(this.deps.now())) {
+        successful.close()
         return
       }
       const candidate = successful
@@ -160,7 +130,7 @@ export class DirectReturnProbe {
       if (this.stopped) {
         return
       }
-      this.hooks.hysteresis.recordDirectMigration()
+      this.hooks.hysteresis.recordDirectMigration(this.deps.now())
       await this.hooks.onDirectMigrated()
     } finally {
       this.activeProbe = null
@@ -171,32 +141,10 @@ export class DirectReturnProbe {
     }
   }
 
-  // Direct replaces a live Relay only when it is consistently and clearly faster; a tie keeps the path stable.
-  private async confirmsFasterDirect(
-    candidate: RpcClient,
-    signal: AbortSignal,
-    startedAt: number
-  ): Promise<boolean> {
-    const [directMs, relayMs] = await Promise.all([
-      sampleRoundTripMs(candidate, this.deps.now, signal),
-      this.hooks.sampleRelayRoundTripMs(signal)
-    ])
-    // Backgrounded or already moved while sampling: this sample no longer decides anything.
-    if (this.stopped || signal.aborted || !this.hooks.canSchedule()) {
-      return false
-    }
-    // Relay dropped while sampling: nothing live is left to flap away from.
-    if (this.hooks.adoptsAtOnce()) {
-      return true
-    }
-    if (!isDirectMeaningfullyFaster(directMs, relayMs)) {
-      this.hooks.hysteresis.recordDirectNotFaster(this.deps.now())
-      return false
-    }
-    return this.hooks.hysteresis.recordDirectSuccess(this.deps.now(), startedAt)
-  }
-
   private intervalMs(): number {
-    return this.hooks.hysteresis.nextProbeDelayMs(this.deps.now(), DIRECT_PROBE_INTERVAL_MS)
+    const { hysteresis } = this.hooks
+    return hysteresis.isArrival()
+      ? Math.max(ARRIVAL_OBSERVATION_MS, hysteresis.arrivalWaitMs(this.deps.now()))
+      : DIRECT_PROBE_INTERVAL_MS
   }
 }

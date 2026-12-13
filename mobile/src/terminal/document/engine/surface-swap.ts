@@ -1,7 +1,6 @@
 import { elementInRoot } from '../document-host-seams'
 import { disposeTermObservers } from './write-queue'
 import { attachSurfaceEventHandlers } from '../surface-input/surface-touch-gestures'
-import { SIDEBAR_SWIPE_OWNER_ATTRIBUTE } from '../surface-input/sidebar-swipe-handoff'
 import type { TerminalDocumentScope } from '../document-scope'
 import type { TerminalDocumentTerminal } from '../document-terminal-shape'
 
@@ -33,8 +32,6 @@ export function beginTerminalSurfaceSwap(scope: TerminalDocumentScope) {
   }
   disposeTermObservers(scope)
   swap.nextSurface.id = 'terminal-surface'
-  // A rebuilt grid keeps the markup's owner mark, or the page would track its selection drags too.
-  swap.nextSurface.setAttribute(SIDEBAR_SWIPE_OWNER_ATTRIBUTE, '')
   swap.nextSurface.style.visibility = 'hidden'
   swap.nextSurface.style.position = 'absolute'
   swap.nextSurface.style.left = '0'
@@ -68,7 +65,6 @@ export function commitTerminalSurfaceSwap(
 
 // Startup may overlap replays; track the last painted surface separately from its hidden replacement per document.
 export function startSurfaceSwap(scope: TerminalDocumentScope) {
-  scope.container = elementInRoot(scope.root, 'terminal-container')
   scope.surface = elementInRoot(scope.root, 'terminal-surface')
   scope.committedSurface = scope.surface
 }

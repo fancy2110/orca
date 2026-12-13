@@ -1,9 +1,9 @@
 import { getAgentRowPrimaryText } from '../../../src/shared/agent-status/presentation/agent-row-primary-text'
 import { formatAgentToolPreviewLine } from '../../../src/shared/agent-status/presentation/agent-tool-preview'
 import { formatAgentTypeLabel } from '../../../src/shared/agent-status/presentation/agent-type-label'
-import { withoutNativeChatVisualDirectiveLines } from '../../../src/shared/native-chat/visuals/native-chat-visual-directive'
-import type { RuntimeWorktreeAgentRow } from '../../../src/shared/worktree/catalog/runtime-worktree-contracts'
-import type { HomeAgentEntry } from '../worktree/catalog/home-worktree-info'
+import { withoutNativeChatVisualDirectiveLines } from '../../../src/shared/native-chat/native-chat-visual-directive'
+import type { RuntimeWorktreeAgentRow } from '../../../src/shared/runtime-types'
+import type { HomeAgentEntry } from '../worktree/home-worktree-info'
 import type { AgentStatusGroup } from './agent-list-rows'
 
 /** The row's name: what the conversation is called, else its task, else what it was asked. */
@@ -21,14 +21,7 @@ function oneLine(text: string | null | undefined): string {
   return text?.replace(/\s+/g, ' ').trim() ?? ''
 }
 
-// A worktree agent row or a session tab's AgentStatusEntry, which leaves these optional.
-type AgentPreviewSource = Pick<RuntimeWorktreeAgentRow, 'prompt'> & {
-  lastAssistantMessage?: string | null
-  toolName?: string | null
-  toolInput?: string | null
-}
-
-function lastMessage(agent: AgentPreviewSource): string {
+function lastMessage(agent: RuntimeWorktreeAgentRow): string {
   const message = agent.lastAssistantMessage
   return message ? oneLine(withoutNativeChatVisualDirectiveLines(message)) : ''
 }
@@ -38,7 +31,7 @@ function lastMessage(agent: AgentPreviewSource): string {
  * (`group` null) shows no tool, since the tool call is long over.
  */
 export function agentListPreview(
-  agent: AgentPreviewSource,
+  agent: RuntimeWorktreeAgentRow,
   group: AgentStatusGroup | null,
   title: string
 ): string {

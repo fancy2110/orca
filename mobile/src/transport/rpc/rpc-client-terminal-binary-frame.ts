@@ -7,11 +7,6 @@ import {
 } from '../../../../src/shared/terminal/stream/terminal-stream-protocol'
 import type { TerminalUnreadableFrameResets } from './terminal-unreadable-frame-resets'
 import { translate } from '../../i18n/mobile-i18n'
-import { pairedE2EENativeCodec } from '../encryption/paired-e2ee-native-codec'
-
-function decodeMobileTerminalText(payload: Uint8Array): string {
-  return pairedE2EENativeCodec()?.decodeUtf8(payload) ?? decodeTerminalStreamText(payload)
-}
 
 export type TerminalSnapshotState = {
   streamId: number
@@ -48,7 +43,7 @@ export function handleTerminalBinaryFrame(
     listener({
       type: 'data',
       streamId: frame.streamId,
-      chunk: decodeMobileTerminalText(frame.payload)
+      chunk: decodeTerminalStreamText(frame.payload)
     })
     return
   }
@@ -79,7 +74,7 @@ export function handleTerminalBinaryFrame(
     if (!snapshot) {
       return
     }
-    snapshot.chunks.push(decodeMobileTerminalText(frame.payload))
+    snapshot.chunks.push(decodeTerminalStreamText(frame.payload))
     return
   }
   if (frame.opcode === TerminalStreamOpcode.SnapshotEnd) {

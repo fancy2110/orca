@@ -1,41 +1,21 @@
-import { useEffect, useId, useRef, useState, type ComponentType } from 'react'
-import {
-  Keyboard,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type TextInputInstance,
-  type ViewStyle
-} from 'react-native'
+import { useEffect, useState, type ComponentType } from 'react'
+import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { X } from 'lucide-react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { hexToRgb } from '../../../../src/shared/color/rgba-contrast'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
-import { useKeyboardOcclusion } from '../../platform/keyboard/keyboard-occlusion'
-import { useReduceMotion } from '../../platform/accessibility/use-reduced-motion'
-import { feedback, radii, spacing, type } from '../../theme/mobile-theme'
-import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
-import { useMobileColors } from '../../theme/use-mobile-color-scheme'
+import { useKeyboardOcclusion } from '../../platform/keyboard-occlusion'
+import { useReducedMotionEnabled } from '../../platform/use-reduced-motion'
+import { colors, feedback, radii, spacing } from '../../theme/mobile-theme'
+import { themedStyleSheet } from '../../theme/themed-styles'
+import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
 import { BOTTOM_DRAWER_EASING } from '../bottom-drawer/bottom-drawer-constants'
-import { MobileSearchField } from '../controls/MobileSearchField'
+import { MobileSearchField } from '../MobileSearchField'
 import { useMobileDictationClearance } from '../../dictation/mobile-dictation-host-context'
 
-const FADE_TOP_HEIGHT = 36
+const FADE_ID = 'bottom-search-bar-fade'
 const BUTTON_SIZE = 44
 const LEADING_SLIDE_MS = 220
-
-function transparentColor(color: string): string {
-  if (color.startsWith('#')) {
-    const [r, g, b] = hexToRgb(color)
-    if (!Number.isNaN(r) && !Number.isNaN(g) && !Number.isNaN(b)) {
-      return `rgba(${r}, ${g}, ${b}, 0)`
-    }
-  }
-  return 'transparent'
-}
 
 type IconProps = { size?: number; color?: string; strokeWidth?: number }
 
@@ -46,8 +26,6 @@ type BarButton = {
   disabled?: boolean
   /** A filter is applied: the button lights up and shows the count. */
   badge?: number
-  /** A primary drawn like the filter button instead of filled, e.g. Tasks' New issue. */
-  plain?: boolean
 }
 
 type BottomSearchBarProps = {
@@ -58,8 +36,6 @@ type BottomSearchBarProps = {
   bottomInset: number
   /** Usually filters or view options. Hidden while searching. */
   leading?: BarButton
-  /** Filters that narrow a search, e.g. Tasks': the leading button returns once the keyboard is down. */
-  leadingWithSearch?: boolean
   /** The screen's primary action, e.g. New workspace. Gives way to Close while searching. */
   primary?: BarButton
   /** How much of the screen's bottom the bar and keyboard cover; lists and empty states pad by it. */
@@ -73,12 +49,6 @@ type BottomSearchBarProps = {
   hasSearch?: boolean
   editable?: boolean
   accessibilityLabel?: string
-  /** Pinned under a sheet's page: the sheet insets its sides and rides the keyboard, and the fade is the sheet's colour. */
-  inSheet?: boolean
-  /** Over a grouped page (grey under white groups): the fade is the page's grey. */
-  grouped?: boolean
-  /** True while kept mounted inside a display:none container (e.g. collapsed embedded sidebar). */
-  hidden?: boolean
 }
 
 // Search lives under the thumb on every list screen: a wide field, with a filter button and the primary action beside it.
@@ -88,7 +58,6 @@ export function BottomSearchBar({
   placeholder,
   bottomInset,
   leading,
-  leadingWithSearch = false,
   primary,
   onCoveredHeightChange,
   onSubmitEditing,
@@ -96,33 +65,19 @@ export function BottomSearchBar({
   onClear,
   hasSearch,
   editable,
-  accessibilityLabel,
-  inSheet = false,
-  grouped = false,
-  hidden = false
+  accessibilityLabel
 }: BottomSearchBarProps) {
-  const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
+  useMobileColorScheme()
   const t = useMobileTranslation()
-  const rawKeyboardHeight = useKeyboardOcclusion()
-  const keyboardHeight = hidden ? 0 : rawKeyboardHeight
+  const keyboardHeight = useKeyboardOcclusion()
   const keyboardUp = keyboardHeight > 0
-  const fadeId = `bottom-search-bar-fade-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
-  const fadeColor = inSheet ? colors.sheetSurface : grouped ? colors.groupedPage : colors.bgBase
-  const searchInputRef = useRef<TextInputInstance>(null)
   const [focused, setFocused] = useState(false)
   const [barHeight, setBarHeight] = useState(0)
-  const coveredHeight = barHeight + (inSheet ? 0 : keyboardHeight)
+  const coveredHeight = barHeight + keyboardHeight
   useEffect(() => {
     onCoveredHeightChange?.(coveredHeight)
   }, [coveredHeight, onCoveredHeightChange])
-  useEffect(() => {
-    if (hidden && focused) {
-      searchInputRef.current?.blur()
-      setFocused(false)
-    }
-  }, [hidden, focused])
-  useMobileDictationClearance(hidden ? 0 : coveredHeight)
+  useMobileDictationClearance(coveredHeight)
   // Close stays until the keyboard is down: iOS's late click at the tapped spot would otherwise hit the primary action that replaced it.
   const searching = focused || keyboardUp || (hasSearch ?? value.trim() !== '')
 
@@ -140,55 +95,27 @@ export function BottomSearchBar({
     <View
       style={[
         styles.bar,
-        inSheet
-          ? styles.barInSheet
-          : keyboardUp
-            ? { bottom: keyboardHeight, paddingBottom: spacing.sm }
-            : { paddingBottom: Math.max(bottomInset, spacing.lg) }
+        keyboardUp
+          ? { bottom: keyboardHeight, paddingBottom: spacing.sm }
+          : { paddingBottom: Math.max(bottomInset, spacing.lg) }
       ]}
-      onLayout={(event) => {
-        const nextHeight = event.nativeEvent.layout.height
-        if (!hidden || nextHeight > 0) {
-          setBarHeight(nextHeight)
-        }
-      }}
+      onLayout={(event) => setBarHeight(event.nativeEvent.layout.height)}
     >
-      {/* Solid fill starts at FADE_TOP_HEIGHT; web uses CSS gradient to avoid WebView SVG url(#id) collisions. */}
-      {Platform.OS === 'web' ? (
-        <View
-          pointerEvents="none"
-          style={[
-            StyleSheet.absoluteFill,
-            // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: react-native-web passes CSS backgroundImage through to DOM styles; guarded by Platform.OS === 'web'.
-            {
-              backgroundImage: `linear-gradient(to bottom, ${transparentColor(fadeColor)} 0px, ${fadeColor} ${FADE_TOP_HEIGHT}px, ${fadeColor} 100%)`
-            } as ViewStyle
-          ]}
-        />
-      ) : (
-        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          <Svg width="100%" height={FADE_TOP_HEIGHT}>
-            <Defs>
-              <LinearGradient id={fadeId} x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor={fadeColor} stopOpacity={0} />
-                <Stop offset="1" stopColor={fadeColor} stopOpacity={1} />
-              </LinearGradient>
-            </Defs>
-            <Rect width="100%" height={FADE_TOP_HEIGHT} fill={`url(#${fadeId})`} />
-          </Svg>
-          <View style={[styles.scrimSolid, { backgroundColor: fadeColor }]} />
-        </View>
-      )}
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <Svg width="100%" height="100%">
+          <Defs>
+            <LinearGradient id={FADE_ID} x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor={colors.bgBase} stopOpacity={0} />
+              <Stop offset="0.45" stopColor={colors.bgBase} stopOpacity={1} />
+            </LinearGradient>
+          </Defs>
+          <Rect width="100%" height="100%" fill={`url(#${FADE_ID})`} />
+        </Svg>
+      </View>
       <View style={styles.row}>
-        {leading ? (
-          <LeadingSlot
-            button={leading}
-            hidden={leadingWithSearch ? focused || keyboardUp : searching}
-          />
-        ) : null}
+        {leading ? <LeadingSlot button={leading} hidden={searching} /> : null}
         <View style={styles.search}>
           <MobileSearchField
-            inputRef={searchInputRef}
             value={value}
             onChangeText={onChangeText}
             placeholder={placeholder}
@@ -214,7 +141,7 @@ export function BottomSearchBar({
             }}
           />
         ) : primary ? (
-          <RoundButton button={primary} emphasis={!primary.plain} />
+          <RoundButton button={primary} emphasis />
         ) : null}
       </View>
     </View>
@@ -223,8 +150,7 @@ export function BottomSearchBar({
 
 // Folds the leading button's slot away while searching, so the field grows instead of jumping.
 function LeadingSlot({ button, hidden }: { button: BarButton; hidden: boolean }) {
-  const styles = useThemedStyles(stylesSheet)
-  const reducedMotion = useReduceMotion()
+  const reducedMotion = useReducedMotionEnabled()
   const shown = useSharedValue(hidden ? 0 : 1)
   useEffect(() => {
     shown.value = withTiming(hidden ? 0 : 1, {
@@ -251,8 +177,6 @@ function LeadingSlot({ button, hidden }: { button: BarButton; hidden: boolean })
 }
 
 function RoundButton({ button, emphasis = false }: { button: BarButton; emphasis?: boolean }) {
-  const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
   const { icon: Icon, badge = 0 } = button
   const lit = badge > 0
   return (
@@ -285,21 +209,15 @@ function RoundButton({ button, emphasis = false }: { button: BarButton; emphasis
   )
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
+const styles = themedStyleSheet(() => ({
   bar: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
-    paddingTop: FADE_TOP_HEIGHT,
+    paddingTop: 36,
     paddingHorizontal: spacing.md
   },
-  // Overlap 1pt into the gradient's opaque edge to avoid fractional-DPI seams on native Android.
-  scrimSolid: {
-    flex: 1,
-    marginTop: -1
-  },
-  barInSheet: { paddingHorizontal: 0, paddingBottom: 0 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -313,13 +231,14 @@ const stylesSheet = themedStyleSheet((colors) => ({
     flex: 1,
     minWidth: 0
   },
-  // The pill wears the round buttons' fill and hairline, so the bar reads as one set.
   field: {
     minHeight: BUTTON_SIZE,
     borderRadius: radii.pill,
-    backgroundColor: colors.bgRaised,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.composerBorder
+    shadowColor: '#000',
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 6
   },
   button: {
     width: BUTTON_SIZE,
@@ -329,7 +248,12 @@ const stylesSheet = themedStyleSheet((colors) => ({
     justifyContent: 'center',
     backgroundColor: colors.bgRaised,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.composerBorder
+    borderColor: colors.composerBorder,
+    shadowColor: '#000',
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 6
   },
   buttonEmphasis: {
     backgroundColor: colors.createActionFill,
@@ -357,7 +281,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
     backgroundColor: colors.accentBlue
   },
   badgeText: {
-    ...type.badge,
-    color: colors.onAccent
+    color: colors.onAccent,
+    fontSize: 11,
+    fontWeight: '700'
   }
 }))

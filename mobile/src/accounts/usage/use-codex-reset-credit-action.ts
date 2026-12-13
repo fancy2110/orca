@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-import type { CodexResetCreditExpectedScope } from '../../../../src/shared/agent-accounts/codex/codex-reset-credit-scope'
+import type { CodexResetCreditExpectedScope } from '../../../../src/shared/codex-reset-credit-scope'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { translate } from '../../i18n/mobile-i18n'
 import type { Translate } from '../../i18n/mobile-i18n'
@@ -10,9 +10,7 @@ import {
   getCodexResetCreditScope,
   requestCodexResetCredit
 } from './codex-reset-credit'
-import { useRuntimeCapability } from '../../transport/connection/use-runtime-capability'
-import { CODEX_RESET_CREDIT_RUNTIME_CAPABILITY } from '../../../../src/shared/remote-runtime/protocol/account-runtime-capabilities'
-import { getCodexAccountDisplayLabel } from '../../../../src/shared/agent-accounts/codex-account-display-label'
+import { useCodexResetCreditCapability } from './codex-reset-credit-capability'
 
 type CodexResetDialog = { title: string; message: string }
 
@@ -22,9 +20,7 @@ function describeScope(
   t: Translate
 ): { label: string; message: string } {
   const account = snapshot.codex.accounts.find((candidate) => candidate.id === scope.accountId)
-  const identity = account
-    ? getCodexAccountDisplayLabel(account, snapshot.codex.accounts)
-    : undefined
+  const identity = account?.email
   if (scope.target.runtime === 'host') {
     return identity != null
       ? {
@@ -102,7 +98,7 @@ export function useCodexResetCreditAction({
   cancelReset: () => void
 } {
   const t = useMobileTranslation()
-  const supported = useRuntimeCapability(client, connected, CODEX_RESET_CREDIT_RUNTIME_CAPABILITY)
+  const supported = useCodexResetCreditCapability(client, connected)
   const [resetting, setResetting] = useState(false)
   const [confirming, setConfirming] = useState<{
     scope: CodexResetCreditExpectedScope

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   appUpdateChecker,
-  canCheckForAppUpdates,
+  installedAppVersion,
   openAppUpdate,
   useAppUpdateState
 } from '../app-update/app-update-runtime'
@@ -39,12 +39,13 @@ export function SettingsAppUpdateSection() {
   const checkStatus: AppUpdateCheckRowStatus = state.checking ? 'checking' : (result ?? 'idle')
   return (
     <AppUpdateSettingsRows
+      installedVersion={installedAppVersion}
       available={state.available}
       lastCheckedAt={state.lastCheckedAt}
       now={now}
       checkStatus={checkStatus}
       onUpdate={openAppUpdate}
-      onCheck={canCheckForAppUpdates ? runCheck : undefined}
+      onCheck={runCheck}
     />
   )
 }

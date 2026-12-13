@@ -1,8 +1,8 @@
 import { Activity, Edit3, PowerOff, RefreshCw } from 'lucide-react-native'
-import type { ActionSheetAction } from './components/sheets/ActionSheetModal'
+import type { ActionSheetAction } from './components/ActionSheetModal'
 import type { ConnectionState } from './transport/connection/connection-state'
 import type { HostProfile } from './host-catalog/host-profile'
-import type { Translate } from './i18n/mobile-i18n'
+import { translate } from './i18n/mobile-i18n'
 
 // Defer navigation and new drawers until this native Modal unmounts; presenting into a live one freezes iOS (#8791).
 export function getHostListActionSheetActions(args: {
@@ -15,9 +15,8 @@ export function getHostListActionSheetActions(args: {
   onDiagnostics: (hostId: string) => void
   onEdit: (hostId: string) => void
   onRemove: (host: HostProfile) => void
-  t: Translate
 }): ActionSheetAction[] {
-  const { host, t } = args
+  const { host } = args
   if (!host) {
     return []
   }
@@ -32,8 +31,8 @@ export function getHostListActionSheetActions(args: {
       id: 'connect',
       label:
         args.hasEverConnected && isLive
-          ? t('hostScreen.hostListActionSheetActions.reconnect', 'Reconnect')
-          : t('hostScreen.hostListActionSheetActions.connect', 'Connect'),
+          ? translate('hostScreen.hostListActionSheetActions.reconnect', 'Reconnect')
+          : translate('hostScreen.hostListActionSheetActions.connect', 'Connect'),
       icon: RefreshCw,
       onPress: () => {
         args.onDismiss()
@@ -44,7 +43,7 @@ export function getHostListActionSheetActions(args: {
       ? [
           {
             id: 'disconnect',
-            label: t('hostScreen.hostListActionSheetActions.disconnect', 'Disconnect'),
+            label: translate('hostScreen.hostListActionSheetActions.disconnect', 'Disconnect'),
             icon: PowerOff,
             onPress: () => {
               args.onDismiss()
@@ -53,14 +52,14 @@ export function getHostListActionSheetActions(args: {
           }
         ]
       : []),
-    hostDiagnosticsAction(() => args.onDiagnostics(host.id), t),
+    hostDiagnosticsAction(() => args.onDiagnostics(host.id)),
     hostEditAction(() => {
       args.onDismiss()
       args.onEdit(host.id)
-    }, t),
+    }),
     {
       id: 'remove',
-      label: t('common.remove', 'Remove'),
+      label: translate('common.remove', 'Remove'),
       destructive: true,
       closeBeforePress: true,
       onPress: () => {
@@ -71,20 +70,23 @@ export function getHostListActionSheetActions(args: {
 }
 
 // Shared with the host screen's ⋯ menu; each runs once the sheet or menu it sits in has closed.
-export function hostDiagnosticsAction(onPress: () => void, t: Translate): ActionSheetAction {
+export function hostDiagnosticsAction(onPress: () => void): ActionSheetAction {
   return {
     id: 'networkDiagnostics',
-    label: t('hostScreen.hostListActionSheetActions.networkDiagnostics', 'Network diagnostics'),
+    label: translate(
+      'hostScreen.hostListActionSheetActions.networkDiagnostics',
+      'Network diagnostics'
+    ),
     icon: Activity,
     closeBeforePress: true,
     onPress
   }
 }
 
-export function hostEditAction(onPress: () => void, t: Translate): ActionSheetAction {
+export function hostEditAction(onPress: () => void): ActionSheetAction {
   return {
     id: 'editHost',
-    label: t('hostScreen.hostListActionSheetActions.editComputer', 'Edit computer'),
+    label: translate('hostScreen.hostListActionSheetActions.editHost', 'Edit host'),
     icon: Edit3,
     closeBeforePress: true,
     onPress

@@ -1,7 +1,6 @@
 import { useCallback, type RefObject } from 'react'
-import type { GestureResponderEvent, HostInstance } from 'react-native'
-import { measurePageBox } from '../platform/view-measurement/page-box'
-import type { PageBox } from '../platform/view-measurement/page-box-contract'
+import type { GestureResponderEvent, View } from 'react-native'
+import { measurePageBox, type PageBox } from '../platform/page-box'
 
 // A dragging finger lands less precisely than a tap, so the drop zone reaches past ✕.
 const DROP_SLOP = 12
@@ -17,7 +16,7 @@ function contains(box: PageBox, x: number, y: number): boolean {
 
 // Hold mode: letting go of the mic over ✕ cancels instead of inserting, like a voice note.
 export function useMobileDictationCancelDrop(
-  cancelRef: RefObject<HostInstance | null> | undefined,
+  cancelRef: RefObject<View | null> | undefined,
   onCancel: (() => void) | undefined,
   onRelease: (() => void) | undefined
 ): (event: GestureResponderEvent) => void {
